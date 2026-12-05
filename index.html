@@ -107,7 +107,7 @@
         .button-group {
             display: flex;
             flex-direction: row; /* 세로(column)에서 가로(row)로 변경 */
-            gap: 20px; 
+            gap: 14px; 
             width: 100%;
             justify-content: center; /* 가운데 정렬 */
             flex-wrap: wrap; /* 모바일처럼 화면이 좁을 땐 자연스럽게 줄바꿈되도록 방어 */
@@ -126,7 +126,7 @@
     font-weight: 700;
  
 	
-    width: 180px; 
+    width: 160px; 
     padding: 15px 0 18px 0; 
     box-sizing: border-box;
     
@@ -213,6 +213,7 @@
 .btn-purple { --theme-color: #b052ff; }
 .btn-orange { --theme-color: #ff8c00; }
 .btn-pink   { --theme-color: #ff00ea; }
+.btn-yellow { --theme-color: #FFFB03; }
 
 /* 양옆 공간에 나타나는 SVG 글자 폰트 강제 설정 (가독성 강화) */
 .svg-tech-title { 
@@ -293,6 +294,7 @@
 .door-handle-btn:nth-child(3) { animation-delay: 0.6s; }
 .door-handle-btn:nth-child(4) { animation-delay: 0.9s; }
 .door-handle-btn:nth-child(5) { animation-delay: 1.2s; }
+.door-handle-btn:nth-child(6) { animation-delay: 1.5s; }
 
 /* 마우스를 올렸을 때 애니메이션 멈춤 */
 .door-handle-btn:hover {
@@ -324,14 +326,51 @@
                 <g transform="translate(450, 0)">
                     
                     <g class="intro-hotspot" onclick="showIntroInfo('head', this)">
-                        <rect x="100" y="50" width="100" height="90" rx="20" fill="transparent" stroke="#86D1D1" stroke-width="4"/>
-                        <circle cx="130" cy="90" r="10" fill="#FFFB03" />
-                        <circle cx="170" cy="90" r="10" fill="#FFFB03" />
-                        <line x1="120" y1="120" x2="180" y2="120" stroke="#86D1D1" stroke-width="3" />
-                        <line x1="150" y1="50" x2="150" y2="10" stroke="#86D1D1" stroke-width="4" />
-                        <circle cx="150" cy="10" r="6" fill="#FFFB03">
-                            <animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite" />
-                        </circle>
+                        <!-- 클릭 영역 보조 (센서 파동까지 포함) -->
+                        <rect x="85" y="8" width="130" height="152" fill="transparent" class="hitbox" stroke="none" />
+
+                        <!-- [신규] 상단 라이다(LiDAR) 센서 돔 + 전파 파동 -->
+                        <g>
+                            <!-- 퍼져나가는 센서 전파 (2단 아크) -->
+                            <!-- 퍼져나가는 센서 전파 (3단 아크) -->
+                            <path d="M 137 26 Q 150 19 163 26" fill="none" stroke="#FFFB03" stroke-width="2.5" stroke-linecap="round">
+                                <animate attributeName="opacity" values="0.15;1;0.15" dur="1.8s" repeatCount="indefinite" />
+                            </path>
+                            <path d="M 128 19 Q 150 9 172 19" fill="none" stroke="#86D1D1" stroke-width="2.2" stroke-linecap="round">
+                                <animate attributeName="opacity" values="0.1;0.9;0.1" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
+                            </path>
+                            <path d="M 119 12 Q 150 -1 181 12" fill="none" stroke="#86D1D1" stroke-width="1.8" stroke-linecap="round">
+                                <animate attributeName="opacity" values="0.05;0.7;0.05" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+                            </path>
+                            <!-- 라이다 센서 본체 -->
+                            <rect x="132" y="33" width="36" height="13" rx="5" fill="rgba(134, 209, 209, 0.12)" stroke="#86D1D1" stroke-width="3" />
+                            <!-- 내부 스캐닝 코어 -->
+                            <line x1="140" y1="39.5" x2="160" y2="39.5" stroke="#FFFB03" stroke-width="3" stroke-linecap="round">
+                                <animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite" />
+                            </line>
+                        </g>
+
+                        <!-- 목 관절 -->
+                        <path d="M 134 142 L 134 160 M 166 142 L 166 160" fill="none" stroke="#86D1D1" stroke-width="4" />
+                        <line x1="136" y1="151" x2="164" y2="151" stroke="#2C9999" stroke-width="2" />
+
+                        <!-- 헬멧형 얼굴 윤곽 -->
+                        <path d="M 118 46 L 182 46 Q 202 46 202 68 L 202 108 Q 202 132 178 142 L 122 142 Q 98 132 98 108 L 98 68 Q 98 46 118 46 Z"
+                              fill="transparent" stroke="#86D1D1" stroke-width="4" stroke-linejoin="round" />
+
+                        <!-- 양옆 오디오/센서 포드 -->
+                        <rect x="90" y="76" width="8" height="32" rx="3" fill="transparent" stroke="#86D1D1" stroke-width="3" />
+                        <rect x="202" y="76" width="8" height="32" rx="3" fill="transparent" stroke="#86D1D1" stroke-width="3" />
+
+                        <!-- 고글형 바이저 프레임 -->
+                        <rect x="110" y="70" width="80" height="36" rx="12" fill="rgba(134, 209, 209, 0.08)" stroke="#86D1D1" stroke-width="3" />
+
+                        <!-- 디지털 LED 눈 -->
+                        <rect x="124" y="82.5" width="18" height="11" rx="5.5" fill="#FFFB03" />
+                        <rect x="158" y="82.5" width="18" height="11" rx="5.5" fill="#FFFB03" />
+
+                        <!-- 턱선 디테일 -->
+                        <path d="M 135 122 L 143 126 L 157 126 L 165 122" fill="none" stroke="#86D1D1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                     </g>
 
                     <g class="intro-hotspot" onclick="showIntroInfo('arm', this)">
@@ -445,7 +484,9 @@
 </script>
 
 <div class="button-group">
-    
+    <div onclick="window.location.href='meet_the_robots.html'" class="door-handle-btn btn-yellow">
+        Meet the Robots
+    </div>
     <div onclick="window.location.href='robotics_tour.html'" class="door-handle-btn btn-green">
         Robotics Tour
     </div>
@@ -474,19 +515,51 @@
         height = canvas.height = window.innerHeight;
     });
 
-    // 눈송이 개수 (너무 많지 않게 70개로 설정)
-    const flakeCount = 70;
+    const flakeCount = 55; // 결정 모양이 커지므로 개수는 살짝 줄여 깔끔하게 유지
     const flakes = [];
 
     for (let i = 0; i < flakeCount; i++) {
+        const size = Math.random() * 8 + 5; // 눈결정 크기 (5px ~ 13px)
         flakes.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            radius: Math.random() * 2.5 + 1,      // 크기 (1px ~ 3.5px)
-            speedY: Math.random() * 1 + 0.4,      // 내리는 속도
-            speedX: (Math.random() - 0.5) * 0.5,  // 좌우 흔들림
-            opacity: Math.random() * 0.6 + 0.3    // 투명도
+            size: size,
+            speedY: (size / 10) * 0.9 + 0.4,       // 큰 눈송이가 살짝 더 빨리 떨어짐 (입체감)
+            speedX: (Math.random() - 0.5) * 0.4,
+            angle: Math.random() * Math.PI * 2,    // 초기 회전 각도
+            spin: (Math.random() - 0.5) * 0.02,    // 천천히 도는 속도
+            swayPhase: Math.random() * Math.PI * 2,// 좌우 흔들림 시작점
+            opacity: Math.random() * 0.5 + 0.45    // 선명도 상향
         });
+    }
+
+    // 6각 눈결정 그리기 함수 (로봇 블루프린트 테마에 어울리는 기하학 결정)
+    function drawSnowflake(x, y, size, angle, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.lineWidth = Math.max(1, size * 0.13);
+        ctx.lineCap = 'round';
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#86D1D1';
+
+        for (let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            // 메인 가지
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -size);
+            // 끝부분 작은 V자 가지
+            ctx.moveTo(0, -size * 0.6);
+            ctx.lineTo(-size * 0.25, -size * 0.82);
+            ctx.moveTo(0, -size * 0.6);
+            ctx.lineTo(size * 0.25, -size * 0.82);
+            ctx.stroke();
+
+            ctx.rotate(Math.PI / 3); // 60도씩 회전하며 6개 가지 완성
+        }
+        ctx.restore();
     }
 
     function drawSnow() {
@@ -494,26 +567,20 @@
 
         for (let i = 0; i < flakeCount; i++) {
             const f = flakes[i];
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-            
-            // 흰색 눈송이에 로봇 테마 컬러(#86D1D1) 빛 번짐 추가
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-            ctx.shadowBlur = 6;
-            ctx.shadowColor = '#86D1D1';
-            ctx.fill();
+            drawSnowflake(f.x, f.y, f.size, f.angle, f.opacity);
 
-            // 위치 이동
+            // 위치 및 회전 업데이트
             f.y += f.speedY;
-            f.x += f.speedX + Math.sin(f.y * 0.01) * 0.3;
+            f.x += f.speedX + Math.sin(f.y * 0.015 + f.swayPhase) * 0.5;
+            f.angle += f.spin;
 
-            // 화면 아래로 벗어나면 위에서 다시 생성
-            if (f.y > height) {
-                f.y = -5;
+            // 화면 밖으로 나가면 위에서 다시 생성
+            if (f.y > height + f.size) {
+                f.y = -f.size;
                 f.x = Math.random() * width;
             }
-            if (f.x > width) f.x = 0;
-            if (f.x < 0) f.x = width;
+            if (f.x > width + f.size) f.x = -f.size;
+            if (f.x < -f.size) f.x = width + f.size;
         }
 
         requestAnimationFrame(drawSnow);

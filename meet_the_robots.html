@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Robots - LearnRobot.com</title>
+    <link rel="icon" href="image/favicon.png?v=2" type="image/png">
+    <meta name="description" content="Discover one amazing non-humanoid robot every day on LearnRobot.com.">
+
+    <!-- 기존 data.js 연동 -->
+    <script src="data.js"></script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2674022896970936" crossorigin="anonymous"></script>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.2/css/flag-icons.min.css" />
+
+    <style>
+        :root {
+            --bg-dark: #0f1216;
+            --bg-card: rgba(26, 31, 38, 0.85);
+            --cyan: #2C9999;
+            --cyan-light: #86D1D1;
+            --yellow: #FFFB03;
+            --text-main: #f1f5f9;
+            --text-sub: #b8c4d0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(44, 153, 153, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(255, 251, 3, 0.06), transparent 45%);
+            color: var(--text-main);
+            font-family: 'Chakra Petch', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+/* 기존 header, main, .page-intro, .stage-card 부분을 아래로 교체 */
+header {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.8rem;
+    background: rgba(15, 18, 22, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(44, 153, 153, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-image { height: 38px; width: auto; border-radius: 50%; }
+.logo-text .top { color: #ffffff; font-size: 1.1rem; font-weight: 900; }
+.logo-text .bottom { color: var(--yellow); font-size: 1.6rem; font-weight: 900; margin-left: 18px; }
+.header-left { display: flex; align-items: center; gap: 20px; }
+.logo-link { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+.logo-text { font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.85; }
+.header-nav { display: flex; align-items: center; gap: 12px; }
+.nav-btn {
+    background: rgba(44, 153, 153, 0.12);
+    border: 1px solid var(--cyan);
+    color: var(--cyan-light);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.nav-btn:hover { background: var(--cyan); color: #fff; box-shadow: 0 0 12px rgba(44, 153, 153, 0.6); }
+.daily-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 251, 3, 0.12);
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-intro {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 0.9rem;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(134, 209, 209, 0.35);
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+}
+
+.stage-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(44, 153, 153, 0.45);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.stage-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 18px;
+    background: rgba(44, 153, 153, 0.14);
+    border-bottom: 1px solid rgba(44, 153, 153, 0.3);
+}
+
+/* [신규 추가] 왼쪽 영상(1.55) : 오른쪽 설명(1) 좌우 2단 배치 */
+.stage-body {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    align-items: stretch;
+}
+        .meta-pills {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .pill-category {
+            background: var(--cyan);
+            color: #fff;
+        }
+
+        .pill-date {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--cyan-light);
+            border: 1px solid rgba(134, 209, 209, 0.3);
+        }
+
+        .countdown-box {
+            font-size: 0.9rem;
+            color: var(--yellow);
+            font-weight: 600;
+        }
+
+        /* --- Video Container (16:9) --- */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #07090c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* API 키 없이 바로 쓸 때 보여지는 인터랙티브 비디오 런처 */
+        .video-launcher {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background:
+                linear-gradient(135deg, rgba(15, 24, 30, 0.95), rgba(10, 12, 16, 0.98)),
+                repeating-linear-gradient(0deg, rgba(44, 153, 153, 0.05) 0px, rgba(44, 153, 153, 0.05) 1px, transparent 1px, transparent 28px);
+        }
+
+        .launcher-icon {
+            font-size: 3.2rem;
+            color: var(--cyan-light);
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 12px rgba(134, 209, 209, 0.5));
+        }
+
+        .launcher-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .launcher-sub {
+            color: var(--text-sub);
+            font-size: 0.98rem;
+            max-width: 520px;
+            margin-bottom: 24px;
+        }
+
+        .play-yt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--yellow);
+            color: #111;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 0 22px rgba(255, 251, 3, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .play-yt-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 32px rgba(255, 251, 3, 0.8);
+        }
+
+        .play-yt-btn i {
+            font-size: 1.35rem;
+            color: #d90429;
+        }
+
+        /* --- Robot Details --- */
+        /* 기존 .robot-details ~ footer 부분을 아래로 교체 */
+.robot-details {
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.robot-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    color: var(--yellow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.robot-desc {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.spec-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.spec-box:last-child {
+    grid-column: span 2;
+}
+
+.action-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.action-links, .day-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+.spec-label { font-size: 0.78rem; color: var(--cyan-light); font-weight: 700; margin-bottom: 3px; }
+.spec-value { font-size: 0.92rem; color: #fff; word-break: break-word; }
+.btn-website { background: var(--cyan); color: #fff; }
+.btn-website:hover { background: #36b5b5; box-shadow: 0 0 12px rgba(44, 153, 153, 0.6); }
+.btn-yt-outline { background: transparent; border-color: var(--yellow); color: var(--yellow); }
+.btn-yt-outline:hover { background: rgba(255, 251, 3, 0.15); }
+.btn-day { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; }
+.btn-day:hover:not(:disabled) { border-color: var(--cyan-light); color: var(--cyan-light); }
+.btn-day:disabled { opacity: 0.35; cursor: not-allowed; }
+footer a { color: inherit; text-decoration: none; font-weight: 700; }
+
+footer {
+    text-align: center;
+    padding: 0.7rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 960px) {
+    .stage-body { grid-template-columns: 1fr; }
+    .robot-details { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="index.html" class="logo-link">
+                <img src="image/favicon.png" alt="LearnRobot Logo" class="logo-image">
+                <div class="logo-text">
+                    <span class="top">LEARN</span>
+                    <span class="bottom">ROBOT</span>
+                </div>
+            </a>
+        </div>
+        <div class="header-nav">
+            <a href="index.html" class="nav-btn" title="Home">
+                <i class="fas fa-home"></i> <span>Home</span>
+            </a>
+            <a href="industry_portal.html" class="nav-btn" title="Industry Portal">
+                <i class="fas fa-th-large"></i> <span>Industry Portal</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-intro">
+            <div class="daily-badge">
+                <i class="fas fa-robot"></i>
+                <span id="badge-label">Today's Featured Robot</span>
+            </div>
+            <h1 class="page-title">Meet the Robots</h1>
+            <p class="page-subtitle">Beyond humanoids — discover one fascinating real-world robot every day.</p>
+        </div>
+
+        <section class="stage-card">
+            <div class="stage-top-bar">
+                <div class="meta-pills">
+                    <span id="robot-category" class="pill pill-category">Category</span>
+                    <span id="feature-date" class="pill pill-date">Loading date...</span>
+                </div>
+                <div class="countdown-box">
+                    <i class="far fa-clock"></i> Next robot in <span id="countdown-timer">--:--:--</span>
+                </div>
+            </div>
+
+            <div class="stage-body">
+                <!-- 영상 출력 영역 -->
+                <div id="video-container" class="video-wrapper">
+                    <!-- JS에서 자동 렌더링 -->
+                </div>
+
+                <!-- 로봇 상세 정보 영역 -->
+                <div class="robot-details">
+                    <div>
+                        <div class="robot-header">
+                            <h2 id="robot-name" class="robot-name">Loading robot...</h2>
+                        </div>
+                        <p id="robot-desc" class="robot-desc"></p>
+                        <div class="specs-grid">
+                            <div class="spec-box">
+                                <div class="spec-label">Business Area</div>
+                                <div id="robot-area" class="spec-value">-</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Notable Models</div>
+                                <div id="robot-models" class="spec-value">-</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Daily Pool</div>
+                                <div id="robot-pool-info" class="spec-value">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <div class="action-links">
+                            <a id="btn-official-site" href="#" target="_blank" class="btn-action btn-website">
+                                <i class="fas fa-external-link-alt"></i> Official Website
+                            </a>
+                            <a id="btn-youtube-more" href="#" target="_blank" class="btn-action btn-yt-outline">
+                                <i class="fab fa-youtube"></i> More Videos on YouTube
+                            </a>
+                        </div>
+                        <div class="day-controls">
+                            <button id="btn-prev-day" class="btn-action btn-day" onclick="changeDayOffset(-1)">
+                                <i class="fas fa-chevron-left"></i> Previous Day
+                            </button>
+                            <button id="btn-today" class="btn-action btn-day" onclick="resetToToday()">
+                                Today
+                            </button>
+                            <button id="btn-next-day" class="btn-action btn-day" onclick="changeDayOffset(1)">
+                                Next Day <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>&copy; 2026 Learnrobot.com All rights reserved.</span>
+        <span style="margin: 0 10px; opacity: 0.5;">|</span>
+        <a href="privacy.html">Privacy Policy</a>
+    </footer>
+
+    <script>
+        /* =========================================================
+           [선택 설정] 페이지 내 유튜브 영상 직접 임베드 설정
+           1) YouTube Data API v3 키를 넣으면 매일 영상을 자동 검색해 임베드합니다.
+              (무료 할당량으로 하루 1회 캐싱되므로 매우 안정적입니다)
+           2) 또는 특정 회사명과 YouTube 영상 ID를 직접 매핑할 수도 있습니다.
+        ========================================================= */
+        const YOUTUBE_API_KEY = 'AIzaSyATz8La6Q-PkUMMg5LIRfCzwCgZI0ULKSg'; // 예: 'AIzaSy...' (비워두면 깔끔한 유튜브 런처로 동작)
+
+        const CURATED_VIDEO_IDS = {
+            // 예시: 'Boston Dynamics': 'fn3KWM1kuAw'
+        };
+
+        // 휴머노이드(humanoid) 및 생태계(ai, software 등)를 제외한 순수 로봇 카테고리만 허용
+        const NON_HUMANOID_CATEGORIES = [
+            'industrial', 'service', 'home', 'logistics',
+            'wearable', 'mobility', 'marine', 'medical', 'farm'
+        ];
+
+        const CATEGORY_ICONS = {
+            industrial: 'fa-industry',
+            service: 'fa-concierge-bell',
+            home: 'fa-house-signal',
+            logistics: 'fa-truck-fast',
+            wearable: 'fa-person-walking',
+            mobility: 'fa-car-side',
+            marine: 'fa-water',
+            medical: 'fa-heart-pulse',
+            farm: 'fa-tractor'
+        };
+
+        const LAUNCH_DATE = new Date(2026, 11, 1); // 기준일: 2026년 12월 1일 (월은 0부터 시작)
+        let dailyRobotList = [];
+        let dayOffset = 0; // 0 = 오늘, -1 = 어제 ...
+
+        // 모든 방문자가 같은 날 같은 로봇을 보도록 고정 시드 셔플 사용
+        function seededShuffle(array, seed) {
+            const arr = [...array];
+            let s = seed;
+            for (let i = arr.length - 1; i > 0; i--) {
+                s = (s * 1664525 + 1013904223) % 4294967296;
+                const j = s % (i + 1);
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function cleanTitle(rawTitle) {
+            return (rawTitle || 'Unknown Robot').split('<br>')[0].replace(/<[^>]*>/g, '').trim();
+        }
+
+        function getDayIndex(offset) {
+            const now = new Date();
+            const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+            const diffTime = target.getTime() - LAUNCH_DATE.getTime();
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const len = dailyRobotList.length;
+            return ((diffDays % len) + len) % len;
+        }
+
+        function formatDateDisplay(offset) {
+            const now = new Date();
+            const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+            return target.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        async function resolveYouTubeVideoId(robot, searchQuery) {
+            const name = cleanTitle(robot.title);
+
+            // 1. data.js 자체에 videoId가 있거나 수동 매핑이 있는 경우 우선 사용
+            if (robot.videoId) return robot.videoId;
+            if (CURATED_VIDEO_IDS[name]) return CURATED_VIDEO_IDS[name];
+
+            // 2. YouTube Data API 키가 설정된 경우 자동 검색 + localStorage 캐싱
+            if (YOUTUBE_API_KEY) {
+                const cacheKey = `yt_vid_${name}`;
+                const cached = localStorage.getItem(cacheKey);
+                if (cached) return cached;
+
+                try {
+                    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q=${encodeURIComponent(searchQuery)}&key=${YOUTUBE_API_KEY}`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    if (data.items && data.items.length > 0) {
+                        const vid = data.items[0].id.videoId;
+                        localStorage.setItem(cacheKey, vid);
+                        return vid;
+                    }
+                } catch (err) {
+                    console.warn('YouTube API fetch failed, using launcher fallback.', err);
+                }
+            }
+            return null;
+        }
+
+        async function renderDailyRobot() {
+            if (!dailyRobotList.length) {
+                document.getElementById('robot-name').innerText = 'Robot data not found';
+                document.getElementById('robot-desc').innerText = 'Please make sure data.js is in the same folder as this page.';
+                return;
+            }
+
+            const idx = getDayIndex(dayOffset);
+            const robot = dailyRobotList[idx];
+            const name = cleanTitle(robot.title);
+            const catKey = (robot.category || 'robot').toLowerCase();
+            const catDisplay = robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) : 'Robot';
+
+            let modelsText = 'N/A';
+            let firstModel = '';
+            if (Array.isArray(robot.models) && robot.models.length > 0) {
+                modelsText = robot.models.join(', ');
+                firstModel = robot.models[0];
+            } else if (typeof robot.models === 'string' && robot.models.trim()) {
+                modelsText = robot.models.trim();
+                firstModel = robot.models.split(',')[0].trim();
+            }
+
+            const searchQuery = `${name} ${firstModel} robot demo`.trim();
+            const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
+
+            // 배지 & 날짜 업데이트
+            document.getElementById('badge-label').innerText =
+                dayOffset === 0 ? "Today's Featured Robot" : `Archive (${formatDateDisplay(dayOffset)})`;
+            document.getElementById('robot-category').innerText = catDisplay;
+            document.getElementById('feature-date').innerText = formatDateDisplay(dayOffset);
+
+            // 국기 + 회사명
+            const flagHtml = robot.country
+                ? `<span class="fi fi-${robot.country.toLowerCase()}" style="font-size: 1.5rem; border-radius: 3px;"></span>`
+                : `<i class="fas fa-globe" style="color: var(--cyan-light);"></i>`;
+            document.getElementById('robot-name').innerHTML = `${flagHtml} <span>${name}</span>`;
+
+            document.getElementById('robot-desc').innerText =
+                robot.description || 'Explore this innovative robotics company and watch its robots in action.';
+            document.getElementById('robot-area').innerText = robot.businessArea || catDisplay;
+            document.getElementById('robot-models').innerText = modelsText;
+            document.getElementById('robot-pool-info').innerText = `Robot #${idx + 1} of ${dailyRobotList.length} (Non-Humanoid)`;
+
+            document.getElementById('btn-official-site').href = robot.url || '#';
+            document.getElementById('btn-youtube-more').href = ytSearchUrl;
+
+            // 미래 날짜 이동 방지 (오늘까지만)
+            document.getElementById('btn-next-day').disabled = (dayOffset >= 0);
+
+            // 영상 영역 렌더링
+            const videoContainer = document.getElementById('video-container');
+            const videoId = await resolveYouTubeVideoId(robot, searchQuery);
+
+            if (videoId) {
+                videoContainer.innerHTML = `
+                    <iframe
+                        src="https://www.youtube.com/embed/${videoId}?rel=0"
+                        title="${name} Robot Video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            } else {
+                const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
+                videoContainer.innerHTML = `
+                    <div class="video-launcher">
+                        <i class="fas ${iconClass} launcher-icon"></i>
+                        <div class="launcher-title">${name}${firstModel ? ' — ' + firstModel : ''}</div>
+                        <p class="launcher-sub">Click below to watch real-world demo videos of this ${catDisplay} robot on YouTube.</p>
+                        <a href="${ytSearchUrl}" target="_blank" class="play-yt-btn">
+                            <i class="fab fa-youtube"></i> Watch Robot Video
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        function changeDayOffset(delta) {
+            if (dayOffset + delta > 0) return;
+            dayOffset += delta;
+            renderDailyRobot();
+        }
+
+        function resetToToday() {
+            dayOffset = 0;
+            renderDailyRobot();
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            const diff = tomorrow - now;
+
+            const h = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
+            const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+            const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+            const timerEl = document.getElementById('countdown-timer');
+            if (timerEl) timerEl.innerText = `${h}:${m}:${s}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof links !== 'undefined' && Array.isArray(links)) {
+                const filtered = links.filter(item =>
+                    item.category && NON_HUMANOID_CATEGORIES.includes(item.category.toLowerCase())
+                );
+                dailyRobotList = seededShuffle(filtered, 20261205);
+            }
+            renderDailyRobot();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
