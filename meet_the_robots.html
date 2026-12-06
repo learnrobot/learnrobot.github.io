@@ -21,7 +21,7 @@
     <style>
         :root {
             --bg-dark: #0f1216;
-            --bg-card: rgba(26, 31, 38, 0.85);
+            --bg-card: rgba(26, 31, 38, 0.88);
             --cyan: #2C9999;
             --cyan-light: #86D1D1;
             --yellow: #FFFB03;
@@ -33,9 +33,14 @@
 
         body {
             background-color: var(--bg-dark);
+            /* 👇 기존 radial-gradient 대신 어두운 반투명 필터 + 배경 이미지 적용 */
             background-image:
-                radial-gradient(circle at 20% 20%, rgba(44, 153, 153, 0.14), transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(255, 251, 3, 0.06), transparent 45%);
+                linear-gradient(rgba(15, 18, 22, 0.8), rgba(15, 18, 22, 0.8)),
+                url('image/3.future_world.png');
+            background-size: cover;       /* 화면을 꽉 채우되 비율 유지 */
+            background-position: center;  /* 이미지 중앙 정렬 */
+            background-repeat: no-repeat; /* 반복 방지 */
+            background-attachment: fixed; /* 스크롤해도 배경 고정 */
             color: var(--text-main);
             font-family: 'Chakra Petch', sans-serif;
             min-height: 100vh;
@@ -44,116 +49,288 @@
         }
 
         /* --- Header --- */
-/* 기존 header, main, .page-intro, .stage-card 부분을 아래로 교체 */
-header {
-    height: 62px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 1.8rem;
-    background: rgba(15, 18, 22, 0.88);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(44, 153, 153, 0.35);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+        /* --- Tour 페이지와 동일한 상단 헤더 & 전광판 --- */
+        header {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(4px) saturate(120%);
+            -webkit-backdrop-filter: blur(4px) saturate(120%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            z-index: 9999;
+            gap: 20px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+        }
+        .logo-link { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 15px; }
+        .logo-image { height: 60px; width: auto; object-fit: contain; border-radius: 50%; }
 
-.logo-image { height: 38px; width: auto; border-radius: 50%; }
-.logo-text .top { color: #ffffff; font-size: 1.1rem; font-weight: 900; }
-.logo-text .bottom { color: var(--yellow); font-size: 1.6rem; font-weight: 900; margin-left: 18px; }
-.header-left { display: flex; align-items: center; gap: 20px; }
-.logo-link { text-decoration: none; display: flex; align-items: center; gap: 12px; }
-.logo-text { font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.85; }
-.header-nav { display: flex; align-items: center; gap: 12px; }
-.nav-btn {
-    background: rgba(44, 153, 153, 0.12);
-    border: 1px solid var(--cyan);
-    color: var(--cyan-light);
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.25s ease;
-}
-.nav-btn:hover { background: var(--cyan); color: #fff; box-shadow: 0 0 12px rgba(44, 153, 153, 0.6); }
-.daily-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 251, 3, 0.12);
-    border: 1px solid var(--yellow);
-    color: var(--yellow);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 700;
-}
+        .header-ad-box {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90px;
+            max-width: 728px;
+            overflow: hidden;
+            margin: 0 20px;
+        }
 
-main {
-    flex: 1;
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
+        /* 우측 버튼 (Hall of Fame / 언어 / SNS) */
+        .auth-buttons { display: flex; gap: 15px; align-items: center; }
+        .lang-wrapper { position: relative; z-index: 1000; display: flex; gap: 10px; }
+        .lang-btn {
+            background: transparent;
+            border: 2px solid #2C9999;
+            color: #2C9999;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+        }
+        .lang-btn:hover, .lang-btn.active { border-color: #FFFB03; color: #FFFB03; box-shadow: 0 0 10px rgba(255, 251, 3, 0.3); }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid #2C9999;
+            border-radius: 8px;
+            width: 160px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .lang-dropdown.show { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .lang-dropdown a {
+            padding: 10px 15px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .lang-dropdown a:hover { background: rgba(44, 153, 153, 0.2); color: #FFFB03; }
+        .lang-dropdown a:last-child { border-bottom: none; }
 
-.page-intro {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 0.9rem;
-}
+        .sns-icons { display: flex; gap: 15px; align-items: center; }
+        .sns-icons a { color: #2C9999; font-size: 1.8rem; display: inline-block; transition: color 0.3s ease, transform 0.3s ease; }
+        .sns-icons a:hover { color: #FFFB03; transform: translateY(-5px); }
 
-.page-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-    font-weight: 900;
-    color: #ffffff;
-    text-shadow: 0 0 15px rgba(134, 209, 209, 0.35);
-    margin: 0;
-}
+        .email-hover-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+        .email-tooltip {
+            position: absolute;
+            top: 40px;
+            right: 50%;
+            transform: translateX(50%) translateY(10px);
+            background: rgba(10, 15, 20, 0.95);
+            border: 1px solid #FFFB03;
+            color: #FFFB03;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8), 0 0 10px rgba(255, 251, 3, 0.2);
+            pointer-events: none;
+            z-index: 100;
+        }
+        .email-hover-wrap:hover .email-tooltip { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
 
-.page-subtitle {
-    color: var(--text-sub);
-    font-size: 0.95rem;
-}
+        /* 구글 번역 상단 배너 숨김 */
+        .goog-te-banner-frame, .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body > .skiptranslate { display: none !important; }
+        body { top: 0px !important; position: static !important; margin-top: 0px !important; }
+        .goog-tooltip { display: none !important; }
+        .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
 
-.stage-card {
-    background: var(--bg-card);
-    border: 1px solid rgba(44, 153, 153, 0.45);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-}
+        /* Who makes Robots 전광판 (Ticker) */
+        .ticker-wrapper {
+            display: flex;
+            align-items: center;
+            height: 31px;
+            flex-shrink: 0;
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(44, 153, 153, 0.4);
+            border-bottom: 1px solid rgba(44, 153, 153, 0.4);
+            width: 100%;
+            z-index: 50;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .ticker-label {
+            position: relative;
+            flex-shrink: 0;
+            background: #2C9999;
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 0 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.9);
+        }
+        .ticker-label::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-left: 10px solid #2C9999;
+        }
+        .ticker-container { flex-grow: 1; overflow: hidden; display: flex; margin-left: 15px; }
+        .ticker-content { display: flex; width: max-content; animation: tickerScroll 2000s linear infinite; }
+        .ticker-content:hover { animation-play-state: paused; }
+        .ticker-track { display: flex; gap: 40px; padding-right: 40px; }
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 2px 8px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .ticker-item:hover { background: rgba(255, 255, 255, 0.1); }
+        .ticker-item .fi, .ticker-item .fa-globe { font-size: 1.8rem !important; border-radius: 3px; line-height: 1; flex-shrink: 0; }
+        .ticker-item .co-name { color: #ffffff; font-weight: 700; letter-spacing: 0.5px; }
+        .ticker-item .co-desc { color: #FFFB03; font-weight: 500; font-size: 0.95rem; }
+        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-.stage-top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 10px 18px;
-    background: rgba(44, 153, 153, 0.14);
-    border-bottom: 1px solid rgba(44, 153, 153, 0.3);
-}
+        /* Hall of Fame 팝업 모달 */
+        .wiki-modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 10000;
+            justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s;
+        }
+        .wiki-modal-box {
+            background: rgba(15, 20, 25, 0.95); border: 2px solid #9b59b6; border-radius: 15px;
+            width: 90%; max-width: 450px; padding: 25px; text-align: center; position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(155, 89, 182, 0.2);
+            transform: translateY(20px); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .wiki-close { position: absolute; top: 15px; right: 20px; color: #ccc; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
+        .wiki-close:hover { color: #FF5555; transform: scale(1.2); }
+        .wiki-img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; border: 1px solid #555; }
+        .visit-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: #9b59b6; color: #fff !important; font-weight: 900; text-decoration: none;
+            width: 100%; border-radius: 6px; padding: 8px 0; transition: all 0.3s ease;
+        }
+        .visit-btn:hover { transform: scale(1.03); opacity: 0.9; }
 
-/* [신규 추가] 왼쪽 영상(1.55) : 오른쪽 설명(1) 좌우 2단 배치 */
-.stage-body {
-    display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    align-items: stretch;
-}
+        /* 모바일 헤더 대응 */
+        @media (max-width: 1024px) {
+            header { padding: 0 12px; gap: 8px; }
+            .header-ad-box { display: none; }
+            .sns-icons { display: none; }
+            .logo-image { height: 40px !important; }
+            .lang-btn .hof-label { display: none; }
+            .lang-btn { padding: 4px 8px; font-size: 0.85rem; }
+        }
+        @media (max-width: 768px) {
+            .ticker-label { font-size: 0.7rem; padding: 0 10px; }
+            .ticker-item { font-size: 0.9rem; }
+            .ticker-item .fi, .ticker-item .fa-globe { font-size: 1.5rem !important; }
+        }
+
+        .daily-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 251, 3, 0.12);
+            border: 1px solid var(--yellow);
+            color: var(--yellow);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .page-intro {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 0.9rem;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(134, 209, 209, 0.35);
+            margin: 0;
+        }
+
+        .page-subtitle {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+       .stage-card {
+            background: rgba(18, 24, 32, 0.58); /* 투명도 조절 (낮을수록 배경이 더 잘 비침) */
+            backdrop-filter: blur(12px) saturate(120%);
+            -webkit-backdrop-filter: blur(12px) saturate(120%);
+            border: 1px solid rgba(134, 209, 209, 0.35);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(44, 153, 153, 0.08);
+        }
+
+        .stage-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 18px;
+            background: rgba(44, 153, 153, 0.14);
+            border-bottom: 1px solid rgba(44, 153, 153, 0.3);
+        }
+
         .meta-pills {
             display: flex;
             align-items: center;
@@ -164,13 +341,8 @@ main {
         .pill {
             padding: 4px 12px;
             border-radius: 6px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 700;
-        }
-
-        .pill-category {
-            background: var(--cyan);
-            color: #fff;
         }
 
         .pill-date {
@@ -179,16 +351,256 @@ main {
             border: 1px solid rgba(134, 209, 209, 0.3);
         }
 
+        .pill-pool {
+            background: rgba(44, 153, 153, 0.18);
+            color: #d8f3f3;
+            border: 1px solid rgba(44, 153, 153, 0.4);
+        }
+
         .countdown-box {
             font-size: 0.9rem;
             color: var(--yellow);
             font-weight: 600;
         }
 
-        /* --- Video Container (16:9) --- */
+        /* [핵심 변경] 왼쪽 텍스트 정보(1) : 오른쪽 유튜브 영상(1.5) */
+        .stage-body {
+            display: grid;
+            grid-template-columns: 1.5fr 1.5fr;
+            align-items: stretch;
+        }
+
+        /* --- 왼쪽: 로봇 정보 영역 --- */
+        .robot-details {
+            padding: 1.6rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 1.2rem;
+        }
+		/* 왼쪽 정보 리스트 (Model / Sector / Description / Company) */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .info-row.company-line {
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-label {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        /* Model 줄만 노란색 강조 */
+        .info-row.model-line .info-label {
+            color: var(--yellow);
+        }
+
+        .info-value-model {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+            font-weight: 900;
+            color: var(--yellow);
+            line-height: 1.2;
+            text-shadow: 0 0 14px rgba(255, 251, 3, 0.25);
+        }
+
+        .info-value-sector {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .info-value-sector i {
+            color: #ffffff;
+        }
+
+        .info-value-desc {
+            color: #ffffff;
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .info-value-company {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .info-value-company .company-info {
+            color: #ffffff;
+            font-size: 0.98rem;
+        }
+
+        /* 1순위: 가장 크게 보이는 로봇 분류 (Cleaning / Farming / Factory 등) */
+        .robot-category-hero {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+            font-weight: 900;
+            color: var(--yellow);
+            line-height: 1.15;
+            text-shadow: 0 0 18px rgba(255, 251, 3, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .robot-category-hero i {
+            font-size: 0.85em;
+            color: var(--cyan-light);
+        }
+
+        .robot-sub-area {
+            font-size: 0.88rem;
+            color: var(--cyan-light);
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+            letter-spacing: 0.4px;
+        }
+
+        /* 2순위: 분류보다 작은 모델명 */
+        .robot-model-block {
+            margin-bottom: 1rem;
+            padding-left: 12px;
+            border-left: 3px solid var(--cyan);
+        }
+
+        .model-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+            margin-bottom: 2px;
+        }
+
+        .robot-model-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        /* 3순위: 크지 않은 텍스트로 회사명 + 홈페이지 나란히 배열 */
+        .company-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 1rem;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .company-site-link {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--cyan-light);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(44, 153, 153, 0.18);
+            border: 1px solid rgba(134, 209, 209, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .company-site-link:hover {
+            background: var(--cyan);
+            color: #ffffff;
+        }
+
+        .robot-desc {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        /* 하단 컨트롤 영역 */
+        .action-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .day-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .day-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action {
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-yt-outline { background: transparent; border-color: var(--yellow); color: var(--yellow); }
+        .btn-yt-outline:hover { background: rgba(255, 251, 3, 0.15); }
+        .btn-day { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; }
+        .btn-day:hover:not(:disabled) { border-color: var(--cyan-light); color: var(--cyan-light); }
+        .btn-day:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        /* --- 오른쪽: Video Container (16:9) --- */
         .video-wrapper {
             position: relative;
             width: 100%;
+            min-height: 360px;
             aspect-ratio: 16 / 9;
             background: #07090c;
             display: flex;
@@ -203,7 +615,6 @@ main {
             border: none;
         }
 
-        /* API 키 없이 바로 쓸 때 보여지는 인터랙티브 비디오 런처 */
         .video-launcher {
             position: relative;
             width: 100%;
@@ -218,6 +629,7 @@ main {
                 linear-gradient(135deg, rgba(15, 24, 30, 0.95), rgba(10, 12, 16, 0.98)),
                 repeating-linear-gradient(0deg, rgba(44, 153, 153, 0.05) 0px, rgba(44, 153, 153, 0.05) 1px, transparent 1px, transparent 28px);
         }
+		
 
         .launcher-icon {
             font-size: 3.2rem;
@@ -227,8 +639,8 @@ main {
         }
 
         .launcher-title {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.3rem, 2.2vw, 1.8rem);
             font-weight: 700;
             color: #fff;
             margin-bottom: 8px;
@@ -236,9 +648,9 @@ main {
 
         .launcher-sub {
             color: var(--text-sub);
-            font-size: 0.98rem;
-            max-width: 520px;
-            margin-bottom: 24px;
+            font-size: 0.95rem;
+            max-width: 460px;
+            margin-bottom: 22px;
         }
 
         .play-yt-btn {
@@ -248,9 +660,9 @@ main {
             background: var(--yellow);
             color: #111;
             font-family: 'Chakra Petch', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            padding: 14px 30px;
+            padding: 13px 28px;
             border-radius: 50px;
             text-decoration: none;
             box-shadow: 0 0 22px rgba(255, 251, 3, 0.45);
@@ -263,147 +675,115 @@ main {
         }
 
         .play-yt-btn i {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             color: #d90429;
         }
 
-        /* --- Robot Details --- */
-        /* 기존 .robot-details ~ footer 부분을 아래로 교체 */
-.robot-details {
-    padding: 1.2rem 1.4rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
+        footer {
+            text-align: center;
+            padding: 0.7rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        footer a { color: inherit; text-decoration: none; font-weight: 700; }
 
-.robot-name {
-    font-family: 'Rajdhani', sans-serif;
-    font-size: clamp(1.5rem, 2.2vw, 2rem);
-    font-weight: 700;
-    color: var(--yellow);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.robot-desc {
-    color: #e2e8f0;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 1rem;
-}
-
-.specs-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 1rem;
-}
-
-.spec-box {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 8px 12px;
-}
-
-.spec-box:last-child {
-    grid-column: span 2;
-}
-
-.action-row {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-top: 0.9rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.action-links, .day-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.btn-action {
-    padding: 8px 14px;
-    border-radius: 7px;
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-}
-.spec-label { font-size: 0.78rem; color: var(--cyan-light); font-weight: 700; margin-bottom: 3px; }
-.spec-value { font-size: 0.92rem; color: #fff; word-break: break-word; }
-.btn-website { background: var(--cyan); color: #fff; }
-.btn-website:hover { background: #36b5b5; box-shadow: 0 0 12px rgba(44, 153, 153, 0.6); }
-.btn-yt-outline { background: transparent; border-color: var(--yellow); color: var(--yellow); }
-.btn-yt-outline:hover { background: rgba(255, 251, 3, 0.15); }
-.btn-day { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; }
-.btn-day:hover:not(:disabled) { border-color: var(--cyan-light); color: var(--cyan-light); }
-.btn-day:disabled { opacity: 0.35; cursor: not-allowed; }
-footer a { color: inherit; text-decoration: none; font-weight: 700; }
-
-footer {
-    text-align: center;
-    padding: 0.7rem;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 0.8rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-@media (max-width: 960px) {
-    .stage-body { grid-template-columns: 1fr; }
-    .robot-details { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-}
+        @media (max-width: 960px) {
+            .stage-body { grid-template-columns: 1fr; }
+            .robot-details { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="header-left">
-            <a href="index.html" class="logo-link">
-                <img src="image/favicon.png" alt="LearnRobot Logo" class="logo-image">
-                <div class="logo-text">
-                    <span class="top">LEARN</span>
-                    <span class="bottom">ROBOT</span>
+        <div style="flex: 1; display: flex; justify-content: flex-start;">
+            <a href="index.html" class="logo-link" style="text-decoration: none;">
+                <div class="logo" style="display: flex; align-items: center; gap: clamp(5px, 2vw, 15px);">
+                    <img src="image/favicon.png" alt="Logo" class="logo-image" style="height: clamp(45px, 10vw, 65px); width: auto; border-radius: 50%;">
+                    <div style="font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.8; margin-top: 5px;">
+                        <span style="color: #ffffff; font-size: clamp(1.3rem, 5vw, 2.2rem); font-weight: 900; z-index: 2; letter-spacing: 1px; -webkit-text-stroke: 0.3px #000;">LEARN</span>
+                        <span style="color: #FFFB03; font-size: clamp(1.8rem, 8vw, 3.6rem); font-weight: 900; z-index: 1; margin-left: clamp(15px, 6vw, 50px); margin-top: -5px; -webkit-text-stroke: 0.3px #000;">ROBOT</span>
+                    </div>
                 </div>
             </a>
         </div>
-        <div class="header-nav">
-            <a href="index.html" class="nav-btn" title="Home">
-                <i class="fas fa-home"></i> <span>Home</span>
-            </a>
-            <a href="industry_portal.html" class="nav-btn" title="Industry Portal">
-                <i class="fas fa-th-large"></i> <span>Industry Portal</span>
-            </a>
+
+        <!-- Tour 페이지와 동일한 상단 애드센스 배너 -->
+        <div class="header-ad-box">
+            <ins class="adsbygoogle"
+                 style="display:inline-block; width:100%; max-width:728px; height:90px;"
+                 data-ad-client="ca-pub-2674022896970936"
+                 data-ad-slot="2262766753"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <div class="auth-buttons" style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 20px;">
+            <div class="lang-wrapper">
+                <button class="lang-btn" onclick="openRobotWiki()" style="border-color: #9b59b6; color: #9b59b6;">
+                    <i class="fas fa-book"></i>
+                    <span class="hof-label notranslate">Hall of Fame</span>
+                </button>
+                <button class="lang-btn" onclick="toggleLanguageMenu()" title="Select Language">
+                    <i class="fas fa-globe"></i>
+                    <span id="lang-current-text" class="notranslate">EN</span>
+                    <i class="fas fa-caret-down"></i>
+                </button>
+                <div id="lang-dropdown" class="lang-dropdown">
+                    <a href="#" onclick="changeLanguage('en'); return false;"><span class="fi fi-us"></span> English</a>
+                    <a href="#" onclick="changeLanguage('zh-CN'); return false;"><span class="fi fi-cn"></span> Chinese</a>
+                    <a href="#" onclick="changeLanguage('ko'); return false;"><span class="fi fi-kr"></span> Korean</a>
+                    <a href="#" onclick="changeLanguage('ja'); return false;"><span class="fi fi-jp"></span> Japanese</a>
+                    <a href="#" onclick="changeLanguage('es'); return false;"><span class="fi fi-es"></span> Spanish</a>
+                    <a href="#" onclick="changeLanguage('fr'); return false;"><span class="fi fi-fr"></span> French</a>
+                    <a href="#" onclick="changeLanguage('de'); return false;"><span class="fi fi-de"></span> German</a>
+                    <a href="#" onclick="changeLanguage('pt'); return false;"><span class="fi fi-pt"></span> Portuguese</a>
+                    <a href="#" onclick="changeLanguage('it'); return false;"><span class="fi fi-it"></span> Italian</a>
+                    <a href="#" onclick="changeLanguage('ru'); return false;"><span class="fi fi-ru"></span> Russian</a>
+                </div>
+            </div>
+
+            <div id="google_translate_element" style="position: absolute; bottom: 0; left: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0;"></div>
+
+            <div class="sns-icons">
+                <div class="email-hover-wrap">
+                    <a href="#" onclick="copyEmail(event)">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <div class="email-tooltip" id="email-tooltip-text">click to copy</div>
+                </div>
+                <a href="https://www.instagram.com/learnrobot" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/learnrobot" target="_blank">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+            </div>
         </div>
     </header>
 
+    <!-- Who makes Robots 전광판 -->
+    <div class="ticker-wrapper">
+        <div class="ticker-label">Who makes Robots</div>
+        <div class="ticker-container">
+            <div class="ticker-content" id="ticker-content"></div>
+        </div>
+    </div>
+
     <main>
-        <div class="page-intro">
-            <div class="daily-badge">
-                <i class="fas fa-robot"></i>
-                <span id="badge-label">Today's Featured Robot</span>
-            </div>
+  <div class="page-intro">
+            
             <h1 class="page-title">Meet the Robots</h1>
-            <p class="page-subtitle">Beyond humanoids — discover one fascinating real-world robot every day.</p>
+            
         </div>
 
         <section class="stage-card">
             <div class="stage-top-bar">
                 <div class="meta-pills">
-                    <span id="robot-category" class="pill pill-category">Category</span>
                     <span id="feature-date" class="pill pill-date">Loading date...</span>
+                    
                 </div>
                 <div class="countdown-box">
                     <i class="far fa-clock"></i> Next robot in <span id="countdown-timer">--:--:--</span>
@@ -411,55 +791,62 @@ footer {
             </div>
 
             <div class="stage-body">
-                <!-- 영상 출력 영역 -->
-                <div id="video-container" class="video-wrapper">
-                    <!-- JS에서 자동 렌더링 -->
-                </div>
-
-                <!-- 로봇 상세 정보 영역 -->
+                <!-- 왼쪽: 분류 -> 모델명 -> 회사명/홈페이지 -->
                 <div class="robot-details">
-                    <div>
-                        <div class="robot-header">
-                            <h2 id="robot-name" class="robot-name">Loading robot...</h2>
+                    <div class="info-list">
+                        <!-- 1. Model (노란색) -->
+                        <div class="info-row model-line">
+                            <span class="info-label">Model :</span>
+                            <div id="robot-models" class="info-value-model">-</div>
                         </div>
-                        <p id="robot-desc" class="robot-desc"></p>
-                        <div class="specs-grid">
-                            <div class="spec-box">
-                                <div class="spec-label">Business Area</div>
-                                <div id="robot-area" class="spec-value">-</div>
+
+                        <!-- 2. Sector (흰색) -->
+                        <div class="info-row">
+                            <span class="info-label">Sector :</span>
+                            <div id="robot-category-hero" class="info-value-sector">
+                                <i class="fas fa-robot"></i> <span>Loading...</span>
                             </div>
-                            <div class="spec-box">
-                                <div class="spec-label">Notable Models</div>
-                                <div id="robot-models" class="spec-value">-</div>
-                            </div>
-                            <div class="spec-box">
-                                <div class="spec-label">Daily Pool</div>
-                                <div id="robot-pool-info" class="spec-value">-</div>
+                        </div>
+
+                        <!-- 3. Description (흰색) -->
+                        <div class="info-row">
+                            <span class="info-label">Description :</span>
+                            <p id="robot-desc" class="info-value-desc"></p>
+                        </div>
+
+                        <!-- 4. Company + 오른쪽 homepage 링크 (흰색) -->
+                        <div class="info-row company-line">
+                            <span class="info-label">Company :</span>
+                            <div class="info-value-company">
+                                <div id="robot-company" class="company-info">Loading company...</div>
+                                <a id="btn-official-site" href="#" target="_blank" class="company-site-link">
+                                    Official Website <i class="fas fa-external-link-alt"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
 
                     <div class="action-row">
-                        <div class="action-links">
-                            <a id="btn-official-site" href="#" target="_blank" class="btn-action btn-website">
-                                <i class="fas fa-external-link-alt"></i> Official Website
-                            </a>
-                            <a id="btn-youtube-more" href="#" target="_blank" class="btn-action btn-yt-outline">
-                                <i class="fab fa-youtube"></i> More Videos on YouTube
-                            </a>
-                        </div>
                         <div class="day-controls">
-                            <button id="btn-prev-day" class="btn-action btn-day" onclick="changeDayOffset(-1)">
-                                <i class="fas fa-chevron-left"></i> Previous Day
-                            </button>
-                            <button id="btn-today" class="btn-action btn-day" onclick="resetToToday()">
-                                Today
-                            </button>
-                            <button id="btn-next-day" class="btn-action btn-day" onclick="changeDayOffset(1)">
-                                Next Day <i class="fas fa-chevron-right"></i>
-                            </button>
+                            <div class="day-nav-group">
+                                <button id="btn-prev-day" class="btn-action btn-day" onclick="changeDayOffset(-1)">
+                                    <i class="fas fa-chevron-left"></i> Prev
+                                </button>
+                                <button id="btn-today" class="btn-action btn-day" onclick="resetToToday()">
+                                    Today
+                                </button>
+                                <button id="btn-next-day" class="btn-action btn-day" onclick="changeDayOffset(1)">
+                                    Next <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                           
                         </div>
                     </div>
+                </div>
+
+                <!-- 오른쪽: 유튜브 영상 출력 영역 -->
+                <div id="video-container" class="video-wrapper">
+                    <!-- JS에서 자동 렌더링 -->
                 </div>
             </div>
         </section>
@@ -473,22 +860,30 @@ footer {
 
     <script>
         /* =========================================================
-           [선택 설정] 페이지 내 유튜브 영상 직접 임베드 설정
-           1) YouTube Data API v3 키를 넣으면 매일 영상을 자동 검색해 임베드합니다.
-              (무료 할당량으로 하루 1회 캐싱되므로 매우 안정적입니다)
-           2) 또는 특정 회사명과 YouTube 영상 ID를 직접 매핑할 수도 있습니다.
+           특정 로봇의 유튜브 영상 ID를 직접 지정하면 페이지 안에서 바로 재생됩니다.
+           (공개 저장소 보안 알림 방지를 위해 API 키는 비워두었습니다.)
         ========================================================= */
-        const YOUTUBE_API_KEY = 'AIzaSyATz8La6Q-PkUMMg5LIRfCzwCgZI0ULKSg'; // 예: 'AIzaSy...' (비워두면 깔끔한 유튜브 런처로 동작)
-
         const CURATED_VIDEO_IDS = {
-            // 예시: 'Boston Dynamics': 'fn3KWM1kuAw'
+            // 예시: 'Diligent Robotics (Moxi)': '여기에_유튜브_영상ID'
         };
 
-        // 휴머노이드(humanoid) 및 생태계(ai, software 등)를 제외한 순수 로봇 카테고리만 허용
         const NON_HUMANOID_CATEGORIES = [
             'industrial', 'service', 'home', 'logistics',
             'wearable', 'mobility', 'marine', 'medical', 'farm'
         ];
+
+        // 초보자도 한눈에 와닿는 직관적인 분류명 매핑
+        const FRIENDLY_CATEGORY_LABELS = {
+            industrial: 'Factory Robot',
+            service: 'Service Robot',
+            home: 'Home & Cleaning Robot',
+            logistics: 'Delivery & Logistics Robot',
+            wearable: 'Wearable Robot',
+            mobility: 'Autonomous Mobility',
+            marine: 'Ocean & Marine Robot',
+            medical: 'Medical Robot',
+            farm: 'Farming Robot'
+        };
 
         const CATEGORY_ICONS = {
             industrial: 'fa-industry',
@@ -502,11 +897,10 @@ footer {
             farm: 'fa-tractor'
         };
 
-        const LAUNCH_DATE = new Date(2026, 11, 1); // 기준일: 2026년 12월 1일 (월은 0부터 시작)
+        const LAUNCH_DATE = new Date(2026, 11, 1);
         let dailyRobotList = [];
-        let dayOffset = 0; // 0 = 오늘, -1 = 어제 ...
+        let dayOffset = 0;
 
-        // 모든 방문자가 같은 날 같은 로봇을 보도록 고정 시드 셔플 사용
         function seededShuffle(array, seed) {
             const arr = [...array];
             let s = seed;
@@ -519,7 +913,7 @@ footer {
         }
 
         function cleanTitle(rawTitle) {
-            return (rawTitle || 'Unknown Robot').split('<br>')[0].replace(/<[^>]*>/g, '').trim();
+            return (rawTitle || 'Unknown Company').split('<br>')[0].replace(/<[^>]*>/g, '').trim();
         }
 
         function getDayIndex(offset) {
@@ -541,49 +935,22 @@ footer {
             });
         }
 
-        async function resolveYouTubeVideoId(robot, searchQuery) {
-            const name = cleanTitle(robot.title);
-
-            // 1. data.js 자체에 videoId가 있거나 수동 매핑이 있는 경우 우선 사용
-            if (robot.videoId) return robot.videoId;
-            if (CURATED_VIDEO_IDS[name]) return CURATED_VIDEO_IDS[name];
-
-            // 2. YouTube Data API 키가 설정된 경우 자동 검색 + localStorage 캐싱
-            if (YOUTUBE_API_KEY) {
-                const cacheKey = `yt_vid_${name}`;
-                const cached = localStorage.getItem(cacheKey);
-                if (cached) return cached;
-
-                try {
-                    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q=${encodeURIComponent(searchQuery)}&key=${YOUTUBE_API_KEY}`;
-                    const res = await fetch(url);
-                    const data = await res.json();
-                    if (data.items && data.items.length > 0) {
-                        const vid = data.items[0].id.videoId;
-                        localStorage.setItem(cacheKey, vid);
-                        return vid;
-                    }
-                } catch (err) {
-                    console.warn('YouTube API fetch failed, using launcher fallback.', err);
-                }
-            }
-            return null;
-        }
-
-        async function renderDailyRobot() {
+        function renderDailyRobot() {
             if (!dailyRobotList.length) {
-                document.getElementById('robot-name').innerText = 'Robot data not found';
+                document.getElementById('robot-category-hero').innerText = 'Robot data not found';
                 document.getElementById('robot-desc').innerText = 'Please make sure data.js is in the same folder as this page.';
                 return;
             }
 
             const idx = getDayIndex(dayOffset);
             const robot = dailyRobotList[idx];
-            const name = cleanTitle(robot.title);
+            const companyName = cleanTitle(robot.title);
             const catKey = (robot.category || 'robot').toLowerCase();
-            const catDisplay = robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) : 'Robot';
+            const friendlyCategory = FRIENDLY_CATEGORY_LABELS[catKey] ||
+                (robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) + ' Robot' : 'Robot');
+            const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
 
-            let modelsText = 'N/A';
+            let modelsText = '';
             let firstModel = '';
             if (Array.isArray(robot.models) && robot.models.length > 0) {
                 modelsText = robot.models.join(', ');
@@ -591,55 +958,59 @@ footer {
             } else if (typeof robot.models === 'string' && robot.models.trim()) {
                 modelsText = robot.models.trim();
                 firstModel = robot.models.split(',')[0].trim();
+            } else {
+                modelsText = companyName;
             }
 
-            const searchQuery = `${name} ${firstModel} robot demo`.trim();
+            const searchQuery = `${companyName} ${firstModel} robot demo`.trim();
             const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
 
-            // 배지 & 날짜 업데이트
-            document.getElementById('badge-label').innerText =
-                dayOffset === 0 ? "Today's Featured Robot" : `Archive (${formatDateDisplay(dayOffset)})`;
-            document.getElementById('robot-category').innerText = catDisplay;
+            // 상단 바 업데이트
+            
             document.getElementById('feature-date').innerText = formatDateDisplay(dayOffset);
+            
 
-            // 국기 + 회사명
+            // 1. 가장 큰 분류명 + 세부 분야
+            document.getElementById('robot-category-hero').innerHTML =
+                `<i class="fas ${iconClass}"></i> <span>${friendlyCategory}</span>`;
+            
+
+            // 2. 모델명
+            document.getElementById('robot-models').innerText = modelsText;
+
+            // 3. 회사명(국기 포함) + 공식 홈페이지
             const flagHtml = robot.country
-                ? `<span class="fi fi-${robot.country.toLowerCase()}" style="font-size: 1.5rem; border-radius: 3px;"></span>`
-                : `<i class="fas fa-globe" style="color: var(--cyan-light);"></i>`;
-            document.getElementById('robot-name').innerHTML = `${flagHtml} <span>${name}</span>`;
+                ? `<span class="fi fi-${robot.country.toLowerCase()}" style="font-size: 1.15rem; border-radius: 2px;"></span>`
+                : `<i class="fas fa-building" style="color: var(--cyan-light);"></i>`;
+            document.getElementById('robot-company').innerHTML = `${flagHtml} <span>${companyName}</span>`;
+            document.getElementById('btn-official-site').href = robot.url || '#';
 
+            // 설명 및 링크
             document.getElementById('robot-desc').innerText =
                 robot.description || 'Explore this innovative robotics company and watch its robots in action.';
-            document.getElementById('robot-area').innerText = robot.businessArea || catDisplay;
-            document.getElementById('robot-models').innerText = modelsText;
-            document.getElementById('robot-pool-info').innerText = `Robot #${idx + 1} of ${dailyRobotList.length} (Non-Humanoid)`;
+            
 
-            document.getElementById('btn-official-site').href = robot.url || '#';
-            document.getElementById('btn-youtube-more').href = ytSearchUrl;
-
-            // 미래 날짜 이동 방지 (오늘까지만)
             document.getElementById('btn-next-day').disabled = (dayOffset >= 0);
 
-            // 영상 영역 렌더링
+            // 오른쪽 유튜브 영역 렌더링
             const videoContainer = document.getElementById('video-container');
-            const videoId = await resolveYouTubeVideoId(robot, searchQuery);
+            const videoId = robot.videoId || CURATED_VIDEO_IDS[companyName] || '';
 
             if (videoId) {
                 videoContainer.innerHTML = `
                     <iframe
                         src="https://www.youtube.com/embed/${videoId}?rel=0"
-                        title="${name} Robot Video"
+                        title="${companyName} Robot Video"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                     </iframe>
                 `;
             } else {
-                const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
                 videoContainer.innerHTML = `
                     <div class="video-launcher">
                         <i class="fas ${iconClass} launcher-icon"></i>
-                        <div class="launcher-title">${name}${firstModel ? ' — ' + firstModel : ''}</div>
-                        <p class="launcher-sub">Click below to watch real-world demo videos of this ${catDisplay} robot on YouTube.</p>
+                        <div class="launcher-title">${friendlyCategory}</div>
+                        <p class="launcher-sub">Watch <strong>${firstModel || companyName}</strong> in action on YouTube.</p>
                         <a href="${ytSearchUrl}" target="_blank" class="play-yt-btn">
                             <i class="fab fa-youtube"></i> Watch Robot Video
                         </a>
@@ -683,6 +1054,158 @@ footer {
             updateCountdown();
             setInterval(updateCountdown, 1000);
         });
+    </script>
+	<!-- Hall of Fame 팝업 -->
+    <div id="wiki-overlay" class="wiki-modal-overlay" onclick="closeRobotWiki(event)">
+        <div class="wiki-modal-box" onclick="event.stopPropagation()">
+            <i class="fas fa-times wiki-close" onclick="closeRobotWiki()"></i>
+            <div style="color: #9b59b6; font-family: 'Orbitron', sans-serif; font-weight: bold; margin-bottom: 15px;">
+                <i class="fab fa-wikipedia-w"></i> Hall of Fame
+            </div>
+            <img id="wiki-img" class="wiki-img" src="" alt="Robot Image" style="display:none;">
+            <h2 id="wiki-title" style="color: #fff; font-weight: 900; margin-bottom: 10px;">Loading...</h2>
+            <p id="wiki-desc" style="color: #ccc; font-size: 0.95rem; line-height: 1.5;">Connecting to Wikipedia...</p>
+            <a id="wiki-link" href="#" target="_blank" class="visit-btn" style="margin-top:10px;">
+                Read Full Article <i class="fas fa-external-link-alt" style="font-size:0.8rem;"></i>
+            </a>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>
+        // 1. Who makes Robots 전광판 생성
+        window.addEventListener('DOMContentLoaded', () => {
+            const tickerContent = document.getElementById('ticker-content');
+            if (tickerContent && typeof links !== 'undefined') {
+                let shuffled = [...links].sort(() => 0.5 - Math.random());
+                let htmlString = '';
+                shuffled.forEach(link => {
+                    const flag = link.country ? `<span class="fi fi-${link.country}"></span>` : '<i class="fas fa-globe" style="color:#888;"></i>';
+                    const cleanTitle = link.title.replace(/<br\s*\/?>/gi, ' ');
+                    const cleanTooltip = cleanTitle.replace(/<[^>]*>?/gm, '');
+
+                    let coName = cleanTitle;
+                    let coDesc = '';
+                    if (cleanTitle.includes('(')) {
+                        const splitIdx = cleanTitle.indexOf('(');
+                        coName = cleanTitle.substring(0, splitIdx).trim();
+                        coDesc = cleanTitle.substring(splitIdx).trim();
+                    }
+
+                    htmlString += `
+                        <a href="${link.url}" target="_blank" class="ticker-item" title="${cleanTooltip}">
+                            ${flag}
+                            <span class="co-name">${coName}</span>
+                            <span class="co-desc">${coDesc}</span>
+                        </a>`;
+                });
+
+                tickerContent.innerHTML = `
+                    <div class="ticker-track">${htmlString}</div>
+                    <div class="ticker-track">${htmlString}</div>
+                `;
+            }
+        });
+
+        // 2. 구글 번역기
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ko,ja,zh-CN,es,fr,de,ru,pt,it',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function toggleLanguageMenu() {
+            const dropdown = document.getElementById('lang-dropdown');
+            if (dropdown) dropdown.classList.toggle('show');
+        }
+        document.addEventListener('click', function(e) {
+            const langWrapper = document.querySelector('.lang-wrapper');
+            const dropdown = document.getElementById('lang-dropdown');
+            if (langWrapper && dropdown && !langWrapper.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+        function changeLanguage(langCode) {
+            const selectField = document.querySelector('.goog-te-combo');
+            if (selectField) {
+                selectField.value = langCode;
+                selectField.dispatchEvent(new Event('change'));
+            }
+            const langText = document.getElementById('lang-current-text');
+            if (langText) langText.innerText = langCode.toUpperCase().split('-')[0];
+            const dropdown = document.getElementById('lang-dropdown');
+            if (dropdown) dropdown.classList.remove('show');
+        }
+        setInterval(() => {
+            const bannerFrame = document.querySelector('.goog-te-banner-frame');
+            if (bannerFrame) bannerFrame.remove();
+            const topGhostDiv = document.querySelector('body > div.skiptranslate');
+            if (topGhostDiv) topGhostDiv.style.display = 'none';
+            document.body.style.position = 'static';
+            document.body.style.top = '0px';
+        }, 100);
+
+        // 3. Hall of Fame 위키 팝업
+        const famousRobots = [
+            'Unimate', 'Shakey_the_robot', 'PUMA_(robot)', 'ASIMO', 'Atlas_(robot)',
+            'Ameca_(robot)', 'Valkyrie_(robot)', 'Robonaut', 'Optimus_(robot)',
+            'Sojourner_(rover)', 'Opportunity_(rover)', 'Curiosity_(rover)',
+            'Perseverance_(rover)', 'Lunokhod_1', 'Canadarm', 'Roomba', 'AIBO',
+            'Kismet_(robot)', 'Sophia_(robot)', 'Baxter_(robot)', 'PackBot',
+            'BigDog', 'Spot_(robot)', 'Da_Vinci_Surgical_System', 'Paro_(robot)',
+            'Cyberdyne_HAL', 'Ingenuity_(helicopter)', 'Digit_(robot)', 'Cassie_(robot)'
+        ];
+        function openRobotWiki() {
+            const overlay = document.getElementById('wiki-overlay');
+            const box = document.querySelector('.wiki-modal-box');
+            overlay.style.display = 'flex';
+            setTimeout(() => { overlay.style.opacity = '1'; box.style.transform = 'translateY(0)'; }, 10);
+
+            const randomRobot = famousRobots[Math.floor(Math.random() * famousRobots.length)];
+            fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${randomRobot}`)
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('wiki-title').innerText = data.title;
+                    document.getElementById('wiki-desc').innerText = data.extract;
+                    document.getElementById('wiki-link').href = data.content_urls.desktop.page;
+                    const imgEl = document.getElementById('wiki-img');
+                    if (data.thumbnail && data.thumbnail.source) {
+                        imgEl.src = data.thumbnail.source;
+                        imgEl.style.display = 'block';
+                    } else {
+                        imgEl.style.display = 'none';
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('wiki-title').innerText = 'Database Error';
+                    document.getElementById('wiki-desc').innerText = 'Failed to load data from Wikipedia.';
+                });
+        }
+        function closeRobotWiki(e) {
+            if (e && e.target.id !== 'wiki-overlay' && e.type === 'click') return;
+            const overlay = document.getElementById('wiki-overlay');
+            const box = document.querySelector('.wiki-modal-box');
+            overlay.style.opacity = '0';
+            box.style.transform = 'translateY(20px)';
+            setTimeout(() => { overlay.style.display = 'none'; }, 300);
+        }
+
+        // 4. 이메일 복사
+        function copyEmail(event) {
+            event.preventDefault();
+            const tooltip = document.getElementById('email-tooltip-text');
+            navigator.clipboard.writeText('learnrobot@learnrobot.com').then(() => {
+                tooltip.innerText = 'Copied!';
+                tooltip.style.color = '#2ecc71';
+                tooltip.style.borderColor = '#2ecc71';
+                setTimeout(() => {
+                    tooltip.innerText = 'click to copy';
+                    tooltip.style.color = '#FFFB03';
+                    tooltip.style.borderColor = '#FFFB03';
+                }, 2000);
+            });
+        }
     </script>
 </body>
 </html>
