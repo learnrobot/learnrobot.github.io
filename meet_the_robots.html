@@ -35,7 +35,7 @@
             background-color: var(--bg-dark);
             /* 👇 기존 radial-gradient 대신 어두운 반투명 필터 + 배경 이미지 적용 */
             background-image:
-                linear-gradient(rgba(15, 18, 22, 0.8), rgba(15, 18, 22, 0.8)),
+                linear-gradient(rgba(15, 18, 22, 0.4), rgba(15, 18, 22, 0.4)),
                 url('image/3.future_world.png');
             background-size: cover;       /* 화면을 꽉 채우되 비율 유지 */
             background-position: center;  /* 이미지 중앙 정렬 */
@@ -311,24 +311,71 @@
         }
 
        .stage-card {
-            background: rgba(18, 24, 32, 0.58); /* 투명도 조절 (낮을수록 배경이 더 잘 비침) */
-            backdrop-filter: blur(12px) saturate(120%);
-            -webkit-backdrop-filter: blur(12px) saturate(120%);
+            width: 100%; /* 내용 길이와 상관없이 항상 최대 폭 유지 */
+            background: rgba(18, 24, 32, 0.32);
+            backdrop-filter: blur(8px) saturate(120%);
+            -webkit-backdrop-filter: blur(8px) saturate(120%);
             border: 1px solid rgba(134, 209, 209, 0.35);
             border-radius: 14px;
             overflow: hidden;
             box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(44, 153, 153, 0.08);
         }
 
+        /* 2. 상단 바: 날짜(고정) : 모델명(남는 공간) : 타이머(고정) */
         .stage-top-bar {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr) 215px;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 10px 18px;
+            gap: 16px;
+            height: 76px; /* 상단 바 높이 완전 고정 */
+            padding: 0 22px;
             background: rgba(44, 153, 153, 0.14);
             border-bottom: 1px solid rgba(44, 153, 153, 0.3);
+        }
+.pill-date,
+        .countdown-box {
+            white-space: nowrap; /* 날짜와 타이머 줄바꿈 절대 금지 */
+        }
+       .top-model-center {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 10px;
+            min-width: 0; /* grid 안에서 말줄임이 작동하기 위한 필수 속성 */
+            overflow: hidden;
+        }
+
+        .top-model-center .info-label {
+            color: var(--yellow);
+            flex-shrink: 0; /* 'Model :' 글자는 절대 줄어들지 않게 고정 */
+            white-space: nowrap;
+        }
+.info-value-model {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.25rem, 2vw, 1.75rem);
+            font-weight: 900;
+            color: var(--yellow);
+            line-height: 1.2;
+            text-shadow: 0 0 14px rgba(255, 251, 3, 0.25);
+            white-space: nowrap;       /* 한 줄 유지 */
+            overflow: hidden;          /* 넘치는 글자 숨김 */
+            text-overflow: ellipsis;   /* 끝에 ... 표시 */
+        }
+        .stage-top-bar .countdown-box {
+            justify-self: end; /* 타이머를 오른쪽 끝으로 정렬 */
+        }
+
+        /* 모바일에서는 세로로 깔끔하게 쌓이도록 처리 */
+        @media (max-width: 768px) {
+            .stage-top-bar {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 10px;
+                padding: 14px 16px;
+            }
+            .stage-top-bar .countdown-box {
+                justify-self: center;
+            }
         }
 
         .meta-pills {
@@ -359,17 +406,17 @@
 
         .countdown-box {
             font-size: 0.9rem;
-            color: var(--yellow);
+            color: #ffffff;
             font-weight: 600;
         }
 
         /* [핵심 변경] 왼쪽 텍스트 정보(1) : 오른쪽 유튜브 영상(1.5) */
-        .stage-body {
+       .stage-body {
             display: grid;
+            height: 450px; /* 👈 기존 min-height: 400px 대신 height 고정 (원하는 높이로 조절 가능) */
             grid-template-columns: 1.5fr 1.5fr;
             align-items: stretch;
         }
-
         /* --- 왼쪽: 로봇 정보 영역 --- */
         .robot-details {
             padding: 1.6rem 1.4rem;
@@ -434,10 +481,15 @@
             color: #ffffff;
         }
 
-        .info-value-desc {
+     .info-value-desc {
             color: #ffffff;
             font-size: 0.95rem;
             line-height: 1.55;
+            max-height: 175px; /* 👈 설명글 최대 높이 제한 */
+            overflow-y: auto;  /* 👈 넘칠 때만 스크롤바 표시 */
+            padding-right: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(134, 209, 209, 0.4) transparent;
         }
 
         .info-value-company {
@@ -597,12 +649,11 @@
         .btn-day:disabled { opacity: 0.35; cursor: not-allowed; }
 
         /* --- 오른쪽: Video Container (16:9) --- */
-        .video-wrapper {
+     .video-wrapper {
             position: relative;
             width: 100%;
-            min-height: 360px;
-            aspect-ratio: 16 / 9;
-            background: #07090c;
+            height: 100%; /* 👈 기존 min-height, aspect-ratio 대신 100%로 통일 */
+            background: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -626,8 +677,29 @@
             text-align: center;
             padding: 2rem;
             background:
-                linear-gradient(135deg, rgba(15, 24, 30, 0.95), rgba(10, 12, 16, 0.98)),
-                repeating-linear-gradient(0deg, rgba(44, 153, 153, 0.05) 0px, rgba(44, 153, 153, 0.05) 1px, transparent 1px, transparent 28px);
+                transparent;
+        }
+		/* 크롤링된 로봇 대표 이미지 */
+        .launcher-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55; /* 이미지 밝기 (0.4 ~ 0.8 사이로 조절 가능) */
+            z-index: 1;
+        }
+        .video-launcher .play-yt-btn {
+            position: relative;
+            z-index: 2;
+        }
+        .extra-desc {
+            margin-top: 8px;
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+            padding-top: 8px;
         }
 		
 
@@ -688,8 +760,9 @@
         }
         footer a { color: inherit; text-decoration: none; font-weight: 700; }
 
-        @media (max-width: 960px) {
-            .stage-body { grid-template-columns: 1fr; }
+     @media (max-width: 960px) {
+            .stage-body { grid-template-columns: 1fr; height: auto; }
+            .video-wrapper { aspect-ratio: 16 / 9; height: auto; }
             .robot-details { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
         }
     </style>
@@ -783,8 +856,14 @@
             <div class="stage-top-bar">
                 <div class="meta-pills">
                     <span id="feature-date" class="pill pill-date">Loading date...</span>
-                    
                 </div>
+
+                <!-- 중앙으로 옮긴 Model 영역 -->
+                <div class="top-model-center">
+                    <span class="info-label">Model :</span>
+                    <div id="robot-models" class="info-value-model">-</div>
+                </div>
+
                 <div class="countdown-box">
                     <i class="far fa-clock"></i> Next robot in <span id="countdown-timer">--:--:--</span>
                 </div>
@@ -795,10 +874,7 @@
                 <div class="robot-details">
                     <div class="info-list">
                         <!-- 1. Model (노란색) -->
-                        <div class="info-row model-line">
-                            <span class="info-label">Model :</span>
-                            <div id="robot-models" class="info-value-model">-</div>
-                        </div>
+                        
 
                         <!-- 2. Sector (흰색) -->
                         <div class="info-row">
@@ -976,7 +1052,10 @@
             
 
             // 2. 모델명
-            document.getElementById('robot-models').innerText = modelsText;
+            // 2. 모델명
+            const modelEl = document.getElementById('robot-models');
+            modelEl.innerText = modelsText;
+            modelEl.title = modelsText; // 마우스 올리면 전체 모델명 표시
 
             // 3. 회사명(국기 포함) + 공식 홈페이지
             const flagHtml = robot.country
@@ -986,11 +1065,16 @@
             document.getElementById('btn-official-site').href = robot.url || '#';
 
             // 설명 및 링크
-            document.getElementById('robot-desc').innerText =
-                robot.description || 'Explore this innovative robotics company and watch its robots in action.';
-            
+           const baseDesc = robot.description || 'Explore this innovative robotics company and watch its robots in action.';
+            const isValidExtra = robot.extraDesc
+                && !robot.extraDesc.includes('\uFFFD')
+                && robot.extraDesc.trim().length >= 20
+                && robot.extraDesc !== baseDesc;
 
-            document.getElementById('btn-next-day').disabled = (dayOffset >= 0);
+            const extra = isValidExtra
+                ? `<div class="extra-desc">${robot.extraDesc}</div>`
+                : '';
+            document.getElementById('robot-desc').innerHTML = `${baseDesc}${extra}`;
 
             // 오른쪽 유튜브 영역 렌더링
             const videoContainer = document.getElementById('video-container');
@@ -1005,14 +1089,16 @@
                         allowfullscreen>
                     </iframe>
                 `;
-            } else {
+} else {
+                const isValidImg = robot.image && !robot.image.includes('\uFFFD');
+                const imgHtml = isValidImg
+                    ? `<img src="${robot.image}" alt="${companyName}" class="launcher-bg-img" onerror="this.style.display='none'">`
+                    : '';
                 videoContainer.innerHTML = `
                     <div class="video-launcher">
-                        <i class="fas ${iconClass} launcher-icon"></i>
-                        <div class="launcher-title">${friendlyCategory}</div>
-                        <p class="launcher-sub">Watch <strong>${firstModel || companyName}</strong> in action on YouTube.</p>
+                        ${imgHtml}
                         <a href="${ytSearchUrl}" target="_blank" class="play-yt-btn">
-                            <i class="fab fa-youtube"></i> Watch Robot Video
+                            <i class="fab fa-youtube"></i> Watch the Video
                         </a>
                     </div>
                 `;
