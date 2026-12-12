@@ -1157,7 +1157,6 @@ const iconClass = isCleaning ? 'fa-broom' : (CATEGORY_ICONS[catKey] || 'fa-robot
 
 const friendlyCategory = sectorText || FRIENDLY_CATEGORY_LABELS[catKey] ||
     (robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) + ' Robot' : 'Robot');
-            const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
 
             const searchQuery = `${companyName} ${modelName} robot demo`.trim();
             const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
