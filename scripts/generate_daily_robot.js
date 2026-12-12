@@ -113,7 +113,7 @@ Return ONLY a valid JSON object (no markdown fences, no extra commentary) with t
 }
 `.trim();
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`;
 
     const res = await fetch(endpoint, {
         method: 'POST',
