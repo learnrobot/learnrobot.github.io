@@ -4,8 +4,12 @@ on:
   schedule:
     # 매일 한국 시간(KST) 자정 00:05 실행 (UTC 15:05)
     - cron: '5 15 * * *'
-  workflow_dispatch: # GitHub에서 수동으로 바로 테스트할 수 있는 버튼 추가
-
+  workflow_dispatch:
+    inputs:
+      custom_robot:
+        description: '직접 소개할 로봇 이름 또는 URL (비워두면 AI가 자동 선정)'
+        required: false
+        default: ''
 permissions:
   contents: write
 
@@ -24,6 +28,7 @@ jobs:
       - name: AI로 오늘의 로봇 발굴 및 저장
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_ROBOT: ${{ github.event.inputs.custom_robot }}
         run: node scripts/generate_daily_robot.js
 
       - name: daily_robots.json 자동 커밋 및 푸시
