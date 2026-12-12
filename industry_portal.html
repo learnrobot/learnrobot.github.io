@@ -907,6 +907,200 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
     transform: scale(1.05);
     box-shadow: 0 0 20px rgba(255, 251, 3, 0.8);
 }
+/* --- 1. 상단 Who makes Robots 전광판 --- */
+        .ticker-wrapper {
+            display: flex;
+            align-items: center;
+            height: 31px;
+            flex-shrink: 0;
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(44, 153, 153, 0.4);
+            border-bottom: 1px solid rgba(44, 153, 153, 0.4);
+            width: 100%;
+            z-index: 50;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        .ticker-label {
+            position: relative;
+            flex-shrink: 0;
+            background: #2C9999;
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 0 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.9);
+        }
+        .ticker-label::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-left: 10px solid #2C9999;
+        }
+        .ticker-container { flex-grow: 1; overflow: hidden; display: flex; margin-left: 15px; }
+        .ticker-content { display: flex; width: max-content; animation: tickerScroll 2000s linear infinite; }
+        .ticker-content:hover { animation-play-state: paused; }
+        .ticker-track { display: flex; gap: 40px; padding-right: 40px; }
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 2px 8px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .ticker-item:hover { background: rgba(255, 255, 255, 0.1); }
+        .ticker-item .fi, .ticker-item .fa-globe { font-size: 1.8rem !important; border-radius: 3px; line-height: 1; flex-shrink: 0; }
+        .ticker-item .co-name { color: #ffffff; font-weight: 700; letter-spacing: 0.5px; }
+        .ticker-item .co-desc { color: #FFFB03; font-weight: 500; font-size: 0.95rem; }
+        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* 전광판 높이만큼 우측 국가 통계창 아래로 살짝 이동 */
+        .country-stats-overlay {
+            top: 145px !important;
+        }
+
+/* --- 2. 왼쪽 카테고리 2열 압축 + 폰트 확대 --- */
+        aside#sidebar {
+            width: 305px !important;       /* 폭 살짝 확대 (기존 280px) */
+            padding: 10px 10px !important; /* 좌우 빈 여백 축소 (기존 1.5rem) */
+        }
+
+        .category-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 6px;
+            padding: 8px 6px !important;
+            margin-bottom: 6px !important;
+        }
+        .category-group .group-title {
+            grid-column: 1 / -1;
+            margin-bottom: 5px !important;
+            font-size: 1rem; /* 제목도 살짝 키움 */
+        }
+        .category-btn {
+            font-size: 0.94rem !important; /* 기존 0.82rem -> 0.94rem 확대 */
+            padding: 3px 3px !important;
+            gap: 3px !important;
+            letter-spacing: 0 !important;
+        }
+        .category-btn span {
+            font-size: 0.78em !important;
+            margin-left: 2px !important;
+        }
+
+        /* --- 3. 왼쪽 사이드바 하단 페이지 이동 버튼 (index.html 스타일) --- */
+    .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 8px auto 0 auto; /* 사이드바 가운데 정렬 */
+            width: 175px;            /* 다른 페이지와 동일한 버튼 폭 */
+        }
+
+        .door-handle-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            width: 100%;
+            padding: 8px 0 12px 0;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, #d8dce3 0%, #a2abb5 100%);
+            color: #1a1e24;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            border: 3px solid var(--theme-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .door-handle-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                #1a1e24,
+                #1a1e24 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            opacity: 0.7;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .door-handle-btn:hover:not(.active) {
+            color: #1a1e24;
+            transform: translateX(4px);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+        }
+
+        .door-handle-btn:hover::after {
+            background: repeating-linear-gradient(
+                90deg,
+                var(--theme-color),
+                var(--theme-color) 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            width: 80%;
+            filter: drop-shadow(0 0 4px var(--theme-color));
+        }
+
+        /* 현재 페이지(눌린 상태) 표시 */
+        .door-handle-btn.active {
+            background: var(--theme-color);
+            color: #11151a;
+            text-shadow: none;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 14px var(--theme-color);
+            transform: scale(0.97);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .door-handle-btn.active::after {
+            width: 82%;
+            background: repeating-linear-gradient(
+                90deg,
+                #11151a,
+                #11151a 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            opacity: 0.85;
+        }
+
+        .btn-yellow { --theme-color: #FFFB03; }
+        .btn-green  { --theme-color: #00ff88; }
+        .btn-purple { --theme-color: #b052ff; }
+        .btn-orange { --theme-color: #ff8c00; }
+        .btn-blue   { --theme-color: #00d2ff; }
     </style>
 </head>
 <body>
@@ -968,6 +1162,13 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         </div>
     </div>
 </header>
+<!-- Who makes Robots 전광판 -->
+    <div class="ticker-wrapper">
+        <div class="ticker-label">Who makes Robots</div>
+        <div class="ticker-container">
+            <div class="ticker-content" id="ticker-content"></div>
+        </div>
+    </div>
 
     <div class="container">
 <!-- 사이드바의 background를 수정하고 backdrop-filter 추가 -->
@@ -1005,7 +1206,25 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
             <button class="category-btn cat-software" onclick="filterLinks('events')">Events</button>        
             <button class="category-btn cat-software" onclick="filterLinks('organization')">Organization</button>
         </div>
-    </div> <div class="sidebar-contact-text-wrapper" style="margin-top: 0; padding: 20px 5px 10px 5px; border-top: 1px solid rgba(255,255,255,0.1); flex-shrink: 0;">
+    </div> 
+	<div class="side-nav">
+            <a href="meet_the_robots.html" class="door-handle-btn btn-yellow">
+                Meet the Robots
+            </a>
+            <a href="robotics_tour.html" class="door-handle-btn btn-green">
+                Robotics Tour
+            </a>
+            <a href="robotics_101.html" class="door-handle-btn btn-purple">
+                Robotics 101
+            </a>
+            <a href="industry_portal.html" class="door-handle-btn btn-orange active">
+                Industry Portal
+            </a>
+            <a href="news.html" class="door-handle-btn btn-blue">
+                Latest News
+            </a>
+        </div>
+	<div class="sidebar-contact-text-wrapper" style="margin-top: 0; padding: 20px 5px 10px 5px; border-top: 1px solid rgba(255,255,255,0.1); flex-shrink: 0;">
         <p style="font-size: 1.0rem; color: #FFFB03; font-weight: 600; margin-bottom: 5px;">Contact to add your robot</p>
         <div style="position: relative; display: inline-block;">
         <!-- mailto: 제거, onclick에 이미 정의된 함수 연결 -->
@@ -1491,7 +1710,40 @@ window.addEventListener('click', function(event) {
         font-weight: bold;
     ">Privacy Policy</a>
 </div>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const tickerContent = document.getElementById('ticker-content');
+        if (tickerContent && typeof links !== 'undefined') {
+            let shuffled = [...links].sort(() => 0.5 - Math.random());
+            let htmlString = '';
+            shuffled.forEach(link => {
+                const flag = link.country ? `<span class="fi fi-${link.country}"></span>` : '<i class="fas fa-globe" style="color:#888;"></i>';
+                const cleanTitle = link.title.replace(/<br\s*\/?>/gi, ' ');
+                const cleanTooltip = cleanTitle.replace(/<[^>]*>?/gm, '');
 
+                let coName = cleanTitle;
+                let coDesc = '';
+                if (cleanTitle.includes('(')) {
+                    const splitIdx = cleanTitle.indexOf('(');
+                    coName = cleanTitle.substring(0, splitIdx).trim();
+                    coDesc = cleanTitle.substring(splitIdx).trim();
+                }
+
+                htmlString += `
+                    <a href="${link.url}" target="_blank" class="ticker-item" title="${cleanTooltip}">
+                        ${flag}
+                        <span class="co-name">${coName}</span>
+                        <span class="co-desc">${coDesc}</span>
+                    </a>`;
+            });
+
+            tickerContent.innerHTML = `
+                <div class="ticker-track">${htmlString}</div>
+                <div class="ticker-track">${htmlString}</div>
+            `;
+        }
+    });
+</script>
   
 </body>
 </html>
