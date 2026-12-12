@@ -1,0 +1,35 @@
+name: Daily AI Robot Curator
+
+on:
+  schedule:
+    # 매일 한국 시간(KST) 자정 00:05 실행 (UTC 15:05)
+    - cron: '5 15 * * *'
+  workflow_dispatch: # GitHub에서 수동으로 바로 테스트할 수 있는 버튼 추가
+
+permissions:
+  contents: write
+
+jobs:
+  curate-daily-robot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: AI로 오늘의 로봇 발굴 및 저장
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate_daily_robot.js
+
+      - name: daily_robots.json 자동 커밋 및 푸시
+        run: |
+          git config user.name "LearnRobot AI Curator"
+          git config user.email "actions@github.com"
+          git add daily_robots.json
+          git diff --staged --quiet || git commit -m "🤖 Add daily robot for $(TZ=Asia/Seoul date +'%Y-%m-%d')"
+          git push
