@@ -1151,7 +1151,7 @@ const CATEGORY_ICONS = {
             const companyName = robot.company || 'Unknown Company';
             const modelName = robot.model || companyName;
             const catKey = (robot.category || 'service').toLowerCase();
-            const friendlyCategory = FRIENDLY_CATEGORY_LABELS[catKey] ||
+            const friendlyCategory = sectorText || FRIENDLY_CATEGORY_LABELS[catKey] ||
                 (robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) + ' Robot' : 'Robot');
             const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
 
