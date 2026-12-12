@@ -1147,10 +1147,14 @@ const CATEGORY_ICONS = {
                 return;
             }
 
-            const robot = dailyRobotList[currentIndex];
+           const robot = dailyRobotList[currentIndex];
             const companyName = robot.company || 'Unknown Company';
             const modelName = robot.model || companyName;
             const catKey = (robot.category || 'service').toLowerCase();
+            const sectorText = (robot.sector || '').trim();
+            const isCleaning = catKey === 'cleaning' || /clean|mop|sweep|janitor|restroom|floor/i.test(sectorText);
+            const iconClass = isCleaning ? 'fa-broom' : (CATEGORY_ICONS[catKey] || 'fa-robot');
+
             const friendlyCategory = sectorText || FRIENDLY_CATEGORY_LABELS[catKey] ||
                 (robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) + ' Robot' : 'Robot');
             const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
