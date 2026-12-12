@@ -911,7 +911,104 @@ background: rgba(44, 153, 153, 0.15);
 
         /* 🚨 next topic 버튼 절대 숨김 규칙 🚨 */
         .nav-action-group .nav-side-btn { display: none !important; }
-    </style>
+    /* --- 왼쪽 사이드바 하단 페이지 이동 버튼 (index.html 스타일) --- */
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .door-handle-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            width: 100%;
+            padding: 9px 0 13px 0;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, #d8dce3 0%, #a2abb5 100%);
+            color: #1a1e24;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            border: 3px solid var(--theme-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .door-handle-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                #1a1e24,
+                #1a1e24 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            opacity: 0.7;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .door-handle-btn:hover:not(.active) {
+            color: #1a1e24;
+            transform: translateX(4px);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+        }
+
+        .door-handle-btn:hover::after {
+            background: repeating-linear-gradient(
+                90deg,
+                var(--theme-color),
+                var(--theme-color) 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            width: 80%;
+            filter: drop-shadow(0 0 4px var(--theme-color));
+        }
+
+        /* 현재 페이지(눌린 상태) 표시 */
+        .door-handle-btn.active {
+            background: var(--theme-color);
+            color: #11151a;
+            text-shadow: none;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 14px var(--theme-color);
+            transform: scale(0.97);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .door-handle-btn.active::after {
+            width: 82%;
+            background: repeating-linear-gradient(
+                90deg,
+                #11151a,
+                #11151a 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            opacity: 0.85;
+        }
+
+        /* 각 버튼별 고유 테마 컬러 */
+        .btn-yellow { --theme-color: #FFFB03; }
+        .btn-green  { --theme-color: #00ff88; }
+        .btn-purple { --theme-color: #b052ff; }
+        .btn-orange { --theme-color: #ff8c00; }
+        .btn-blue   { --theme-color: #00d2ff; }
+	</style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2674022896970936" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -1050,14 +1147,23 @@ background: rgba(44, 153, 153, 0.15);
      
         </div>
 
-        <a href="robotics_101.html#mechanics" class="nav-link-btn">
-            <span>Robotics 101</span>
-            <i class="fas fa-arrow-right"></i>
-        </a>
-<a href="industry_portal.html" class="nav-link-btn" style="margin-top: 10px;">
-            <span>Industry Portal</span>
-            <i class="fas fa-arrow-right"></i>
-        </a>
+      <div class="side-nav">
+            <a href="meet_the_robots.html" class="door-handle-btn btn-yellow">
+                Meet the Robots
+            </a>
+            <a href="robotics_tour.html" class="door-handle-btn btn-green active">
+                Robotics Tour
+            </a>
+            <a href="robotics_101.html" class="door-handle-btn btn-purple">
+                Robotics 101
+            </a>
+            <a href="industry_portal.html" class="door-handle-btn btn-orange">
+                Industry Portal
+            </a>
+            <a href="news.html" class="door-handle-btn btn-blue">
+                Latest News
+            </a>
+        </div>
        
     </aside>
 
