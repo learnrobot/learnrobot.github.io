@@ -1606,6 +1606,77 @@ body {
         .btn-purple { --theme-color: #b052ff; }
         .btn-orange { --theme-color: #ff8c00; }
         .btn-blue   { --theme-color: #00d2ff; }
+		/* --- 상단 Who makes Robots 전광판 --- */
+        .ticker-wrapper {
+            display: flex;
+            align-items: center;
+            height: 31px;
+            flex-shrink: 0;
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(44, 153, 153, 0.4);
+            border-bottom: 1px solid rgba(44, 153, 153, 0.4);
+            width: 100%;
+            z-index: 50;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        .ticker-label {
+            position: relative;
+            flex-shrink: 0;
+            background: #2C9999;
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 0 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.9);
+        }
+        .ticker-label::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-left: 10px solid #2C9999;
+        }
+        .ticker-container { flex-grow: 1; overflow: hidden; display: flex; margin-left: 15px; }
+        .ticker-content { display: flex; width: max-content; animation: tickerScroll 2000s linear infinite; }
+        .ticker-content:hover { animation-play-state: paused; }
+        .ticker-track { display: flex; gap: 40px; padding-right: 40px; }
+        .ticker-wrapper .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: 0;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 2px 8px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .ticker-wrapper .ticker-item:hover { background: rgba(255, 255, 255, 0.1); text-shadow: none; }
+        .ticker-wrapper .ticker-item .fi,
+        .ticker-wrapper .ticker-item .fa-globe { font-size: 1.8rem !important; border-radius: 3px; line-height: 1; flex-shrink: 0; }
+        .ticker-wrapper .ticker-item .co-name { color: #ffffff; font-weight: 700; letter-spacing: 0.5px; }
+        .ticker-wrapper .ticker-item .co-desc { color: #FFFB03; font-weight: 500; font-size: 0.95rem; }
+
+        @media (max-width: 768px) {
+            .ticker-label { font-size: 0.7rem; padding: 0 10px; }
+            .ticker-wrapper .ticker-item { font-size: 0.9rem; }
+            .ticker-wrapper .ticker-item .fi,
+            .ticker-wrapper .ticker-item .fa-globe { font-size: 1.5rem !important; }
+        }
     </style>
 </head>
 <body>
@@ -1680,6 +1751,13 @@ body {
         </button>
     </div>
 </header>
+<!-- Who makes Robots 전광판 -->
+<div class="ticker-wrapper">
+    <div class="ticker-label">Who makes Robots</div>
+    <div class="ticker-container">
+        <div class="ticker-content" id="ticker-content"></div>
+    </div>
+</div>
 <div class="container">
     
 <aside>
@@ -1715,34 +1793,7 @@ body {
     </button>
 </div>
 
-<div class="category-group">
-    <div class="group-title" style="font-size: 1rem; margin-bottom: 5px; padding-bottom: 3px;">
-        <span>Robo Quiz</span>
-    </div>
-    
-<div id="quiz-container" style="padding: 5px 2px;">
-        <p id="q-text" style="color: #ddd; font-size: 0.85rem; margin-bottom: 8px; min-height: 40px; line-height: 1.35; font-weight: 500;">
-            Loading Quiz...
-        </p>
-        
-        <button id="q-btn-a" onclick="checkAnswer('A')" 
-            style="width: 100%; padding: 8px 10px; margin-bottom: 6px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; border-radius: 6px; cursor: pointer; text-align: left; transition: all 0.2s; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
-            <span class="q-ans-text">A. ...</span><span class="q-icon"></span>
-        </button>
-        
-        <button id="q-btn-b" onclick="checkAnswer('B')" 
-            style="width: 100%; padding: 8px 10px; margin-bottom: 4px; background: rgba(255,255,255,0.05); border: 1px solid #444; color: #aaa; border-radius: 6px; cursor: pointer; text-align: left; transition: all 0.2s; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
-            <span class="q-ans-text">B. ...</span><span class="q-icon"></span>
-        </button>
-        
-        <div id="quiz-footer" style="width: 100%; height: 35px; margin-top: 10px;">
-            <button id="next-q-btn" onclick="loadRandomQuiz()" 
-                style="display: none; width: 100%; height: 100%; background: transparent; border: 1px solid #FFFB03; color: #FFFB03; border-radius: 6px; cursor: pointer; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 0.85rem; transition: all 0.3s;">
-                next quiz <i class="fas fa-chevron-right" style="margin-left: 5px;"></i>
-            </button>
-        </div>
-    </div>
-</div>
+
 
 <div class="side-nav">
     <a href="meet_the_robots.html" class="door-handle-btn btn-yellow">
@@ -3630,4 +3681,38 @@ document.addEventListener('DOMContentLoaded', renderSectionQuizzes);
         </div>
     </div>
 </div>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const tickerContent = document.getElementById('ticker-content');
+        if (tickerContent && typeof links !== 'undefined') {
+            let shuffled = [...links].sort(() => 0.5 - Math.random());
+            let htmlString = '';
+            shuffled.forEach(link => {
+                const flag = link.country ? `<span class="fi fi-${link.country}"></span>` : '<i class="fas fa-globe" style="color:#888;"></i>';
+                const cleanTitle = link.title.replace(/<br\s*\/?>/gi, ' ');
+                const cleanTooltip = cleanTitle.replace(/<[^>]*>?/gm, '');
+
+                let coName = cleanTitle;
+                let coDesc = '';
+                if (cleanTitle.includes('(')) {
+                    const splitIdx = cleanTitle.indexOf('(');
+                    coName = cleanTitle.substring(0, splitIdx).trim();
+                    coDesc = cleanTitle.substring(splitIdx).trim();
+                }
+
+                htmlString += `
+                    <a href="${link.url}" target="_blank" class="ticker-item" title="${cleanTooltip}">
+                        ${flag}
+                        <span class="co-name">${coName}</span>
+                        <span class="co-desc">${coDesc}</span>
+                    </a>`;
+            });
+
+            tickerContent.innerHTML = `
+                <div class="ticker-track">${htmlString}</div>
+                <div class="ticker-track">${htmlString}</div>
+            `;
+        }
+    });
+</script>
 </body>
