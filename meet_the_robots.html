@@ -324,7 +324,7 @@
         /* 2. 상단 바: 날짜(고정) : 모델명(남는 공간) : 타이머(고정) */
         .stage-top-bar {
             display: grid;
-            grid-template-columns: 140px minmax(0, 1fr) 215px;
+            grid-template-columns: 140px minmax(0, 1fr) 140px;
             align-items: center;
             gap: 16px;
             height: 76px; /* 상단 바 높이 완전 고정 */
@@ -1025,9 +1025,7 @@
                     <div id="robot-models" class="info-value-model">-</div>
                 </div>
 
-                <div class="countdown-box">
-                    <i class="far fa-clock"></i> Next robot in <span id="countdown-timer">--:--:--</span>
-                </div>
+                
             </div>
 
             <div class="stage-body">
