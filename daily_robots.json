@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-12",
+    "model": "Loki",
+    "category": "service",
+    "company": "Loki Robotics",
+    "country": "us",
+    "url": "https://lokirobotics.co/",
+    "description": "Loki is an autonomous service robot designed to assist in hospitality and retail environments by guiding customers and handling routine tasks. It operates smoothly in crowded public spaces, interacting naturally with people to enhance service efficiency.",
+    "extraDesc": "Equipped with advanced LiDAR and spatial mapping, Loki navigates dynamic indoor environments safely without requiring infrastructure modifications.",
+    "image": "https://framerusercontent.com/assets/mlmad0ivVGT1ssEHcWi2LqOVY.png"
+  },
+  {
+    "date": "2026-12-12",
     "model": "LaserWeeder",
     "category": "farm",
     "company": "Carbon Robotics",
