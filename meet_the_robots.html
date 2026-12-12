@@ -765,15 +765,17 @@
             .video-wrapper { aspect-ratio: 16 / 9; height: auto; }
             .robot-details { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
         }
-		/* --- 왼쪽 세로 네비게이션 + 메인 콘텐츠 레이아웃 --- */
+/* --- 왼쪽 세로 네비게이션 + 메인 콘텐츠 레이아웃 --- */
         main {
-            max-width: 1520px; /* 사이드바 공간만큼 전체 폭 확장 */
+            max-width: none;
+            margin: 0;
+            padding: 1rem 2rem 1rem 1.5rem; /* 왼쪽 여백을 헤더 로고(1.5rem)와 일치 */
         }
 
         .page-layout {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 32px;
             width: 100%;
         }
 
@@ -787,7 +789,9 @@
 
         .page-content {
             flex: 1;
-            min-width: 0; /* 카드 가로폭이 깨지지 않도록 필수 */
+            min-width: 0;
+            max-width: 1320px; /* 오른쪽 카드가 너무 넓어지지 않게 유지 */
+            margin: 0 auto;
         }
 
         /* index.html 버튼 디자인 유지 */
