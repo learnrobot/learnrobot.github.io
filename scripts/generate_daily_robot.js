@@ -120,7 +120,7 @@ Return ONLY a valid JSON object (no markdown fences, no extra commentary) with t
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            tools: [{ google_search: {} }],
+            //tools: [{ google_search: {} }],
             generationConfig: {
                 temperature: 0.9
             }
