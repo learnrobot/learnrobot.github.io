@@ -935,20 +935,10 @@
     </footer>
 
     <script>
-        /* =========================================================
-           특정 로봇의 유튜브 영상 ID를 직접 지정하면 페이지 안에서 바로 재생됩니다.
-           (공개 저장소 보안 알림 방지를 위해 API 키는 비워두었습니다.)
-        ========================================================= */
         const CURATED_VIDEO_IDS = {
-            // 예시: 'Diligent Robotics (Moxi)': '여기에_유튜브_영상ID'
+            // 특정 로봇의 유튜브 영상 ID를 직접 지정하고 싶을 때 추가
         };
 
-        const NON_HUMANOID_CATEGORIES = [
-            'industrial', 'service', 'home', 'logistics',
-            'wearable', 'mobility', 'marine', 'medical', 'farm'
-        ];
-
-        // 초보자도 한눈에 와닿는 직관적인 분류명 매핑
         const FRIENDLY_CATEGORY_LABELS = {
             industrial: 'Factory Robot',
             service: 'Service Robot',
@@ -973,38 +963,14 @@
             farm: 'fa-tractor'
         };
 
-        const LAUNCH_DATE = new Date(2026, 11, 1);
         let dailyRobotList = [];
-        let dayOffset = 0;
+        let currentIndex = 0; // 0 = 오늘(최신) 로봇
 
-        function seededShuffle(array, seed) {
-            const arr = [...array];
-            let s = seed;
-            for (let i = arr.length - 1; i > 0; i--) {
-                s = (s * 1664525 + 1013904223) % 4294967296;
-                const j = s % (i + 1);
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        function cleanTitle(rawTitle) {
-            return (rawTitle || 'Unknown Company').split('<br>')[0].replace(/<[^>]*>/g, '').trim();
-        }
-
-        function getDayIndex(offset) {
-            const now = new Date();
-            const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-            const diffTime = target.getTime() - LAUNCH_DATE.getTime();
-            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-            const len = dailyRobotList.length;
-            return ((diffDays % len) + len) % len;
-        }
-
-        function formatDateDisplay(offset) {
-            const now = new Date();
-            const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-            return target.toLocaleDateString('en-US', {
+        function formatDateStr(dateStr) {
+            if (!dateStr) return 'Today';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            if (!y || !m || !d) return dateStr;
+            return new Date(y, m - 1, d).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric'
@@ -1014,48 +980,30 @@
         function renderDailyRobot() {
             if (!dailyRobotList.length) {
                 document.getElementById('robot-category-hero').innerText = 'Robot data not found';
-                document.getElementById('robot-desc').innerText = 'Please make sure data.js is in the same folder as this page.';
+                document.getElementById('robot-desc').innerText = 'Please make sure daily_robots.json is in the same folder as this page.';
                 return;
             }
 
-            const idx = getDayIndex(dayOffset);
-            const robot = dailyRobotList[idx];
-            const companyName = cleanTitle(robot.title);
-            const catKey = (robot.category || 'robot').toLowerCase();
+            const robot = dailyRobotList[currentIndex];
+            const companyName = robot.company || 'Unknown Company';
+            const modelName = robot.model || companyName;
+            const catKey = (robot.category || 'service').toLowerCase();
             const friendlyCategory = FRIENDLY_CATEGORY_LABELS[catKey] ||
                 (robot.category ? robot.category.charAt(0).toUpperCase() + robot.category.slice(1) + ' Robot' : 'Robot');
             const iconClass = CATEGORY_ICONS[catKey] || 'fa-robot';
 
-            let modelsText = '';
-            let firstModel = '';
-            if (Array.isArray(robot.models) && robot.models.length > 0) {
-                modelsText = robot.models.join(', ');
-                firstModel = robot.models[0];
-            } else if (typeof robot.models === 'string' && robot.models.trim()) {
-                modelsText = robot.models.trim();
-                firstModel = robot.models.split(',')[0].trim();
-            } else {
-                modelsText = companyName;
-            }
-
-            const searchQuery = `${companyName} ${firstModel} robot demo`.trim();
+            const searchQuery = `${companyName} ${modelName} robot demo`.trim();
             const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
 
-            // 상단 바 업데이트
-            
-            document.getElementById('feature-date').innerText = formatDateDisplay(dayOffset);
-            
+            // 1. 날짜 및 모델명
+            document.getElementById('feature-date').innerText = formatDateStr(robot.date);
+            const modelEl = document.getElementById('robot-models');
+            modelEl.innerText = modelName;
+            modelEl.title = modelName;
 
-            // 1. 가장 큰 분류명 + 세부 분야
+            // 2. 분류(Sector)
             document.getElementById('robot-category-hero').innerHTML =
                 `<i class="fas ${iconClass}"></i> <span>${friendlyCategory}</span>`;
-            
-
-            // 2. 모델명
-            // 2. 모델명
-            const modelEl = document.getElementById('robot-models');
-            modelEl.innerText = modelsText;
-            modelEl.title = modelsText; // 마우스 올리면 전체 모델명 표시
 
             // 3. 회사명(국기 포함) + 공식 홈페이지
             const flagHtml = robot.country
@@ -1064,19 +1012,21 @@
             document.getElementById('robot-company').innerHTML = `${flagHtml} <span>${companyName}</span>`;
             document.getElementById('btn-official-site').href = robot.url || '#';
 
-            // 설명 및 링크
-           const baseDesc = robot.description || 'Explore this innovative robotics company and watch its robots in action.';
+            // 4. 설명글 (AI 작성 본문 + 추가 특징)
+            const baseDesc = robot.description || 'Explore this innovative robotics company and watch its robots in action.';
             const isValidExtra = robot.extraDesc
                 && !robot.extraDesc.includes('\uFFFD')
                 && robot.extraDesc.trim().length >= 20
                 && robot.extraDesc !== baseDesc;
 
-            const extra = isValidExtra
-                ? `<div class="extra-desc">${robot.extraDesc}</div>`
-                : '';
+            const extra = isValidExtra ? `<div class="extra-desc">${robot.extraDesc}</div>` : '';
             document.getElementById('robot-desc').innerHTML = `${baseDesc}${extra}`;
 
-            // 오른쪽 유튜브 영역 렌더링
+            // 5. Prev / Next 버튼 상태 업데이트
+            document.getElementById('btn-prev-day').disabled = (currentIndex >= dailyRobotList.length - 1);
+            document.getElementById('btn-next-day').disabled = (currentIndex <= 0);
+
+            // 6. 오른쪽 영상 / 대표 이미지 영역
             const videoContainer = document.getElementById('video-container');
             const videoId = robot.videoId || CURATED_VIDEO_IDS[companyName] || '';
 
@@ -1089,7 +1039,7 @@
                         allowfullscreen>
                     </iframe>
                 `;
-} else {
+            } else {
                 const isValidImg = robot.image && !robot.image.includes('\uFFFD');
                 const imgHtml = isValidImg
                     ? `<img src="${robot.image}" alt="${companyName}" class="launcher-bg-img" onerror="this.style.display='none'">`
@@ -1105,14 +1055,16 @@
             }
         }
 
+        // Prev(-1): 이전 날짜(배열 뒤쪽), Next(+1): 최신 날짜(배열 앞쪽)
         function changeDayOffset(delta) {
-            if (dayOffset + delta > 0) return;
-            dayOffset += delta;
+            const nextIdx = currentIndex - delta;
+            if (nextIdx < 0 || nextIdx >= dailyRobotList.length) return;
+            currentIndex = nextIdx;
             renderDailyRobot();
         }
 
         function resetToToday() {
-            dayOffset = 0;
+            currentIndex = 0;
             renderDailyRobot();
         }
 
@@ -1129,12 +1081,14 @@
             if (timerEl) timerEl.innerText = `${h}:${m}:${s}`;
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            if (typeof links !== 'undefined' && Array.isArray(links)) {
-                const filtered = links.filter(item =>
-                    item.category && NON_HUMANOID_CATEGORIES.includes(item.category.toLowerCase())
-                );
-                dailyRobotList = seededShuffle(filtered, 20261205);
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch(`daily_robots.json?t=${Date.now()}`);
+                if (!res.ok) throw new Error('JSON 로드 실패');
+                const data = await res.json();
+                if (Array.isArray(data)) dailyRobotList = data;
+            } catch (err) {
+                console.error('daily_robots.json 불러오기 오류:', err);
             }
             renderDailyRobot();
             updateCountdown();
