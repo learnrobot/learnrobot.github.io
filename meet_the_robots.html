@@ -69,15 +69,15 @@
         .logo-link { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 15px; }
         .logo-image { height: 60px; width: auto; object-fit: contain; border-radius: 50%; }
 
-        .header-ad-box {
-            flex-grow: 1;
+ .header-ad-box {
+            width: 728px;
+            height: 90px;
+            flex-shrink: 0; /* 좌우 버튼에 밀려 찌그러지지 않게 고정 */
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 90px;
-            max-width: 728px;
             overflow: hidden;
-            margin: 0 20px;
+            margin: 0 15px;
         }
 
         /* 우측 버튼 (Hall of Fame / 언어 / SNS) */
@@ -927,9 +927,9 @@
         </div>
 
         <!-- Tour 페이지와 동일한 상단 애드센스 배너 -->
-        <div class="header-ad-box">
+<div class="header-ad-box">
             <ins class="adsbygoogle"
-                 style="display:inline-block; width:100%; max-width:728px; height:90px;"
+                 style="display:inline-block; width:728px; height:90px;"
                  data-ad-client="ca-pub-2674022896970936"
                  data-ad-slot="2262766753"></ins>
             <script>
