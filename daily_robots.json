@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-12-12",
+    "model": "LaserWeeder",
+    "category": "farm",
+    "company": "Carbon Robotics",
+    "country": "us",
+    "url": "https://carbonrobotics.com",
+    "description": "The LaserWeeder is an autonomous agricultural robot that uses high-powered lasers and computer vision to identify and eradicate weeds in crop fields. Operating entirely without chemicals, it targets unwanted plants with millimeter precision while protecting valuable crops.",
+    "extraDesc": "Capable of destroying up to 200,000 weeds per hour per machine, it processes millions of images in real time using advanced deep learning models.",
+    "image": "http://static1.squarespace.com/static/606b788e71df0270bd2616de/t/67a9a8017768f260445cd0c3/1743522923934/LaserWeeder-G2-600.jpg?format=1500w"
+  }
+]
