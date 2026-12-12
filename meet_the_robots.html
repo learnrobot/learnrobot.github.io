@@ -1167,9 +1167,10 @@ const friendlyCategory = sectorText || FRIENDLY_CATEGORY_LABELS[catKey] ||
             modelEl.innerText = modelName;
             modelEl.title = modelName;
 
-            // 2. 분류(Sector)
+           
+            // 2. 분류(Sector) — 심볼 없이 텍스트만 표시
             document.getElementById('robot-category-hero').innerHTML =
-                `<i class="fas ${iconClass}"></i> <span>${friendlyCategory}</span>`;
+                `<span>${friendlyCategory}</span>`;
 
             // 3. 회사명(국기 포함) + 공식 홈페이지
             const flagHtml = robot.country
