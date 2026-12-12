@@ -1,5 +1,16 @@
 [
-{
+  {
+    "date": "2026-12-12",
+    "model": "Searial Cleaners",
+    "category": "service",
+    "company": "Searial Cleaners",
+    "country": "fr",
+    "url": "https://searial-cleaners.com/",
+    "description": "Searial Cleaners develops innovative robotic solutions designed to clean ports, marinas, and aquatic environments by collecting floating waste and micro-waste. These autonomous and remote-controlled aquatic robots help municipalities and marina managers maintain clean waterways with minimal environmental impact.",
+    "extraDesc": "The robots feature specialized collection nets and smart navigation systems capable of operating efficiently in tight spaces between docked boats.",
+    "image": ""
+  },
+  {
     "date": "2026-12-12",
     "model": "Loki",
     "category": "cleaning",
