@@ -361,11 +361,15 @@ body::before {
             box-sizing: border-box;
         }
 
-        .side-nav {
+.side-nav {
             position: sticky;
-            top: 155px; /* 상단 헤더(100px) + 전광판(31px) 아래에 고정 */
+            top: 171px;
+            height: calc(100vh - 171px); /* 화면 하단까지 높이 확보 */
             display: flex;
             flex-direction: column;
+            justify-content: flex-end;   /* 버튼을 맨 아래로 밀착 */
+            padding-bottom: 15px;        /* 하단 여백을 다른 페이지(15px)와 일치 */
+            box-sizing: border-box;
             gap: 8px;
             flex-shrink: 0;
             width: 232px;
@@ -395,6 +399,7 @@ body::before {
             font-family: 'Chakra Petch', sans-serif;
             font-size: 0.9rem;
             font-weight: 700;
+			line-height: 1.5;
             width: 100%;
             padding: 9px 0 13px 0;
             box-sizing: border-box;

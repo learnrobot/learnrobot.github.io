@@ -775,9 +775,10 @@
             padding: 1rem 2rem 1rem 1.5rem; /* 왼쪽 여백을 헤더 로고(1.5rem)와 일치 */
         }
 
-        .page-layout {
+.page-layout {
             display: flex;
-            align-items: center;
+            flex: 1;                 /* 화면 남은 높이를 꽉 채움 */
+            align-items: stretch;    /* center -> stretch 변경 */
             gap: 32px;
             width: 100%;
         }
@@ -785,15 +786,17 @@
         .side-nav {
             display: flex;
             flex-direction: column;
-            gap: 8px;     /* 14px -> 8px */
+            align-self: flex-end;    /* 왼쪽 버튼만 바닥으로 밀착 */
+            gap: 8px;
             flex-shrink: 0;
-            width: 232px; /* 175px -> 232px */
+            width: 232px;
         }
 
         .page-content {
             flex: 1;
+            align-self: center;      /* 오른쪽 로봇 카드는 중앙 유지 */
             min-width: 0;
-            max-width: 1320px; /* 오른쪽 카드가 너무 넓어지지 않게 유지 */
+            max-width: 1320px;
             margin: 0 auto;
         }
 
