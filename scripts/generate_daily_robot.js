@@ -25,32 +25,66 @@ function loadExistingRobots() {
 }
 
 // 공식 홈페이지에서 대표 이미지(og:image) 추출 + 링크 생존 확인
+// 공식 홈페이지에서 대표 이미지 추출 (메타 태그 -> 본문 <img> 순으로 탐색)
 async function fetchOgImage(url) {
     if (!url || !/^https?:\/\//i.test(url)) return '';
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
         const res = await fetch(url, {
             signal: controller.signal,
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+                'Accept-Language': 'en-US,en;q=0.9'
             },
             redirect: 'follow'
         });
         if (!res.ok) return '';
         const html = await res.text();
-        const match =
-            html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
-            html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
-            html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
-        if (!match) return '';
+        const baseUrl = res.url || url;
 
-        let img = match[1].trim();
-        if (img.includes('\uFFFD')) return '';
-        if (!/^https?:\/\//i.test(img)) {
-            img = new URL(img, res.url || url).href;
+        const normalizeUrl = (raw) => {
+            if (!raw) return '';
+            let img = raw.trim().replace(/&amp;/g, '&');
+            if (!img || img.includes('\uFFFD') || img.startsWith('data:')) return '';
+            if (img.startsWith('//')) img = 'https:' + img;
+            try {
+                return /^https?:\/\//i.test(img) ? img : new URL(img, baseUrl).href;
+            } catch {
+                return '';
+            }
+        };
+
+        // 1순위: og:image / twitter:image / image_src 메타 태그
+        const metaPatterns = [
+            /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i,
+            /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/i,
+            /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/i,
+            /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/i,
+            /<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i
+        ];
+
+        for (const regex of metaPatterns) {
+            const match = html.match(regex);
+            if (match) {
+                const candidate = normalizeUrl(match[1]);
+                if (candidate) return candidate;
+            }
         }
-        return img;
+
+        // 2순위: 본문 <img> 태그 중 로고/아이콘/SVG를 제외한 첫 번째 사진
+        const imgMatches = html.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["'][^>]*>/gi);
+        for (const m of imgMatches) {
+            const candidate = normalizeUrl(m[1]);
+            if (!candidate) continue;
+            if (/\.svg(\?|$)|logo|icon|favicon|sprite|badge|avatar|pixel|blank|1x1/i.test(candidate)) continue;
+            if (/\.(jpg|jpeg|png|webp)(\?|$)/i.test(candidate)) {
+                return candidate;
+            }
+        }
+
+        return '';
     } catch {
         return '';
     } finally {
