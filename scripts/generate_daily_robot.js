@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const API_KEY = process.env.GEMINI_API_KEY;
+const CUSTOM_ROBOT = (process.env.CUSTOM_ROBOT || '').trim(); // 👈 이 줄 추가
 const DATA_FILE = path.join(__dirname, '..', 'daily_robots.json');
 
 // 한국 시간(KST) 기준 오늘 날짜 (YYYY-MM-DD)
@@ -65,7 +66,30 @@ async function discoverRobotWithAI(existingList) {
 
     const usedModels = existingList.map(r => `${r.model} (${r.company})`).join(', ') || 'None';
 
-    const prompt = `
+    const prompt = CUSTOM_ROBOT
+        ? `
+You are a robotics curator for LearnRobot.com ("Meet the Robots" daily feature).
+Use Google Search to research this specific robot requested by the editor: "${CUSTOM_ROBOT}"
+
+Strict Rules:
+1. NO military, defense, weaponized, or lethal robots.
+2. Pick the most fitting category from:
+   "industrial", "service", "home", "logistics", "wearable", "mobility", "marine", "medical", "farm".
+3. Write in clear, engaging English for general readers (avoid all-caps styling).
+4. Provide the real official company/product website URL (must be a live, working URL).
+
+Return ONLY a valid JSON object (no markdown fences, no extra commentary) with these exact keys:
+{
+  "model": "Robot model name (concise, e.g., Spot, Moxi, LaserWeeder)",
+  "category": "one of: industrial, service, home, logistics, wearable, mobility, marine, medical, farm",
+  "company": "Company name",
+  "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
+  "url": "https://official-website-url",
+  "description": "2 to 3 clear sentences explaining what this robot does and where it works.",
+  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact."
+}
+`.trim()
+        : `
 You are a robotics curator for LearnRobot.com ("Meet the Robots" daily feature).
 Use Google Search to find ONE real, interesting, non-humanoid robot that exists in the real world today.
 
@@ -89,14 +113,14 @@ Return ONLY a valid JSON object (no markdown fences, no extra commentary) with t
 }
 `.trim();
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
 
     const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            
+            tools: [{ google_search: {} }],
             generationConfig: {
                 temperature: 0.9
             }
@@ -131,12 +155,16 @@ async function main() {
     const today = getTodayKST();
     const robots = loadExistingRobots();
 
-    if (robots.some(r => r.date === today)) {
+    if (!CUSTOM_ROBOT && robots.some(r => r.date === today)) {
         console.log(`✅ 오늘(${today})의 로봇이 이미 등록되어 있어 건너뜁니다.`);
         return;
     }
 
-    console.log(`🔍 ${today} 오늘의 로봇을 AI가 검색 중...`);
+    console.log(
+        CUSTOM_ROBOT
+            ? `🔍 직접 지정한 로봇("${CUSTOM_ROBOT}") 정보를 AI가 검색 중...`
+            : `🔍 ${today} 오늘의 로봇을 AI가 검색 중...`
+    );
     const newRobot = await discoverRobotWithAI(robots);
 
     console.log(`🤖 발굴 완료: ${newRobot.model} (${newRobot.company})`);
