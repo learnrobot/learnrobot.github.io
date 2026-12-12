@@ -19,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
     <title>Let's LearnRobot.com</title>
 
-    <link rel="icon" href="image/santa with hat.png?v=2" type="image/png">
+    <link rel="icon" href="image/favicon.png?v=2" type="image/png">
     <link rel="apple-touch-icon" href="image/welcome.png">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -911,104 +911,7 @@ background: rgba(44, 153, 153, 0.15);
 
         /* 🚨 next topic 버튼 절대 숨김 규칙 🚨 */
         .nav-action-group .nav-side-btn { display: none !important; }
-    /* --- 왼쪽 사이드바 하단 페이지 이동 버튼 (index.html 스타일) --- */
-        .side-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: auto;
-            width: 100%;
-        }
-
-        .door-handle-btn {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 700;
-            width: 100%;
-            padding: 9px 0 13px 0;
-            box-sizing: border-box;
-            background: linear-gradient(180deg, #d8dce3 0%, #a2abb5 100%);
-            color: #1a1e24;
-            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
-            border-radius: 8px;
-            border: 3px solid var(--theme-color);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .door-handle-btn::after {
-            content: '';
-            position: absolute;
-            bottom: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60%;
-            height: 3px;
-            background: repeating-linear-gradient(
-                90deg,
-                #1a1e24,
-                #1a1e24 4px,
-                transparent 4px,
-                transparent 6px
-            );
-            opacity: 0.7;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .door-handle-btn:hover:not(.active) {
-            color: #1a1e24;
-            transform: translateX(4px);
-            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
-        }
-
-        .door-handle-btn:hover::after {
-            background: repeating-linear-gradient(
-                90deg,
-                var(--theme-color),
-                var(--theme-color) 4px,
-                transparent 4px,
-                transparent 6px
-            );
-            width: 80%;
-            filter: drop-shadow(0 0 4px var(--theme-color));
-        }
-
-        /* 현재 페이지(눌린 상태) 표시 */
-        .door-handle-btn.active {
-            background: var(--theme-color);
-            color: #11151a;
-            text-shadow: none;
-            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 14px var(--theme-color);
-            transform: scale(0.97);
-            cursor: default;
-            pointer-events: none;
-        }
-
-        .door-handle-btn.active::after {
-            width: 82%;
-            background: repeating-linear-gradient(
-                90deg,
-                #11151a,
-                #11151a 4px,
-                transparent 4px,
-                transparent 6px
-            );
-            opacity: 0.85;
-        }
-
-        /* 각 버튼별 고유 테마 컬러 */
-        .btn-yellow { --theme-color: #FFFB03; }
-        .btn-green  { --theme-color: #00ff88; }
-        .btn-purple { --theme-color: #b052ff; }
-        .btn-orange { --theme-color: #ff8c00; }
-        .btn-blue   { --theme-color: #00d2ff; }
-	</style>
+    </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2674022896970936" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -1018,7 +921,7 @@ background: rgba(44, 153, 153, 0.15);
 <div style="flex: 1; display: flex; justify-content: flex-start;">
     <a href="index.html" class="logo-link" style="text-decoration: none;">
         <div class="logo" style="display: flex; align-items: center; gap: clamp(5px, 2vw, 15px);">
-            <img src="image/santa with hat.png" alt="Logo" class="logo-image" style="height: clamp(45px, 10vw, 65px); width: auto; border-radius: 50%;"> 
+            <img src="image/favicon.png" alt="Logo" class="logo-image" style="height: clamp(45px, 10vw, 65px); width: auto; border-radius: 50%;"> 
             
             <div style="font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.8; margin-top: 5px;">
                 <span style="color: #ffffff; font-size: clamp(1.3rem, 5vw, 2.2rem); font-weight: 900; z-index: 2; letter-spacing: 1px; -webkit-text-stroke: 0.3px #000;">LEARN</span>
@@ -1066,13 +969,11 @@ background: rgba(44, 153, 153, 0.15);
 <div id="google_translate_element" style="position: absolute; bottom: 0; left: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0;"></div>
         <div class="sns-icons">
             <div class="email-hover-wrap">
-    <!-- href="#" 로 변경하고 클릭 시 copyEmail 함수 실행 -->
-    <a href="#" onclick="copyEmail(event)">
-        <i class="fas fa-envelope"></i>
-    </a>
-    <!-- 툴팁 문구 변경 및 ID 추가 -->
-    <div class="email-tooltip" id="email-tooltip-text">click to copy</div>
-</div>
+                <a href="mailto:learnrobot@learnrobot.com">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <div class="email-tooltip">learnrobot@learnrobot.com</div>
+            </div>
             <a href="https://www.instagram.com/learnrobot" target="_blank">
                 <i class="fab fa-instagram"></i>
             </a>
@@ -1147,23 +1048,14 @@ background: rgba(44, 153, 153, 0.15);
      
         </div>
 
-      <div class="side-nav">
-            <a href="meet_the_robots.html" class="door-handle-btn btn-yellow">
-                Meet the Robots
-            </a>
-            <a href="robotics_tour.html" class="door-handle-btn btn-green active">
-                Robotics Tour
-            </a>
-            <a href="robotics_101.html" class="door-handle-btn btn-purple">
-                Robotics 101
-            </a>
-            <a href="industry_portal.html" class="door-handle-btn btn-orange">
-                Industry Portal
-            </a>
-            <a href="news.html" class="door-handle-btn btn-blue">
-                Latest News
-            </a>
-        </div>
+        <a href="robotics_101.html#mechanics" class="nav-link-btn">
+            <span>Robotics 101</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+<a href="industry_portal.html" class="nav-link-btn" style="margin-top: 10px;">
+            <span>Industry Portal</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
        
     </aside>
 
@@ -2424,29 +2316,5 @@ ad: `
 <div class="floating-top-btn" onclick="scrollToId('hero-intro')" title="Go to Top">
     <i class="fas fa-arrow-up"></i>
 </div>
-<script>
-    function copyEmail(event) {
-        event.preventDefault(); // 클릭 시 화면이 맨 위로 튕기는 현상 방지
-        
-        const emailAddress = "learnrobot@learnrobot.com";
-        const tooltip = document.getElementById('email-tooltip-text');
-        
-        // 클립보드에 이메일 주소 복사
-        navigator.clipboard.writeText(emailAddress).then(() => {
-            // 복사 성공 시 툴팁 문구를 2초 동안 'Copied!'로 변경
-            tooltip.innerText = "Copied!";
-            tooltip.style.color = "#2ecc71"; // 복사 성공 시 초록색으로 강조
-            tooltip.style.borderColor = "#2ecc71";
-            
-            setTimeout(() => {
-                tooltip.innerText = "click to copy";
-                tooltip.style.color = "#FFFB03"; // 원래 색상으로 복구
-                tooltip.style.borderColor = "#FFFB03";
-            }, 2000);
-        }).catch(err => {
-            console.error('Failed to copy: ', err);
-        });
-    }
-</script>
 </body> 
 </html>
