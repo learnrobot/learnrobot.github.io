@@ -1509,6 +1509,103 @@ body {
 .path-desc {
     color: #ccc; font-size: 0.95rem; font-family: 'Roboto', sans-serif; line-height: 1.4;
 }
+/* --- 왼쪽 사이드바 하단 페이지 이동 버튼 (index.html 스타일) --- */
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .door-handle-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            width: 100%;
+            padding: 9px 0 13px 0;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, #d8dce3 0%, #a2abb5 100%);
+            color: #1a1e24;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            border: 3px solid var(--theme-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .door-handle-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                #1a1e24,
+                #1a1e24 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            opacity: 0.7;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .door-handle-btn:hover:not(.active) {
+            color: #1a1e24;
+            transform: translateX(4px);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+        }
+
+        .door-handle-btn:hover::after {
+            background: repeating-linear-gradient(
+                90deg,
+                var(--theme-color),
+                var(--theme-color) 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            width: 80%;
+            filter: drop-shadow(0 0 4px var(--theme-color));
+        }
+
+        /* 현재 페이지(눌린 상태) 표시 */
+        .door-handle-btn.active {
+            background: var(--theme-color);
+            color: #11151a;
+            text-shadow: none;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 14px var(--theme-color);
+            transform: scale(0.97);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .door-handle-btn.active::after {
+            width: 82%;
+            background: repeating-linear-gradient(
+                90deg,
+                #11151a,
+                #11151a 4px,
+                transparent 4px,
+                transparent 6px
+            );
+            opacity: 0.85;
+        }
+
+        /* 각 버튼별 고유 테마 컬러 */
+        .btn-yellow { --theme-color: #FFFB03; }
+        .btn-green  { --theme-color: #00ff88; }
+        .btn-purple { --theme-color: #b052ff; }
+        .btn-orange { --theme-color: #ff8c00; }
+        .btn-blue   { --theme-color: #00d2ff; }
     </style>
 </head>
 <body>
@@ -1647,38 +1744,26 @@ body {
     </div>
 </div>
 
-<div class="category-group" style="padding: 0; border: none; background: transparent;">
-    <div class="spotlight-card" style="width: 100%; padding: 15px; border-radius: 10px; display: block !important;">
-        <div style="color: #86D1D1; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: flex; align-items: center; gap: 5px;">
-    <i class="fas fa-star" style="color: #FFFB03;"></i> Players in Robotics
-    
-    <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
-        
-        <i class="fas fa-sync-alt" id="spotlight-refresh-icon" onclick="nextSpotlight()" style="color: #FFFB03; cursor: pointer; font-size: 0.9rem;"></i>
-    </div>
+<div class="side-nav">
+    <a href="meet_the_robots.html" class="door-handle-btn btn-yellow">
+        Meet the Robots
+    </a>
+    <a href="robotics_tour.html" class="door-handle-btn btn-green">
+        Robotics Tour
+    </a>
+    <a href="robotics_101.html" class="door-handle-btn btn-purple active">
+        Robotics 101
+    </a>
+    <a href="industry_portal.html" class="door-handle-btn btn-orange">
+        Industry Portal
+    </a>
+    <a href="news.html" class="door-handle-btn btn-blue">
+        Latest News
+    </a>
 </div>
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; min-height: 45px;">
-            <span id="sl-flag-large" class="country-flag" style="font-size: 1.3rem; flex-shrink: 0;"></span>
-            <h2 id="sl-name" style="color: #fff; font-weight: 900; font-size: 1.05rem; margin: 0; line-height: 1.3; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">LOADING...</h2>
-        </div>
         
-        <div style="background: rgba(0,0,0,0.3); padding: 8px; border-radius: 6px; margin-bottom: 12px;">
-  <div style="font-size: 1rem; color: #ccc; display: flex; justify-content: flex-start; align-items: center; gap: 8px;">
-    <span style="color: #86D1D1; font-weight: bold;">Field:</span>
-    <span id="sl-category" style="color: #fff; font-weight: 500;">-</span>
-</div>
-           
-        </div>
         
-<div style="display: flex; flex-direction: column; width: 100%;">
-            <a href="#" id="sl-link" target="_blank" class="visit-btn" style="padding: 5px 0; font-size: 0.95rem; width: 100%; justify-content: center; border-radius: 6px;">Visit</a>
-            
-            <a href="players_in_robotics.html" class="sub-find-btn">
-                Find 300+ More
-            </a>
-        </div>
-    </div>
-</div>
+       
     </aside>
     <main id="main-scroll-area">
 <style>
