@@ -510,9 +510,8 @@ body::before {
 
     <!-- 🚨 3등분 분할까지 완벽하게 main.html과 일치시킨 Navbar -->
     <nav class="navbar">
-        
-        <!-- 좌측: 로고 100% 동기화 -->
-        <div style="flex: 1; display: flex; justify-content: flex-start;">
+        <!-- 좌측: 로고 -->
+        <div style="flex: 1; min-width: 0; display: flex; justify-content: flex-start;">
             <a href="index.html" class="logo-link" style="text-decoration: none;">
                 <div class="logo" style="display: flex; align-items: center; gap: clamp(5px, 2vw, 15px);">
                     <img src="image/favicon.png" alt="Logo" class="logo-image" style="height: clamp(45px, 10vw, 65px); width: auto; border-radius: 50%;"> 
@@ -525,7 +524,7 @@ body::before {
             </a>
         </div>
 
-        <!-- 중앙: 다른 페이지와 동일한 728px 상단 광고 위치 -->
+        <!-- 중앙: 728px 광고 -->
         <div class="header-ad-zone" style="width: 728px; height: 90px; flex-shrink: 0; display: flex; justify-content: center; align-items: center; overflow: hidden;">
             <ins class="adsbygoogle"
                  style="display:inline-block; width:728px; height:90px;"
@@ -536,11 +535,9 @@ body::before {
             </script>
         </div>
 
-        <!-- 우측: 링크 영역 (How Robots Work는 버튼 스타일) -->
-        
-
-    
-	</nav>
+        <!-- 우측: 중앙 광고 정렬을 위한 균형 여백 -->
+        <div style="flex: 1; min-width: 0;"></div>
+    </nav>
 
     <div class="ticker-wrapper">
         <div class="ticker-label">Who makes Robots</div>
