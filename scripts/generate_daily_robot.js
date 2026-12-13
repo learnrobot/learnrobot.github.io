@@ -120,7 +120,10 @@ Return ONLY a valid JSON object (no markdown fences, no extra commentary) with t
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
   "url": "https://official-website-url",
   "description": "2 to 3 clear sentences explaining what this robot does and where it works.",
-  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact."
+  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact.",
+  "whatItDoes": "1 short, punchy sentence (under 15 words) on what this robot does.",
+  "whereItWorks": "Short phrase on where it operates (e.g., Hospitals, hallways, and elevators).",
+  "keyFeature": "1 short, punchy sentence (under 15 words) on its standout tech feature."
 }
 `.trim()
         : `
@@ -143,7 +146,10 @@ Return ONLY a valid JSON object (no markdown fences, no extra commentary) with t
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
   "url": "https://official-website-url",
   "description": "2 to 3 clear sentences explaining what this robot does and where it works.",
-  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact."
+  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact.",
+  "whatItDoes": "1 short, punchy sentence (under 15 words) on what this robot does.",
+  "whereItWorks": "Short phrase on where it operates (e.g., Hospitals, hallways, and elevators).",
+  "keyFeature": "1 short, punchy sentence (under 15 words) on its standout tech feature."
 }
 `.trim();
 
@@ -214,6 +220,9 @@ async function main() {
         url: newRobot.url || '#',
         description: newRobot.description || '',
         extraDesc: newRobot.extraDesc || '',
+        whatItDoes: newRobot.whatItDoes || '',
+        whereItWorks: newRobot.whereItWorks || '',
+        keyFeature: newRobot.keyFeature || '',
         image: image || ''
     };
 
