@@ -214,14 +214,37 @@ Return ONLY a valid JSON object (no markdown fences):
 async function main() {
     const today = getTodayKST();
     const robots = loadExistingRobots();
+    let updatedExisting = false;
+
+    // 1. 기존 데이터 중 이미지가 비어 있는 로봇 자동 복구
+    for (let i = 0; i < robots.length; i++) {
+        const r = robots[i];
+        if (!r.image || r.image.includes('\uFFFD')) {
+            console.log(`🔧 기존 로봇 이미지 복구 시도: ${r.model} (${r.company})`);
+            let imgUrl = await fetchSiteImage(r.url);
+            if (!imgUrl) imgUrl = await fetchWikiImage(r.model, r.company);
+            const localImg = await downloadImage(imgUrl, `${r.date}-${i}`);
+            if (localImg) {
+                r.image = localImg;
+                updatedExisting = true;
+                console.log(`🖼️ 복구 성공: ${localImg}`);
+            }
+        }
+    }
 
     if (!CUSTOM_ROBOT && robots.some(r => r.date === today)) {
-        console.log(`✅ 오늘(${today})의 로봇이 이미 등록되어 있어 건너뜁니다.`);
+        if (updatedExisting) {
+            fs.writeFileSync(DATA_FILE, JSON.stringify(robots, null, 2) + '\n', 'utf8');
+            console.log('✅ 기존 로봇 이미지 복구 내용을 저장했습니다.');
+        } else {
+            console.log(`✅ 오늘(${today})의 로봇이 이미 등록되어 있어 건너뜁니다.`);
+        }
         return;
     }
 
+    // 2. 오늘의 새 로봇 발굴 (이미지 확보될 때까지 최대 6회 재시도)
     const usedList = robots.map(r => `${r.model} (${r.company})`);
-    const maxAttempts = CUSTOM_ROBOT ? 1 : 4; // 자동 선정 시 이미지 확보될 때까지 최대 4회 재시도
+    const maxAttempts = CUSTOM_ROBOT ? 1 : 6;
     let selectedRobot = null;
     let savedImagePath = '';
 
@@ -230,7 +253,6 @@ async function main() {
         const candidate = await discoverRobotWithAI(usedList);
         console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
 
-        // 1차 공식 사이트 -> 2차 위키백과 순으로 이미지 탐색
         let imgUrl = await fetchSiteImage(candidate.url);
         if (!imgUrl) {
             console.log('🌐 공식 사이트 이미지 없음 → 위키백과 탐색 중...');
@@ -247,7 +269,14 @@ async function main() {
 
         console.log(`⚠️ 이미지 확보 실패 (${candidate.model}). 다른 로봇으로 재시도합니다.`);
         usedList.push(`${candidate.model} (${candidate.company})`);
-        selectedRobot = candidate; // 마지막 시도까지 실패하면 후보 유지
+    }
+
+    // 이미지가 끝내 없으면 빈 카드를 올리지 않고 중단
+    if (!savedImagePath) {
+        if (updatedExisting) {
+            fs.writeFileSync(DATA_FILE, JSON.stringify(robots, null, 2) + '\n', 'utf8');
+        }
+        throw new Error('이미지를 확보한 로봇을 찾지 못해 등록을 중단했습니다.');
     }
 
     const entry = {
@@ -259,12 +288,12 @@ async function main() {
         url: selectedRobot.url || '#',
         description: selectedRobot.description || '',
         extraDesc: selectedRobot.extraDesc || '',
-        image: savedImagePath || ''
+        image: savedImagePath
     };
 
     robots.unshift(entry);
     fs.writeFileSync(DATA_FILE, JSON.stringify(robots, null, 2) + '\n', 'utf8');
-    console.log(`✅ daily_robots.json 저장 완료! (이미지: ${savedImagePath || '없음'})`);
+    console.log(`✅ daily_robots.json 저장 완료! (이미지: ${savedImagePath})`);
 }
 
 main().catch(err => {
