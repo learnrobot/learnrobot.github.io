@@ -8,7 +8,7 @@
 
     <link rel="icon" href="image/favicon.png" type="image/png">
     
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.2/css/flag-icons.min.css" />
     <script src="data.js"></script>
@@ -502,6 +502,23 @@ body::before {
                 font-size: 0.85rem;
             }
         }
+		.sns-icons { display: flex; gap: 15px; align-items: center; }
+        .sns-icons a { color: #2C9999; font-size: 1.8rem; display: inline-block; transition: color 0.3s ease, transform 0.3s ease; }
+        .sns-icons a:hover { color: #FFFB03; transform: translateY(-5px); }
+
+        .email-hover-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+        .email-tooltip {
+            position: absolute; top: 40px; right: 50%; transform: translateX(50%) translateY(10px);
+            background: rgba(10, 15, 20, 0.95); border: 1px solid #FFFB03; color: #FFFB03;
+            padding: 6px 12px; border-radius: 6px; font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem; white-space: nowrap; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; pointer-events: none; z-index: 100;
+        }
+        .email-hover-wrap:hover .email-tooltip { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
+
+        @media (max-width: 1024px) {
+            .sns-icons { display: none; }
+        }
     </style>
 	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2674022896970936" crossorigin="anonymous"></script>
 
@@ -510,6 +527,7 @@ body::before {
 
     <!-- 🚨 3등분 분할까지 완벽하게 main.html과 일치시킨 Navbar -->
     <nav class="navbar">
+	
         <!-- 좌측: 로고 -->
         <div style="flex: 1; min-width: 0; display: flex; justify-content: flex-start;">
             <a href="index.html" class="logo-link" style="text-decoration: none;">
@@ -536,7 +554,23 @@ body::before {
         </div>
 
         <!-- 우측: 중앙 광고 정렬을 위한 균형 여백 -->
-        <div style="flex: 1; min-width: 0;"></div>
+        <!-- 우측: 이메일 / 인스타그램 / X 아이콘 -->
+        <div style="flex: 1; min-width: 0; display: flex; justify-content: flex-end; align-items: center;">
+            <div class="sns-icons">
+                <div class="email-hover-wrap">
+                    <a href="#" onclick="copyEmail(event)">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <div class="email-tooltip" id="email-tooltip-text">click to copy</div>
+                </div>
+                <a href="https://www.instagram.com/learnrobot" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/learnrobot" target="_blank">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
     </nav>
 
     <div class="ticker-wrapper">
@@ -1035,6 +1069,22 @@ if (mediaContent && mediaContent.getAttribute('url')) {
 
         // 페이지가 열리면 위 함수를 작동시켜라
         window.addEventListener('DOMContentLoaded', fetchGridNews);
+    </script>
+	<script>
+        function copyEmail(event) {
+            event.preventDefault();
+            const tooltip = document.getElementById('email-tooltip-text');
+            navigator.clipboard.writeText('learnrobot@learnrobot.com').then(() => {
+                tooltip.innerText = 'Copied!';
+                tooltip.style.color = '#2ecc71';
+                tooltip.style.borderColor = '#2ecc71';
+                setTimeout(() => {
+                    tooltip.innerText = 'click to copy';
+                    tooltip.style.color = '#FFFB03';
+                    tooltip.style.borderColor = '#FFFB03';
+                }, 2000);
+            });
+        }
     </script>
 </body>
 </html>

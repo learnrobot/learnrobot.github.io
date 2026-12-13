@@ -1023,6 +1023,7 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
             font-family: 'Chakra Petch', sans-serif;
             font-size: 0.9rem;
             font-weight: 700;
+			line-height: 1.5;
             width: 100%;
             padding: 9px 0 13px 0;
             box-sizing: border-box;
@@ -1101,6 +1102,32 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         .btn-purple { --theme-color: #b052ff; }
         .btn-orange { --theme-color: #ff8c00; }
         .btn-blue   { --theme-color: #00d2ff; }
+		.sns-icons { display: flex; gap: 15px; align-items: center; }
+        .sns-icons a { color: #2C9999; font-size: 1.8rem; display: inline-block; transition: color 0.3s ease, transform 0.3s ease; }
+        .sns-icons a:hover { color: #FFFB03; transform: translateY(-5px); }
+
+        .email-hover-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+        .email-tooltip {
+            position: absolute; top: 40px; right: 50%; transform: translateX(50%) translateY(10px);
+            background: rgba(10, 15, 20, 0.95); border: 1px solid #FFFB03; color: #FFFB03;
+            padding: 6px 12px; border-radius: 6px; font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem; white-space: nowrap; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; pointer-events: none; z-index: 100;
+        }
+        .email-hover-wrap:hover .email-tooltip { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
+
+        @media (max-width: 1024px) {
+            .sns-icons { display: none; }
+        }
+		.email-hover-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+        .email-tooltip {
+            position: absolute; top: 40px; right: 50%; transform: translateX(50%) translateY(10px);
+            background: rgba(10, 15, 20, 0.95); border: 1px solid #FFFB03; color: #FFFB03;
+            padding: 6px 12px; border-radius: 6px; font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.9rem; white-space: nowrap; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; pointer-events: none; z-index: 100;
+        }
+        .email-hover-wrap:hover .email-tooltip { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
     </style>
 </head>
 <body>
@@ -1150,9 +1177,15 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         <i class="fas fa-bars"></i>
     </button>
 
-    <!-- 우측 SNS 아이콘 -->
+  <!-- 우측 SNS 아이콘 -->
     <div class="auth-buttons" style="display: flex; align-items: center; gap: 15px; height: 100%;">
         <div class="sns-icons" style="display: flex; align-items: center; gap: 15px; margin: 0;">
+            <div class="email-hover-wrap">
+                <a href="#" onclick="copyEmail(event)" title="Email" style="display: flex; align-items: center; color: #2C9999; font-size: 1.8rem; text-decoration: none;">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <div class="email-tooltip" id="email-tooltip-text">click to copy</div>
+            </div>
             <a href="https://www.instagram.com/learnrobot" target="_blank" title="Instagram" style="display: flex; align-items: center; color: #2C9999; font-size: 1.8rem; text-decoration: none;">
                 <i class="fab fa-instagram"></i>
             </a>
@@ -1224,16 +1257,7 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
                 Latest News
             </a>
         </div>
-	<div class="sidebar-contact-text-wrapper" style="margin-top: 0; padding: 20px 5px 10px 5px; border-top: 1px solid rgba(255,255,255,0.1); flex-shrink: 0;">
-        <p style="font-size: 1.0rem; color: #FFFB03; font-weight: 600; margin-bottom: 5px;">Contact to add your robot</p>
-        <div style="position: relative; display: inline-block;">
-        <!-- mailto: 제거, onclick에 이미 정의된 함수 연결 -->
-        <a href="#" onclick="copyContactEmail(event)" style="color: #FFFFFF; text-decoration: none; font-size: 1.0rem; cursor: pointer;">learnrobot@learnrobot.com</a>
-        
-        <!-- 스크립트에서 호출할 "Copied!" 메시지 표시 영역 -->
-        <span id="copy-confirm-text" style="position: absolute; left: 100%; top: 0; margin-left: 10px; color: #FFFB03; font-size: 0.9rem; font-weight: bold; opacity: 0; transition: opacity 0.3s; pointer-events: none;"></span>
-    </div>
-</div>
+	
 </aside>
 
         <main>
@@ -1740,6 +1764,21 @@ window.addEventListener('click', function(event) {
         }
     });
 </script>
-  
+  <script>
+        function copyEmail(event) {
+            event.preventDefault();
+            const tooltip = document.getElementById('email-tooltip-text');
+            navigator.clipboard.writeText('learnrobot@learnrobot.com').then(() => {
+                tooltip.innerText = 'Copied!';
+                tooltip.style.color = '#2ecc71';
+                tooltip.style.borderColor = '#2ecc71';
+                setTimeout(() => {
+                    tooltip.innerText = 'click to copy';
+                    tooltip.style.color = '#FFFB03';
+                    tooltip.style.borderColor = '#FFFB03';
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
