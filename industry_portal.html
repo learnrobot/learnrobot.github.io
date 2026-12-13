@@ -1135,11 +1135,9 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
 <!-- 헤더의 background를 수정하고 backdrop-filter 추가 -->
 <header style="height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; background: rgba(70, 70, 70, 0.45); backdrop-filter: blur(2px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 10;">
     
-    <!-- 1. 로고 + Home 버튼 그룹 (왼쪽으로 밀착) -->
-    <!-- 1. 로고 + Home 버튼 그룹 -->
+<!-- 1. 로고 -->
 <div style="display: flex; align-items: center; gap: 25px;">
-    <!-- 로고 -->
-    <a href="#" class="logo-link" style="text-decoration: none;" onclick="document.getElementById('searchInput').value=''; renderHome(); return false;">
+    <a href="index.html" class="logo-link" style="text-decoration: none;">
         <div class="logo" style="display: flex; align-items: center; gap: 15px;">
             <img src="image/santa with hat.png" alt="Logo" class="logo-image" style="height: 65px; width: auto; border-radius: 50%;"> 
             <div style="font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.8; margin-top: 5px;">
@@ -1148,13 +1146,8 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
             </div>
         </div>
     </a>
-
-    <!-- Home 버튼 (margin-top 제거, box-sizing: border-box 명시) -->
-    <a href="https://www.learnrobot.com" class="nav-btn" style="width: 42px; height: 42px; box-sizing: border-box; padding: 0; display: flex; justify-content: center; align-items: center; border-radius: 8px; background-color: rgba(0, 0, 0, 0.7); border: 2px solid #2C9999; color: #2C9999; margin-top: 30px;" title="Home">
-        <i class="fas fa-home" style="font-size: 1.3rem; margin: 0;"></i>
-    </a>
 </div>
-
+  
 <!-- 2. Search 바 (margin-top 제거하여 수평 위치 맞춤) -->
 <div class="search-container" style="margin-top: 30px; margin-left: auto; margin-right: 30px; position: relative;">
     <input type="text" id="searchInput" placeholder="find robots" onkeyup="searchLinks()" class="search-input">
