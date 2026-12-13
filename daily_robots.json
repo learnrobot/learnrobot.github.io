@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-13",
+    "model": "Moxi",
+    "category": "service",
+    "company": "Diligent Robotics",
+    "country": "us",
+    "url": "https://diligentrobots.com",
+    "description": "Moxi is a collaborative service robot designed to support hospital nurses by handling routine, non-clinical tasks. Operating in real healthcare environments, it autonomously navigates hallways, rides elevators, and delivers supplies, lab specimens, and medications.",
+    "extraDesc": "Equipped with a compliant manipulator arm and social intelligence cues like expressive digital eyes, Moxi safely interacts with patients and staff while freeing up valuable time for direct patient care.",
+    "image": "http://static1.squarespace.com/static/606f1bb0f7e05e3329035ff8/t/6079b1b2212c1504000f6d88/1618588082450/moxi-hospital-robot-diligent.jpeg?format=1500w"
+  },
+  {
     "date": "2026-12-12",
     "model": "Searial Cleaners",
     "category": "service",
