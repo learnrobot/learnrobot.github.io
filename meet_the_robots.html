@@ -1545,9 +1545,11 @@ const CATEGORY_ICONS = {
             const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
             const videoId = robot.videoId || CURATED_VIDEO_IDS[companyName] || '';
 
-            // 1. 날짜, 분야, 모델명, 회사명
-            document.getElementById('feature-date').innerText = formatDateStr(robot.date);
-            document.getElementById('robot-category-hero').innerText = friendlyCategory;
+            // 변경 전: document.getElementById('feature-date').innerText = formatDateStr(robot.date);
+const dateText = formatDateStr(robot.date);
+document.getElementById('feature-date').innerText = robot.slotLabel
+    ? `${dateText} · ${robot.slotLabel}`
+    : dateText;
             document.getElementById('robot-models').innerText = modelName;
 
             const flagHtml = robot.country
