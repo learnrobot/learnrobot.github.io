@@ -413,8 +413,8 @@
         /* [핵심 변경] 왼쪽 텍스트 정보(1) : 오른쪽 유튜브 영상(1.5) */
        .stage-body {
             display: grid;
-            height: 450px; /* 👈 기존 min-height: 400px 대신 height 고정 (원하는 높이로 조절 가능) */
-            grid-template-columns: 1.5fr 1.5fr;
+            height: 450px; 
+            grid-template-columns: 1.8fr 1.2fr;
             align-items: stretch;
         }
         /* --- 왼쪽: 로봇 정보 영역 --- */
@@ -483,9 +483,9 @@
 
      .info-value-desc {
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 1.12rem;
             line-height: 1.55;
-            max-height: 175px; /* 👈 설명글 최대 높이 제한 */
+            max-height: 215px; /* 👈 설명글 최대 높이 제한 */
             overflow-y: auto;  /* 👈 넘칠 때만 스크롤바 표시 */
             padding-right: 6px;
             scrollbar-width: thin;
@@ -699,7 +699,7 @@
         .extra-desc {
             margin-top: 8px;
             color: var(--text-sub);
-            font-size: 0.88rem;
+            font-size: 1.02rem;
             line-height: 1.5;
             border-top: 1px dashed rgba(255, 255, 255, 0.12);
             padding-top: 8px;
@@ -921,6 +921,117 @@
                 font-size: 0.85rem;
             }
         }
+		/* 카드 배경 이미지 레이어 */
+        .stage-card {
+            position: relative;
+            width: 100%;
+            background: rgba(18, 24, 32, 0.72);
+            backdrop-filter: blur(8px) saturate(120%);
+            -webkit-backdrop-filter: blur(8px) saturate(120%);
+            border: 1px solid rgba(134, 209, 209, 0.35);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(44, 153, 153, 0.08);
+        }
+
+        .stage-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.28; /* 배경 사진 은은하게 (0.2 ~ 0.35 추천) */
+            z-index: 0;
+            pointer-events: none;
+            transition: background-image 0.4s ease;
+        }
+
+        .stage-top-bar,
+        .stage-body {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 단일 카드 레이아웃 (좌우 분할 제거) */
+        .stage-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            height: auto;
+            min-height: 400px;
+        }
+
+        .robot-details {
+            padding: 1.8rem 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: none;
+            gap: 1.4rem;
+        }
+
+        /* 3줄 핵심 요약 스타일 */
+        .summary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 3px solid var(--cyan-light);
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .summary-tag {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--yellow);
+            min-width: 118px;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .summary-text {
+            color: #ffffff;
+            font-size: 1.08rem;
+            line-height: 1.45;
+        }
+
+        /* 회사 홈페이지 + 유튜브 버튼 묶음 */
+        .company-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .yt-site-link {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #111;
+            background: var(--yellow);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .yt-site-link:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 14px rgba(255, 251, 3, 0.5);
+        }
+
+        .yt-site-link i {
+            color: #d90429;
+            font-size: 1rem;
+        }
     </style>
 </head>
 <body>
@@ -1029,49 +1140,50 @@
         </div>
 
         <section class="stage-card">
+            <!-- 로봇 사진 배경 레이어 -->
+            <div id="card-bg-layer" class="stage-card-bg"></div>
+
             <div class="stage-top-bar">
                 <div class="meta-pills">
                     <span id="feature-date" class="pill pill-date">Loading date...</span>
                 </div>
 
-                <!-- 중앙으로 옮긴 Model 영역 -->
                 <div class="top-model-center">
                     <span class="info-label">today's robot :</span>
                     <div id="robot-models" class="info-value-model">-</div>
                 </div>
-
-                
             </div>
 
             <div class="stage-body">
-                <!-- 왼쪽: 분류 -> 모델명 -> 회사명/홈페이지 -->
                 <div class="robot-details">
                     <div class="info-list">
-                        <!-- 1. Model (노란색) -->
-                        
-
-                        <!-- 2. Sector (흰색) -->
+                        <!-- 1. Sector -->
                         <div class="info-row">
                             <span class="info-label">Sector :</span>
                             <div id="robot-category-hero" class="info-value-sector">
-                                <i class="fas fa-robot"></i> <span>Loading...</span>
+                                <span>Loading...</span>
                             </div>
                         </div>
 
-                        <!-- 3. Description (흰색) -->
+                        <!-- 2. 3줄 핵심 요약 -->
                         <div class="info-row">
-                            <span class="info-label">Description :</span>
-                            <p id="robot-desc" class="info-value-desc"></p>
+                            <span class="info-label">Highlights :</span>
+                            <div id="robot-summary" class="summary-list"></div>
                         </div>
 
-                        <!-- 4. Company + 오른쪽 homepage 링크 (흰색) -->
+                        <!-- 3. Company + 홈페이지/유튜브 버튼 -->
                         <div class="info-row company-line">
                             <span class="info-label">Company :</span>
                             <div class="info-value-company">
                                 <div id="robot-company" class="company-info">Loading company...</div>
-                                <a id="btn-official-site" href="#" target="_blank" class="company-site-link">
-                                    Official Website <i class="fas fa-external-link-alt"></i>
-                                </a>
+                                <div class="company-actions">
+                                    <a id="btn-official-site" href="#" target="_blank" class="company-site-link">
+                                        Official Website <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a id="btn-youtube-site" href="#" target="_blank" class="yt-site-link">
+                                        <i class="fab fa-youtube"></i> Watch Video
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1089,14 +1201,8 @@
                                     Next <i class="fas fa-chevron-right"></i>
                                 </button>
                             </div>
-                           
                         </div>
                     </div>
-                </div>
-
-                <!-- 오른쪽: 유튜브 영상 출력 영역 -->
-                <div id="video-container" class="video-wrapper">
-                    <!-- JS에서 자동 렌더링 -->
                 </div>
             </div>
         </section>
@@ -1191,47 +1297,50 @@ const friendlyCategory = sectorText || FRIENDLY_CATEGORY_LABELS[catKey] ||
             document.getElementById('robot-company').innerHTML = `${flagHtml} <span>${companyName}</span>`;
             document.getElementById('btn-official-site').href = robot.url || '#';
 
-            // 4. 설명글 (AI 작성 본문 + 추가 특징)
-            const baseDesc = robot.description || 'Explore this innovative robotics company and watch its robots in action.';
-            const isValidExtra = robot.extraDesc
-                && !robot.extraDesc.includes('\uFFFD')
-                && robot.extraDesc.trim().length >= 20
-                && robot.extraDesc !== baseDesc;
+            // 4. 3줄 핵심 요약 (신규 필드 우선, 기존 데이터는 자동 분리)
+            const summaryEl = document.getElementById('robot-summary');
+            const sentences = (robot.description || '')
+                .split(/(?<=[.!?])\s+/)
+                .filter(s => s.trim().length > 0);
 
-            const extra = isValidExtra ? `<div class="extra-desc">${robot.extraDesc}</div>` : '';
-            document.getElementById('robot-desc').innerHTML = `${baseDesc}${extra}`;
+            const whatText = robot.whatItDoes || sentences[0] || 'Explore this innovative robot in action.';
+            const whereText = robot.whereItWorks || sentences[1] || friendlyCategory;
+            const keyText = robot.keyFeature
+                || (robot.extraDesc && !robot.extraDesc.includes('\uFFFD') ? robot.extraDesc : sentences[2])
+                || 'Built for real-world autonomous operation.';
 
-            // 5. Prev / Next 버튼 상태 업데이트
+            summaryEl.innerHTML = `
+                <div class="summary-item">
+                    <span class="summary-tag">What it does</span>
+                    <span class="summary-text">${whatText}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-tag">Where it works</span>
+                    <span class="summary-text">${whereText}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-tag">Key feature</span>
+                    <span class="summary-text">${keyText}</span>
+                </div>
+            `;
+
+            // 5. 유튜브 버튼 링크 연결
+            const videoId = robot.videoId || CURATED_VIDEO_IDS[companyName] || '';
+            const ytBtn = document.getElementById('btn-youtube-site');
+            if (ytBtn) {
+                ytBtn.href = videoId ? `https://www.youtube.com/watch?v=${videoId}` : ytSearchUrl;
+            }
+
+            // 6. 카드 배경 이미지 적용
+            const bgLayer = document.getElementById('card-bg-layer');
+            if (bgLayer) {
+                const isValidImg = robot.image && !robot.image.includes('\uFFFD');
+                bgLayer.style.backgroundImage = isValidImg ? `url('${robot.image}')` : 'none';
+            }
+
+            // 7. Prev / Next 버튼 상태 업데이트
             document.getElementById('btn-prev-day').disabled = (currentIndex >= dailyRobotList.length - 1);
             document.getElementById('btn-next-day').disabled = (currentIndex <= 0);
-
-            // 6. 오른쪽 영상 / 대표 이미지 영역
-            const videoContainer = document.getElementById('video-container');
-            const videoId = robot.videoId || CURATED_VIDEO_IDS[companyName] || '';
-
-            if (videoId) {
-                videoContainer.innerHTML = `
-                    <iframe
-                        src="https://www.youtube.com/embed/${videoId}?rel=0"
-                        title="${companyName} Robot Video"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                `;
-            } else {
-                const isValidImg = robot.image && !robot.image.includes('\uFFFD');
-                const imgHtml = isValidImg
-                    ? `<img src="${robot.image}" alt="${companyName}" class="launcher-bg-img" onerror="this.style.display='none'">`
-                    : '';
-                videoContainer.innerHTML = `
-                    <div class="video-launcher">
-                        ${imgHtml}
-                        <a href="${ytSearchUrl}" target="_blank" class="play-yt-btn">
-                            <i class="fab fa-youtube"></i> Watch the Video
-                        </a>
-                    </div>
-                `;
-            }
         }
 
         // Prev(-1): 이전 날짜(배열 뒤쪽), Next(+1): 최신 날짜(배열 앞쪽)
