@@ -1224,6 +1224,82 @@
             color: #e2e8f0;
             margin-bottom: 10px;
         }
+		/* Quick Facts 호버 말풍선 */
+        .quick-facts-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .facts-bubble {
+            position: absolute;
+            bottom: calc(100% + 14px);
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            width: 380px;
+            max-width: 82vw;
+            background: rgba(15, 20, 28, 0.96);
+            border: 1.5px solid var(--yellow);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 15px rgba(255, 251, 3, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+            z-index: 30;
+            text-align: left;
+        }
+
+        /* 마우스를 말풍선 쪽으로 올려도 안 닫히게 하는 투명 다리 */
+        .facts-bubble::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -16px;
+            height: 16px;
+        }
+
+        /* 말풍선 아래쪽 꼬리(삼각형) */
+        .facts-bubble::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: var(--yellow);
+        }
+
+        .quick-facts-wrap:hover .facts-bubble,
+        .quick-facts-wrap:focus-within .facts-bubble {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .facts-bubble h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--yellow);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .facts-bubble p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+
+        .facts-bubble p:last-child {
+            margin-bottom: 0;
+        }
+
+        .facts-bubble p:empty {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -1361,9 +1437,16 @@
                     <div id="robot-company" class="poster-company">Loading...</div>
                 </div>
                 <div class="poster-actions">
-                    <button class="poster-btn btn-info" onclick="openInfoModal()">
-                        <i class="fas fa-list-ul"></i> Quick Facts
-                    </button>
+                    <div class="quick-facts-wrap">
+                        <button type="button" class="poster-btn btn-info">
+                            <i class="fas fa-list-ul"></i> Quick Facts
+                        </button>
+                        <div class="facts-bubble">
+                            <h2 id="info-modal-title">Robot Info</h2>
+                            <p id="info-modal-desc"></p>
+                            <p id="info-modal-extra" style="color: var(--cyan-light); font-size: 0.88rem;"></p>
+                        </div>
+                    </div>
                     <a id="btn-official-site" href="#" target="_blank" class="poster-btn btn-official">
                         Official Website <i class="fas fa-external-link-alt"></i>
                     </a>
