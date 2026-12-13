@@ -37,6 +37,6 @@ jobs:
         run: |
           git config user.name "LearnRobot AI Curator"
           git config user.email "actions@github.com"
-          git add daily_robots.json
+          git add daily_robots.json image/daily
           git diff --staged --quiet || git commit -m "🤖 Add daily robot for $(TZ=Asia/Seoul date +'%Y-%m-%d')"
           git push
