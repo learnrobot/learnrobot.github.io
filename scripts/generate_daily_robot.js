@@ -177,7 +177,6 @@ Return ONLY a valid JSON object (no markdown fences):
 }
 `.trim()
         : `
-: `
 You are a robotics curator for LearnRobot.com ("Meet the Robots" daily feature).
 Pick ONE real, commercially deployed, well-known non-humanoid robot that is actively operating in the real world today and has rich public product documentation and clear photos.
 
