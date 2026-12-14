@@ -1111,44 +1111,34 @@
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
+            gap: 24px;
+            flex-wrap: nowrap; /* 데스크톱에서는 버튼이 아랫줄로 밀리지 않게 고정 */
         }
 
         .poster-title-group {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            min-width: 0;
-        }
-
-        .poster-model {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.8rem, 3.2vw, 2.8rem);
-            font-weight: 900;
-            color: var(--yellow);
-            line-height: 1.1;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
-        }
-
-        .poster-company {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Exo 2', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+            flex: 1;       /* 왼쪽 남는 공간만 차지 */
+            min-width: 0;  /* 모델명이 길면 왼쪽 구역 안에서만 줄바꿈 */
         }
 
         .poster-actions {
             display: flex;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            flex-shrink: 0; /* 버튼 영역은 찌그러지거나 밀리지 않게 고정 */
         }
 
+        /* 모바일처럼 화면이 좁을 때만 위아래로 배치 */
+        @media (max-width: 820px) {
+            .poster-bottom {
+                flex-wrap: wrap;
+            }
+            .poster-actions {
+                flex-wrap: wrap;
+            }
+        }
         .poster-btn {
             display: inline-flex;
             align-items: center;
