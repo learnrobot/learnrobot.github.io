@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-14",
+    "model": "UMA",
+    "category": "service",
+    "company": "Limitless AI",
+    "country": "us",
+    "url": "https://uma.bot",
+    "description": "UMA is an AI-powered conversational robot designed to interact naturally with humans in public spaces, retail stores, and hospitality environments. It combines advanced voice recognition and expression to assist customers, answer questions, and provide engaging real-time service.",
+    "extraDesc": "The robot integrates state-of-the-art large language models to deliver fluid, context-aware conversations without relying on rigid scripted responses.",
+    "image": "image/daily/2026-12-14.jpg"
+  },
+  {
     "date": "2026-12-13",
     "model": "Moxi",
     "category": "service",
