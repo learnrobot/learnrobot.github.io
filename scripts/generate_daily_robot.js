@@ -6,10 +6,16 @@ const CUSTOM_ROBOT = (process.env.CUSTOM_ROBOT || '').trim();
 const DATA_FILE = path.join(__dirname, '..', 'daily_robots.json');
 const IMG_DIR = path.join(__dirname, '..', 'image', 'daily');
 
-function getTodayKST() {
+function getSlotInfoKST() {
     const now = new Date();
     const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-    return kst.toISOString().split('T')[0];
+    const date = kst.toISOString().split('T')[0];
+    const slotHour = String(Math.floor(kst.getUTCHours() / 3) * 3).padStart(2, '0'); // 00, 03, 06, 09, 12, 15, 18, 21
+    return {
+        date,
+        slot: `${date}-${slotHour}`,
+        slotLabel: `${slotHour}:00 KST`
+    };
 }
 
 function loadExistingRobots() {
@@ -212,7 +218,8 @@ Return ONLY a valid JSON object (no markdown fences):
 }
 
 async function main() {
-    const today = getTodayKST();
+    // 변경 전: const today = getTodayKST();
+const { date: today, slot: currentSlot, slotLabel } = getSlotInfoKST();
     const robots = loadExistingRobots();
     let updatedExisting = false;
 
@@ -232,15 +239,16 @@ async function main() {
         }
     }
 
-    if (!CUSTOM_ROBOT && robots.some(r => r.date === today)) {
-        if (updatedExisting) {
-            fs.writeFileSync(DATA_FILE, JSON.stringify(robots, null, 2) + '\n', 'utf8');
-            console.log('✅ 기존 로봇 이미지 복구 내용을 저장했습니다.');
-        } else {
-            console.log(`✅ 오늘(${today})의 로봇이 이미 등록되어 있어 건너뜁니다.`);
-        }
-        return;
+    // 변경 전: if (!CUSTOM_ROBOT && robots.some(r => r.date === today)) {
+if (!CUSTOM_ROBOT && robots.some(r => r.slot === currentSlot)) {
+    if (updatedExisting) {
+        fs.writeFileSync(DATA_FILE, JSON.stringify(robots, null, 2) + '\n', 'utf8');
+        console.log('✅ 기존 로봇 이미지 복구 내용을 저장했습니다.');
+    } else {
+        console.log(`✅ 현재 슬롯(${currentSlot})의 로봇이 이미 등록되어 있어 건너뜁니다.`);
     }
+    return;
+}
 
     // 2. 오늘의 새 로봇 발굴 (이미지 확보될 때까지 최대 6회 재시도)
     const usedList = robots.map(r => `${r.model} (${r.company})`);
@@ -259,7 +267,8 @@ async function main() {
             imgUrl = await fetchWikiImage(candidate.model, candidate.company);
         }
 
-        const localImg = await downloadImage(imgUrl, today);
+        // 변경 전: const localImg = await downloadImage(imgUrl, today);
+const localImg = await downloadImage(imgUrl, currentSlot);
         if (localImg) {
             selectedRobot = candidate;
             savedImagePath = localImg;
@@ -280,16 +289,18 @@ async function main() {
     }
 
     const entry = {
-        date: today,
-        model: selectedRobot.model || 'Unknown Robot',
-        category: (selectedRobot.category || 'service').toLowerCase(),
-        company: selectedRobot.company || 'Unknown Company',
-        country: (selectedRobot.country || '').toLowerCase(),
-        url: selectedRobot.url || '#',
-        description: selectedRobot.description || '',
-        extraDesc: selectedRobot.extraDesc || '',
-        image: savedImagePath
-    };
+    date: today,
+    slot: currentSlot,
+    slotLabel: slotLabel,
+    model: selectedRobot.model || 'Unknown Robot',
+    category: (selectedRobot.category || 'service').toLowerCase(),
+    company: selectedRobot.company || 'Unknown Company',
+    country: (selectedRobot.country || '').toLowerCase(),
+    url: selectedRobot.url || '#',
+    description: selectedRobot.description || '',
+    extraDesc: selectedRobot.extraDesc || '',
+    image: savedImagePath
+};
 
     robots.unshift(entry);
     fs.writeFileSync(DATA_FILE, JSON.stringify(robots, null, 2) + '\n', 'utf8');
