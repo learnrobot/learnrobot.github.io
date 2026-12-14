@@ -1240,8 +1240,8 @@
         .facts-bubble {
             position: absolute;
             bottom: calc(100% + 14px);
-            left: 50%;
-            transform: translateX(-50%) translateY(8px);
+            left: 0;
+            transform: translateY(8px);
             width: 380px;
             max-width: 82vw;
             background: rgba(15, 20, 28, 0.96);
@@ -1272,8 +1272,7 @@
             content: '';
             position: absolute;
             top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 55px;
             border: 8px solid transparent;
             border-top-color: var(--yellow);
         }
@@ -1283,7 +1282,7 @@
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-            transform: translateX(-50%) translateY(0);
+            transform: translateY(0);
         }
 
         .facts-bubble h2 {
