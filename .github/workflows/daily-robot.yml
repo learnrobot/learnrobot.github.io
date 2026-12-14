@@ -2,10 +2,7 @@ name: Daily AI Robot Curator
 
 on:
   schedule:
-    # 매일 한국 시간(KST) 00:17 (UTC 15:17) 1차 실행
-    - cron: '17 15 * * *'
-    # 혹시 1차가 누락될 경우를 대비한 01:23 (UTC 16:23) 예비 실행
-    - cron: '23 16 * * *'
+    - cron: '15 */3 * * *'
   workflow_dispatch:
     inputs:
       custom_robot:
