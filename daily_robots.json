@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-14",
+    "slot": "2026-12-14-18",
+    "slotLabel": "18:00 KST",
+    "model": "Spot",
+    "category": "service",
+    "company": "Boston Dynamics",
+    "country": "us",
+    "url": "https://www.bostondynamics.com/products/spot",
+    "description": "Spot is an agile four-legged mobile robot designed to navigate unpredictable terrain, climb stairs, and inspect hazardous or remote environments. It is deployed globally across industrial facilities, construction sites, and energy plants to automate routine data collection and safety inspections.",
+    "extraDesc": "Equipped with customizable payload ports and 360-degree vision, Spot can operate autonomously along predefined missions or be teleoperated remotely in dangerous industrial zones.",
+    "image": "image/daily/2026-12-14-18.jpg"
+  },
+  {
+    "date": "2026-12-14",
     "slot": "2026-12-14-12",
     "slotLabel": "12:00 KST",
     "model": "Primech Cleaning Robots",
