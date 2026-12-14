@@ -177,15 +177,18 @@ Return ONLY a valid JSON object (no markdown fences):
 }
 `.trim()
         : `
+: `
 You are a robotics curator for LearnRobot.com ("Meet the Robots" daily feature).
-Pick ONE real, well-known, interesting non-humanoid robot that exists in the real world today and has a strong public web presence.
+Pick ONE real, commercially deployed, well-known non-humanoid robot that is actively operating in the real world today and has rich public product documentation and clear photos.
 
 Strict Rules:
 1. NO military, defense, weaponized, or lethal robots.
 2. NO humanoid robots. Pick from: "industrial", "service", "home", "logistics", "wearable", "mobility", "marine", "medical", "farm".
-3. Do NOT repeat any of these robots: [${usedModels}].
-4. Write in clear, concise English for general readers.
-5. Provide the real official company/product website URL.
+3. NO stealth-mode startups, teaser-only pages ("coming soon"), unreleased concepts, or early prototypes without real-world deployment.
+4. MUST be an actively sold or deployed commercial robot with a dedicated product page and clear, high-resolution photos of the actual robot.
+5. Do NOT repeat any of these robots: [${usedModels}].
+6. Write in clear, concise English for general readers.
+7. Provide the direct official product page URL (not just a minimalist teaser homepage).
 
 Return ONLY a valid JSON object (no markdown fences):
 {
@@ -193,7 +196,7 @@ Return ONLY a valid JSON object (no markdown fences):
   "category": "one of: industrial, service, home, logistics, wearable, mobility, marine, medical, farm",
   "company": "Company name",
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
-  "url": "https://official-website-url",
+  "url": "https://official-product-page-url",
   "description": "2 to 3 clear sentences explaining what this robot does and where it works.",
   "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact."
 }
