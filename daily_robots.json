@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-14",
+    "slot": "2026-12-14-12",
+    "slotLabel": "12:00 KST",
+    "model": "UR20 Collaborative Robot",
+    "category": "industrial",
+    "company": "Teradyne (Universal Robots)",
+    "country": "us",
+    "url": "https://www.universal-robots.com",
+    "description": "The UR20 is a heavy-duty collaborative robotic arm designed to work safely alongside human operators in industrial settings. It handles high-payload tasks such as palletizing, welding, and machine tending with exceptional precision.",
+    "extraDesc": "With a reach of 1,750 mm and a payload capacity of 20 kg, it was built from the ground up to deliver faster cycle times and handle heavier loads without sacrificing safety.",
+    "image": "image/daily/2026-12-14-12.jpg"
+  },
+  {
+    "date": "2026-12-14",
     "model": "UMA",
     "category": "service",
     "company": "Limitless AI",
