@@ -1128,6 +1128,169 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
             transition: all 0.3s ease; pointer-events: none; z-index: 100;
         }
         .email-hover-wrap:hover .email-tooltip { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
+		/* =========================================================
+   [축소 화면 / 모바일 통합 수정 - 옵션 A 적용]
+   ========================================================= */
+@media (max-width: 1024px) {
+    /* 1. 스크롤 잠금 완전 해제 */
+    html, body {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .container {
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+        flex: 1 0 auto !important;
+    }
+
+    main {
+        width: 100% !important;
+        height: auto !important;
+        min-height: calc(100vh - 95px) !important;
+        overflow: visible !important;
+    }
+
+    #link-container {
+        height: auto !important;
+        min-height: calc(100vh - 95px) !important;
+        padding: 16px 16px 110px 16px !important;
+    }
+
+    /* 2. 심플 1줄 헤더 고정 (로고 + 슬림 검색창 + 노란색 햄버거) */
+    header {
+        position: sticky !important;
+        top: 0 !important;
+        height: 60px !important;
+        padding: 0 12px !important;
+        gap: 10px !important;
+        background: rgba(18, 22, 26, 0.92) !important;
+        border-bottom: 1px solid rgba(44, 153, 153, 0.4) !important;
+        z-index: 1000 !important;
+    }
+
+    /* 728px PC 광고 배너가 햄버거를 밀어내지 못하게 축소 화면에서 숨김 */
+    .header-ad-container,
+    .auth-buttons,
+    .sns-icons {
+        display: none !important;
+    }
+
+    /* 로고 컴팩트 정렬 (인라인 margin-left: 50px 보정) */
+    header .logo {
+        gap: 8px !important;
+        flex-shrink: 0 !important;
+    }
+    header .logo-image {
+        height: 36px !important;
+    }
+    header .logo > div {
+        margin-top: 0 !important;
+        line-height: 0.9 !important;
+    }
+    header .logo span:first-child {
+        font-size: 0.95rem !important;
+    }
+    header .logo span:last-child {
+        font-size: 1.45rem !important;
+        margin-left: 14px !important;
+        margin-top: -2px !important;
+    }
+
+    /* 검색창 수직 중앙 정렬 및 폭 자동 조절 (인라인 margin-top: 30px 보정) */
+    .search-container {
+        margin: 0 0 0 auto !important;
+        flex: 1 1 auto !important;
+        max-width: 220px !important;
+        min-width: 100px !important;
+    }
+    .search-input,
+    .search-input:focus {
+        width: 100% !important;
+        height: 36px !important;
+        font-size: 0.85rem !important;
+        border-radius: 6px !important;
+    }
+
+    /* 우측 끝 노란색 햄버거 버튼 강제 고정 */
+    .menu-toggle {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        order: 99 !important;
+        color: #FFFB03 !important;
+        font-size: 1.7rem !important;
+        padding: 6px !important;
+        margin: 0 !important;
+    }
+
+    /* 3. 우측에서 열리는 통합 햄버거 메뉴 (5개 페이지 버튼 상단 + 카테고리 하단) */
+    aside#sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: auto !important;
+        right: 0 !important;
+        width: 290px !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        overflow-y: auto !important;
+        background: rgba(15, 20, 24, 0.96) !important;
+        backdrop-filter: blur(10px) !important;
+        border-left: 1px solid rgba(44, 153, 153, 0.5) !important;
+        border-right: none !important;
+        padding: 16px 14px 30px 14px !important;
+        transform: translateX(100%) !important;
+        transition: transform 0.28s ease !important;
+        z-index: 10001 !important;
+        gap: 12px !important;
+    }
+
+    aside#sidebar.active {
+        transform: translateX(0) !important;
+    }
+
+    aside#sidebar .sidebar-close {
+        display: block !important;
+        order: 1 !important;
+        color: #FFFB03 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* 5개 페이지 이동 버튼을 햄버거 메뉴 맨 위로 올려 이동 편의성 확보 */
+    aside#sidebar .side-nav {
+        order: 2 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding-bottom: 12px !important;
+        border-bottom: 1px solid rgba(44, 153, 153, 0.35) !important;
+    }
+
+    aside#sidebar .sidebar-category-list {
+        order: 3 !important;
+        overflow-y: visible !important;
+        flex-grow: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 4. 국가 통계창 & Auto Play 버튼 위치 정리 (사이드바와 겹침 방지) */
+    .country-stats-overlay {
+        top: 105px !important;
+        right: 14px !important;
+        z-index: 900 !important;
+    }
+
+    #bg-toggle-btn {
+        bottom: 45px !important;
+        right: 14px !important;
+        padding: 8px 16px !important;
+        font-size: 0.85rem !important;
+        z-index: 900 !important;
+    }
+}
     </style>
 </head>
 <body>
@@ -1484,7 +1647,7 @@ function filterLinks(category) {
             btn.classList.add('active');
         }
     });
-    if(window.innerWidth <= 768) closeSidebar();
+    if(window.innerWidth <= 1024) closeSidebar();
 }
 
 /* --- 팝업 및 사이드바 제어 --- */
@@ -1569,7 +1732,7 @@ function renderCountryStats() {
     
     // 완성된 캡슐을 화면에 부착
     document.body.appendChild(overlay); 
-    toggleCountryStats(true); // 처음엔 펼친 상태로 시작
+    toggleCountryStats(window.innerWidth > 1024); // PC만 펼치고 축소 화면은 접힌 상태로 시작
 }
 
 // 3. 국가 클릭 시 필터링 및 리스트 접기

@@ -1305,76 +1305,11 @@
             display: none;
         }
     </style>
+	<link rel="stylesheet" href="common-header.css">
 </head>
 <body>
 
-    <header>
-        <div style="flex: 1; display: flex; justify-content: flex-start;">
-            <a href="index.html" class="logo-link" style="text-decoration: none;">
-                <div class="logo" style="display: flex; align-items: center; gap: clamp(5px, 2vw, 15px);">
-                    <img src="image/santa with hat.png" alt="Logo" class="logo-image" style="height: clamp(45px, 10vw, 65px); width: auto; border-radius: 50%;">
-                    <div style="font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.8; margin-top: 5px;">
-                        <span style="color: #ffffff; font-size: clamp(1.3rem, 5vw, 2.2rem); font-weight: 900; z-index: 2; letter-spacing: 1px; -webkit-text-stroke: 0.3px #000;">LEARN</span>
-                        <span style="color: #FFFB03; font-size: clamp(1.8rem, 8vw, 3.6rem); font-weight: 900; z-index: 1; margin-left: clamp(15px, 6vw, 50px); margin-top: -5px; -webkit-text-stroke: 0.3px #000;">ROBOT</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Tour 페이지와 동일한 상단 애드센스 배너 -->
-<div class="header-ad-box">
-            <ins class="adsbygoogle"
-                 style="display:inline-block; width:728px; height:90px;"
-                 data-ad-client="ca-pub-2674022896970936"
-                 data-ad-slot="2262766753"></ins>
-            <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </div>
-
-        <div class="auth-buttons" style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 20px;">
-            <div class="lang-wrapper">
-                <button class="lang-btn" onclick="openRobotWiki()" style="border-color: #9b59b6; color: #9b59b6;">
-                    <i class="fas fa-book"></i>
-                    <span class="hof-label notranslate">Hall of Fame</span>
-                </button>
-                <button class="lang-btn" onclick="toggleLanguageMenu()" title="Select Language">
-                    <i class="fas fa-globe"></i>
-                    <span id="lang-current-text" class="notranslate">EN</span>
-                    <i class="fas fa-caret-down"></i>
-                </button>
-                <div id="lang-dropdown" class="lang-dropdown">
-                    <a href="#" onclick="changeLanguage('en'); return false;"><span class="fi fi-us"></span> English</a>
-                    <a href="#" onclick="changeLanguage('zh-CN'); return false;"><span class="fi fi-cn"></span> Chinese</a>
-                    <a href="#" onclick="changeLanguage('ko'); return false;"><span class="fi fi-kr"></span> Korean</a>
-                    <a href="#" onclick="changeLanguage('ja'); return false;"><span class="fi fi-jp"></span> Japanese</a>
-                    <a href="#" onclick="changeLanguage('es'); return false;"><span class="fi fi-es"></span> Spanish</a>
-                    <a href="#" onclick="changeLanguage('fr'); return false;"><span class="fi fi-fr"></span> French</a>
-                    <a href="#" onclick="changeLanguage('de'); return false;"><span class="fi fi-de"></span> German</a>
-                    <a href="#" onclick="changeLanguage('pt'); return false;"><span class="fi fi-pt"></span> Portuguese</a>
-                    <a href="#" onclick="changeLanguage('it'); return false;"><span class="fi fi-it"></span> Italian</a>
-                    <a href="#" onclick="changeLanguage('ru'); return false;"><span class="fi fi-ru"></span> Russian</a>
-                </div>
-            </div>
-
-            <div id="google_translate_element" style="position: absolute; bottom: 0; left: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0;"></div>
-
-            <div class="sns-icons">
-                <div class="email-hover-wrap">
-                    <a href="#" onclick="copyEmail(event)">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <div class="email-tooltip" id="email-tooltip-text">click to copy</div>
-                </div>
-                <a href="https://www.instagram.com/learnrobot" target="_blank">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://x.com/learnrobot" target="_blank">
-                    <i class="fab fa-x-twitter"></i>
-                </a>
-            </div>
-        </div>
-    </header>
+    <div id="common-header" data-hof="true"></div>
 
     <!-- Who makes Robots 전광판 -->
     <div class="ticker-wrapper">
@@ -1781,5 +1716,6 @@ const CATEGORY_ICONS = {
             });
         }
     </script>
+	<script src="common-header.js"></script>
 </body>
 </html>

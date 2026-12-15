@@ -1,0 +1,627 @@
+/* =========================================================
+   LearnRobot 공통 헤더 & 통합 모바일 메뉴 (common-header.css)
+   ========================================================= */
+#common-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 10000;
+    flex-shrink: 0;
+}
+
+#common-header * {
+    box-sizing: border-box;
+}
+
+/* 1. PC 기본 헤더 (기존 100px 3단 구조 + 728px 애드센스 유지) */
+.lr-common-header {
+    height: 100px;
+    width: 100%;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(24, 26, 28, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+/* 좌측: 로고 */
+.lr-left-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.lr-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none !important;
+    flex-shrink: 0;
+}
+
+.lr-logo-img {
+    height: 65px;
+    width: auto;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.lr-logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    display: flex;
+    flex-direction: column;
+    line-height: 0.8;
+    margin-top: 5px;
+}
+
+.lr-learn {
+    color: #ffffff;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 0.3px #000;
+}
+
+.lr-robot {
+    color: #FFFB03;
+    font-size: 3.6rem;
+    margin-left: 50px;
+    margin-top: -5px;
+    -webkit-text-stroke: 0.3px #000;
+}
+
+/* 중앙: PC 전용 728x90 애드센스 */
+.lr-ad-zone {
+    width: 728px;
+    height: 90px;
+    flex: 0 1 728px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 우측: 언어 버튼 + SNS + 햄버거 */
+.lr-right-area {
+    flex: 1;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+/* 언어 선택(EN) 버튼 */
+.lr-common-header .lang-wrapper {
+    position: relative;
+    z-index: 10005;
+}
+
+.lr-common-header .lang-btn {
+    background: transparent;
+    border: 2px solid #2C9999;
+    color: #2C9999;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.2;
+    transition: all 0.25s ease;
+}
+
+.lr-common-header .lang-btn:hover,
+.lr-common-header .lang-btn.active {
+    border-color: #FFFB03;
+    color: #FFFB03;
+    box-shadow: 0 0 10px rgba(255, 251, 3, 0.3);
+}
+
+.lr-common-header .lang-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: rgba(18, 22, 26, 0.97);
+    backdrop-filter: blur(10px);
+    border: 1px solid #2C9999;
+    border-radius: 8px;
+    width: 160px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    flex-direction: column;
+    z-index: 10010;
+}
+
+.lr-common-header .lang-dropdown.show {
+    display: flex;
+}
+
+.lr-common-header .lang-dropdown a {
+    padding: 9px 14px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.2s, color 0.2s;
+}
+
+.lr-common-header .lang-dropdown a:last-child {
+    border-bottom: none;
+}
+
+.lr-common-header .lang-dropdown a:hover {
+    background: rgba(44, 153, 153, 0.25);
+    color: #FFFB03;
+}
+
+/* PC SNS 아이콘 */
+.lr-sns-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.lr-sns-icons a {
+    color: #2C9999 !important;
+    font-size: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.lr-sns-icons a:hover {
+    color: #FFFB03 !important;
+    transform: translateY(-3px);
+}
+
+.lr-email-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lr-email-tooltip {
+    position: absolute;
+    top: 38px;
+    right: 50%;
+    transform: translateX(50%) translateY(8px);
+    background: rgba(10, 15, 20, 0.96);
+    border: 1px solid #FFFB03;
+    color: #FFFB03;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 10010;
+}
+
+.lr-email-wrap:hover .lr-email-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(50%) translateY(0);
+}
+
+/* 노란색 햄버거 버튼 (PC에서는 숨김) */
+.lr-hamburger-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #FFFB03;
+    font-size: 1.7rem;
+    padding: 6px;
+    margin: 0;
+    cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* 2. 우측 슬라이드 통합 햄버거 메뉴 */
+.lr-drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 10001;
+}
+
+.lr-drawer-backdrop.open {
+    display: block;
+}
+
+.lr-drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 290px;
+    max-width: 85vw;
+    height: 100vh;
+    overflow-y: auto;
+    background: rgba(15, 20, 24, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left: 1px solid rgba(44, 153, 153, 0.5);
+    padding: 16px 14px 30px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+    z-index: 10002;
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.lr-drawer-panel.open {
+    transform: translateX(0);
+}
+
+.lr-drawer-close {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: #FFFB03;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+}
+
+.lr-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(44, 153, 153, 0.35);
+}
+
+.lr-drawer-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    width: 100%;
+    padding: 9px 0 13px 0;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #d8dce3 0%, #a2abb5 100%);
+    color: #1a1e24 !important;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    border: 3px solid var(--item-color, #FFFB03);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.lr-drawer-link::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: repeating-linear-gradient(
+        90deg,
+        #1a1e24,
+        #1a1e24 4px,
+        transparent 4px,
+        transparent 6px
+    );
+    opacity: 0.7;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.lr-drawer-link:hover:not(.active) {
+    color: #1a1e24 !important;
+    transform: translateX(4px);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+.lr-drawer-link:hover::after {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--item-color, #FFFB03),
+        var(--item-color, #FFFB03) 4px,
+        transparent 4px,
+        transparent 6px
+    );
+    width: 80%;
+    filter: drop-shadow(0 0 4px var(--item-color, #FFFB03));
+}
+
+.lr-drawer-link.active {
+    background: var(--item-color, #FFFB03);
+    color: #11151a !important;
+    text-shadow: none;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 16px var(--item-color, #FFFB03);
+    transform: scale(0.97);
+    cursor: default;
+    pointer-events: none;
+}
+
+.lr-drawer-link.active::after {
+    width: 82%;
+    background: repeating-linear-gradient(
+        90deg,
+        #11151a,
+        #11151a 4px,
+        transparent 4px,
+        transparent 6px
+    );
+    opacity: 0.85;
+}
+
+/* 페이지 전용 목차 (Robotics 101 챕터 등 자동 표시) */
+.lr-drawer-section-title {
+    color: #2C9999;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.lr-drawer-toc {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(44, 153, 153, 0.35);
+}
+
+.lr-drawer-toc-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    color: #86D1D1;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lr-drawer-toc-btn:hover {
+    color: #FFFB03;
+    border-color: rgba(255, 251, 3, 0.5);
+    background: rgba(255, 251, 3, 0.08);
+}
+
+/* 드로어 하단 SNS */
+.lr-drawer-sns {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding-top: 4px;
+}
+
+.lr-drawer-sns a {
+    color: #2C9999 !important;
+    font-size: 1.5rem;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.lr-drawer-sns a:hover {
+    color: #FFFB03 !important;
+}
+
+/* 구글 번역 상단 배너 완전 차단 */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+body > .skiptranslate {
+    display: none !important;
+}
+html, body {
+    top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* 중간 화면(노트북 등 1200px 이하)에서 728px 광고가 SNS를 밀지 않게 미리 숨김 */
+@media (max-width: 1200px) {
+    .lr-ad-zone {
+        display: none !important;
+    }
+}
+
+/* news.html 1025px~1120px 구간 버튼 세로 늘어남 방지 */
+@media (max-width: 1120px) {
+    .page-layout > .side-nav {
+        height: auto !important;
+        padding-bottom: 0 !important;
+    }
+}
+
+/* =========================================================
+   3. 축소 화면 / 모바일 통합 규칙 (1024px 이하)
+      - industry_portal.html과 100% 동일한 높이·로고·노란 햄버거
+   ========================================================= */
+@media (max-width: 1024px) {
+    .lr-common-header {
+        height: 60px;
+        padding: 0 12px;
+        gap: 10px;
+        background: rgba(18, 22, 26, 0.94);
+        border-bottom: 1px solid rgba(44, 153, 153, 0.4);
+    }
+
+    .lr-ad-zone,
+    .lr-sns-icons {
+        display: none !important;
+    }
+
+    .lr-logo {
+        gap: 8px;
+    }
+
+    .lr-logo-img {
+        height: 36px;
+    }
+
+    .lr-logo-text {
+        margin-top: 0;
+        line-height: 0.9;
+    }
+
+    .lr-learn {
+        font-size: 0.95rem;
+    }
+
+    .lr-robot {
+        font-size: 1.45rem;
+        margin-left: 14px;
+        margin-top: -2px;
+    }
+
+    .lr-right-area {
+        gap: 8px;
+        flex: 0 0 auto;
+    }
+
+    .lr-common-header .lang-btn {
+        padding: 4px 10px;
+        font-size: 0.82rem;
+    }
+
+    .lr-hamburger-btn {
+        display: flex !important;
+    }
+
+    /* sticky 티커가 60px 헤더 바로 아래에 빈틈없이 붙도록 보정 */
+    .ticker-wrapper {
+        top: 60px !important;
+    }
+
+    /* news.html 왼쪽 5개 버튼 숨김 -> 첫 화면에 뉴스 바로 노출 */
+    .page-layout > .side-nav {
+        display: none !important;
+    }
+
+    .page-layout {
+        padding: 16px 12px 20px 12px !important;
+    }
+
+    /* robotics_101.html 본문 스크롤 높이 보정 */
+    #main-scroll-area {
+        height: auto !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+    }
+}
+/* 햄버거 메뉴 안 이메일 툴팁 (아이콘 위쪽으로 표시) */
+.lr-drawer-sns .lr-email-tooltip {
+    top: auto;
+    bottom: calc(100% + 10px);
+    transform: translateX(50%) translateY(6px);
+}
+
+.lr-drawer-sns .lr-email-wrap:hover .lr-email-tooltip,
+.lr-drawer-sns .lr-email-tooltip.copied {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(50%) translateY(0);
+}
+
+/* 클릭 직후 2초간 초록색 Copied! 유지 (PC + 햄버거 공통) */
+.lr-email-tooltip.copied {
+    opacity: 1;
+    visibility: visible;
+    color: #2ecc71;
+    border-color: #2ecc71;
+    transform: translateX(50%) translateY(0);
+}
+/* =========================================================
+   4. Hall of Fame 버튼 & robotics_tour 충돌 방어
+   ========================================================= */
+.lr-common-header .lr-hof-btn {
+    border-color: #9b59b6;
+    color: #9b59b6;
+}
+
+.lr-common-header .lr-hof-btn:hover {
+    border-color: #c38dff;
+    color: #c38dff;
+    box-shadow: 0 0 10px rgba(155, 89, 182, 0.45);
+}
+
+@media (max-width: 1024px) {
+    /* 타 페이지의 태그 단위 header CSS(!important)가 공통 헤더를 덮어쓰지 못하게 방어 */
+    #common-header .lr-common-header {
+        height: 60px !important;
+        padding: 0 12px !important;
+        gap: 10px !important;
+        overflow: visible !important;
+    }
+
+    #common-header .lr-right-area {
+        display: flex !important;
+        gap: 8px !important;
+        flex: 0 0 auto !important;
+    }
+
+    #common-header .lr-logo-img {
+        height: 36px !important;
+    }
+
+    #common-header .lr-learn {
+        font-size: 0.95rem !important;
+    }
+
+    #common-header .lr-robot {
+        font-size: 1.45rem !important;
+        margin-left: 14px !important;
+        margin-top: -2px !important;
+    }
+
+    /* 축소 화면에서 Hall of Fame 버튼은 보라색 책 아이콘만 컴팩트하게 표시 */
+    #common-header .lr-hof-label {
+        display: none !important;
+    }
+
+    #common-header .lr-hof-btn {
+        padding: 5px 9px !important;
+    }
+
+    /* robotics_tour.html 구버전 사이드바 숨김 & TOP 버튼 우측 정렬 */
+    aside#sidebarMenu {
+        display: none !important;
+    }
+
+    .floating-top-btn {
+        left: auto !important;
+        right: 20px !important;
+        bottom: 24px !important;
+    }
+}
