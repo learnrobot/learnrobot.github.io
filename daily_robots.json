@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-15",
+    "slot": "2026-12-15-12",
+    "slotLabel": "12:00 KST",
+    "model": "Realbotix Humanoids",
+    "category": "service",
+    "company": "Realbotix",
+    "country": "us",
+    "url": "https://www.realbotix.com",
+    "description": "Realbotix develops advanced humanoid robots equipped with realistic facial expressions, conversational artificial intelligence, and interactive capabilities. These social robots are primarily designed to serve in companionship, entertainment, and customer service roles.",
+    "extraDesc": "The platform integrates sophisticated AI algorithms with modular physical features, allowing for highly personalized interactions and lifelike emotional responses.",
+    "image": "image/daily/2026-12-15-12.jpg"
+  },
+  {
     "date": "2026-12-14",
     "slot": "2026-12-14-18",
     "slotLabel": "18:00 KST",
