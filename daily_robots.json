@@ -1,17 +1,5 @@
 [
-  {
-    "date": "2026-12-16",
-    "slot": "2026-12-16-12",
-    "slotLabel": "12:00 KST",
-    "model": "OTTO 100",
-    "category": "logistics",
-    "company": "OTTO Motors by Clearpath Robotics",
-    "country": "ca",
-    "url": "https://ottomotors.com/fleet/otto-100",
-    "description": "The OTTO 100 is an autonomous mobile robot (AMR) designed to transport heavy payloads through busy manufacturing facilities and warehouses without the need for magnetic floor tape or fixed infrastructure. It safely navigates around workers, forklifts, and other dynamic obstacles in real time.",
-    "extraDesc": "Powered by enterprise-grade fleet management software, OTTO robots optimize facility throughput by dynamically calculating the most efficient traffic routes across industrial floors.",
-    "image": "image/daily/2026-12-16-12.jpg"
-  },
+  
   {
     "date": "2026-12-15",
     "slot": "2026-12-15-15",
