@@ -1,5 +1,17 @@
 [
-  
+  {
+    "date": "2026-12-16",
+    "slot": "2026-12-16-15",
+    "slotLabel": "15:00 KST",
+    "model": "OTTO 100",
+    "category": "logistics",
+    "company": "OTTO Motors (Clearpath Robotics)",
+    "country": "ca",
+    "url": "https://ottomotors.com/robots/otto-100",
+    "description": "The OTTO 100 is an autonomous mobile robot designed to transport payloads up to 100 kg within manufacturing facilities and warehouses. It safely navigates busy environments alongside human workers without the need for pre-installed floor guides or infrastructure.",
+    "extraDesc": "Equipped with advanced LiDAR and enterprise-grade safety systems, the robot dynamically plans its own routes in real-time to optimize internal material handling and supply chain efficiency.",
+    "image": "image/daily/2026-12-16-15.jpg"
+  },
   {
     "date": "2026-12-15",
     "slot": "2026-12-15-15",
