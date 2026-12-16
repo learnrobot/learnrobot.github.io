@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-17",
+    "slot": "2026-12-17-00",
+    "slotLabel": "00:00 KST",
+    "model": "LBR iiwa",
+    "category": "industrial",
+    "company": "KUKA",
+    "country": "de",
+    "url": "https://www.kuka.com/en-us/products/robotic-systems/industrial-robots/lbr-iiwa",
+    "description": "The KUKA LBR iiwa is a sensitive, highly flexible collaborative industrial robot designed for safe human-robot interaction. It is deployed worldwide in manufacturing facilities to handle complex assembly, delicate part placement, and precision joining tasks.",
+    "extraDesc": "Equipped with integrated torque sensors in all seven axes, it can detect obstacles instantly and stop safely, allowing it to work side-by-side with human operators without safety fencing.",
+    "image": "image/daily/2026-12-17-00.jpg"
+  },
+  {
     "date": "2026-12-16",
     "slot": "2026-12-16-15",
     "slotLabel": "15:00 KST",
