@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-17",
+    "slot": "2026-12-17-21",
+    "slotLabel": "21:00 KST",
+    "model": "Scout",
+    "category": "logistics",
+    "company": "Starship Technologies",
+    "country": "us",
+    "url": "https://www.starship.tech/",
+    "description": "Scout is an autonomous six-wheeled delivery robot designed to transport groceries, food, and small packages directly to consumers. Operating on sidewalks in neighborhoods, university campuses, and cities worldwide, these robots navigate pedestrian pathways safely.",
+    "extraDesc": "Equipped with a suite of cameras, ultrasonic sensors, and radar, Starship's robots have completed millions of commercial autonomous deliveries globally.",
+    "image": "image/daily/2026-12-17-21.jpg"
+  },
+  {
+    "date": "2026-12-17",
     "slot": "2026-12-17-15",
     "slotLabel": "15:00 KST",
     "model": "MiR250",
