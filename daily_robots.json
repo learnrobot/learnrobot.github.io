@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-17",
+    "slot": "2026-12-17-15",
+    "slotLabel": "15:00 KST",
+    "model": "MiR250",
+    "category": "logistics",
+    "company": "Mobile Industrial Robots",
+    "country": "dk",
+    "url": "https://www.mobile-industrial-robots.com/solutions/robots/mir250/",
+    "description": "The MiR250 is an autonomous mobile robot (AMR) designed to optimize internal logistics and material handling in warehouses and manufacturing facilities. It safely navigates dynamic environments, automatically transporting parts and products weighing up to 250 kg.",
+    "extraDesc": "Featuring a compact footprint and omnidirectional maneuverability, it can seamlessly navigate through tight spaces and doorways that standard industrial carts cannot.",
+    "image": "image/daily/2026-12-17-15.png"
+  },
+  {
+    "date": "2026-12-17",
     "slot": "2026-12-17-09",
     "slotLabel": "09:00 KST",
     "model": "Kiwibot",
