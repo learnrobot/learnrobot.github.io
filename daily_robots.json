@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-18",
+    "slot": "2026-12-18-03",
+    "slotLabel": "03:00 KST",
+    "model": "Kiwibot",
+    "category": "logistics",
+    "company": "Kiwibot",
+    "country": "us",
+    "url": "https://www.kiwibot.com/",
+    "description": "Kiwibot is an autonomous delivery robot designed to transport food, groceries, and small packages across busy university campuses and dense urban sidewalks. Equipped with advanced cameras and sensors, these bright yellow delivery bots navigate pedestrian pathways safely and efficiently.",
+    "extraDesc": "Kiwibots have completed hundreds of thousands of commercial deliveries worldwide, significantly reducing carbon emissions and last-mile delivery costs for local merchants.",
+    "image": "image/daily/2026-12-18-03.jpg"
+  },
+  {
     "date": "2026-12-17",
     "slot": "2026-12-17-21",
     "slotLabel": "21:00 KST",
