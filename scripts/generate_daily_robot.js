@@ -3,6 +3,7 @@ const path = require('path');
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const CUSTOM_ROBOT = (process.env.CUSTOM_ROBOT || '').trim();
+const CUSTOM_IMAGE_URL = (process.env.CUSTOM_IMAGE_URL || '').trim();
 const DATA_FILE = path.join(__dirname, '..', 'daily_robots.json');
 const IMG_DIR = path.join(__dirname, '..', 'image', 'daily');
 
@@ -263,10 +264,15 @@ if (!CUSTOM_ROBOT && robots.some(r => r.slot === currentSlot)) {
         const candidate = await discoverRobotWithAI(usedList);
         console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
 
-        let imgUrl = await fetchSiteImage(candidate.url);
-        if (!imgUrl) {
-            console.log('🌐 공식 사이트 이미지 없음 → 위키백과 탐색 중...');
-            imgUrl = await fetchWikiImage(candidate.model, candidate.company);
+     let imgUrl = CUSTOM_IMAGE_URL;
+        if (imgUrl) {
+            console.log(`🎯 수동 지정 이미지 사용: ${imgUrl}`);
+        } else {
+            imgUrl = await fetchSiteImage(candidate.url);
+            if (!imgUrl) {
+                console.log('🌐 공식 사이트 이미지 없음 → 위키백과 탐색 중...');
+                imgUrl = await fetchWikiImage(candidate.model, candidate.company);
+            }
         }
 
         // 변경 전: const localImg = await downloadImage(imgUrl, today);
