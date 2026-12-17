@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-17",
+    "slot": "2026-12-17-09",
+    "slotLabel": "09:00 KST",
+    "model": "Kiwibot",
+    "category": "logistics",
+    "company": "Kiwibot",
+    "country": "us",
+    "url": "https://www.kiwibot.com/",
+    "description": "Kiwibot is an autonomous delivery robot designed to transport food and small packages along pedestrian sidewalks. It is actively deployed on various university campuses and urban centers to provide contactless last-mile delivery services.",
+    "extraDesc": "Equipped with advanced computer vision and GPS navigation, these brightly colored robots safely navigate crowded pedestrian areas while operating on fully electric power.",
+    "image": "image/daily/2026-12-17-09.jpg"
+  },
+  {
+    "date": "2026-12-17",
     "slot": "2026-12-17-00",
     "slotLabel": "00:00 KST",
     "model": "LBR iiwa",
