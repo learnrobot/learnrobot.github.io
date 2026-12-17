@@ -1,8 +1,7 @@
 name: Daily AI Robot Curator
 
 on:
-  schedule:
-    - cron: '37 */3 * * *'
+
   workflow_dispatch:
     inputs:
       custom_robot:
