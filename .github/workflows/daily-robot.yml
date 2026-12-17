@@ -1,13 +1,17 @@
 name: Daily AI Robot Curator
 
 on:
-
   workflow_dispatch:
     inputs:
       custom_robot:
         description: '직접 소개할 로봇 이름 또는 URL (비워두면 AI가 자동 선정)'
         required: false
         default: ''
+      custom_image_url:
+        description: '직접 지정할 이미지 URL (비워두면 자동 수집)'
+        required: false
+        default: ''
+
 permissions:
   contents: write
 
@@ -27,6 +31,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CUSTOM_ROBOT: ${{ github.event.inputs.custom_robot }}
+          CUSTOM_IMAGE_URL: ${{ github.event.inputs.custom_image_url }}
         run: node scripts/generate_daily_robot.js
 
       - name: daily_robots.json 자동 커밋 및 푸시
