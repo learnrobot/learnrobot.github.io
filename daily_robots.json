@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-18",
+    "slot": "2026-12-18-06",
+    "slotLabel": "06:00 KST",
+    "model": "FIFISH V6",
+    "category": "marine",
+    "company": "QYSEA",
+    "country": "cn",
+    "url": "https://www.qysea.com",
+    "description": "The FIFISH series are professional underwater drones designed for cinematic filming, marine inspection, and search-and-rescue operations. These remotely operated vehicles (ROVs) explore aquatic environments, inspect infrastructure, and capture high-definition footage in oceans, lakes, and industrial water tanks.",
+    "extraDesc": "Equipped with patented omnidirectional mobility and 4K ultra-high-definition cameras, they allow pilots to navigate complex underwater spaces and maintain steady positioning against strong currents.",
+    "image": "image/daily/2026-12-18-06.webp"
+  },
+  {
+    "date": "2026-12-18",
     "slot": "2026-12-18-03",
     "slotLabel": "03:00 KST",
     "model": "Kiwibot",
