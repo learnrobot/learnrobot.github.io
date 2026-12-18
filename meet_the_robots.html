@@ -1047,11 +1047,13 @@
             justify-content: space-between;
         }
 
-        .poster-bg {
+.poster-bg {
             position: absolute;
             inset: 0;
-            background-size: cover;
+            background-size: contain;
             background-position: center;
+            background-repeat: no-repeat;
+            background-color: #121820;
             z-index: 0;
             transition: background-image 0.4s ease;
         }
