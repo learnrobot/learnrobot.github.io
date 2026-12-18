@@ -173,8 +173,8 @@ Return ONLY a valid JSON object (no markdown fences):
   "company": "Company name",
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
   "url": "https://official-website-url",
-  "description": "2 to 3 clear sentences explaining what this robot does and where it works.",
-  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact."
+ "description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
+  "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact."
 }
 `.trim()
         : `
@@ -197,8 +197,8 @@ Return ONLY a valid JSON object (no markdown fences):
   "company": "Company name",
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
   "url": "https://official-product-page-url",
-  "description": "2 to 3 clear sentences explaining what this robot does and where it works.",
-  "extraDesc": "1 to 2 sentences on a notable technical feature or real-world impact."
+ "description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
+  "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact."
 }
 `.trim();
 
