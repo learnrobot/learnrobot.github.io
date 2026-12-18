@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-18",
+    "slot": "2026-12-18-15",
+    "slotLabel": "15:00 KST",
+    "model": "Tombot",
+    "category": "medical",
+    "company": "Tombot",
+    "country": "us",
+    "url": "https://tombot.com/",
+    "description": "Tombot creates lifelike robotic animals designed to provide comfort and emotional support for individuals with neurological disorders, dementia, or chronic illnesses. These robotic companions function primarily in healthcare facilities, memory care units, and private homes.",
+    "extraDesc": "Developed in collaboration with Jim Henson's Creature Shop, these robots feature realistic movements, vocalizations, and multiple touch sensors to mimic the authentic behavior of real animals.",
+    "image": "image/daily/2026-12-18-15.jpg"
+  },
+  {
+    "date": "2026-12-18",
     "slot": "2026-12-18-06",
     "slotLabel": "06:00 KST",
     "model": "Gole Robotics Autonomous Mobile Robots",
