@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-18",
+    "slot": "2026-12-18-18",
+    "slotLabel": "18:00 KST",
+    "model": "Dogtooth Agricultural Robot",
+    "category": "farm",
+    "company": "Dogtooth Technologies",
+    "country": "gb",
+    "url": "https://dogtooth.tech/",
+    "description": "Autonomous robotic systems designed for soft fruit harvesting and yield estimation in commercial orchards and polytunnels.",
+    "extraDesc": "Uses advanced computer vision to gently pick delicate fruit like strawberries without human intervention.",
+    "image": "image/daily/2026-12-18-18.jpg"
+  },
+  {
+    "date": "2026-12-18",
     "slot": "2026-12-18-15",
     "slotLabel": "15:00 KST",
     "model": "Tombot",
