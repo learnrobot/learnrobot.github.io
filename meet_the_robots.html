@@ -1039,7 +1039,9 @@
             height: 520px;
             border-radius: 16px;
             overflow: hidden;
-            background: rgba(15, 20, 28, 0.94);
+            background: rgba(15, 20, 28, 0.1); /* 숫자만 조절 (0 = 완전 투명, 1 = 완전 불투명) */
+backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같은 블러 효과 */
+-webkit-backdrop-filter: blur(8px) saturate(120%);
             border: 1px solid rgba(134, 209, 209, 0.4);
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
             display: grid;
