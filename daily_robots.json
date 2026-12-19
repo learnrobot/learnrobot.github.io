@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-19",
+    "slot": "2026-12-19-09",
+    "slotLabel": "09:00 KST",
+    "model": "Mako SmartRobotics",
+    "category": "medical",
+    "company": "Stryker",
+    "country": "us",
+    "url": "https://www.stryker.com/us/en/joint-replacement/systems/Mako_SmartRobotics_Overview.html",
+    "description": "A surgical robotic arm that assists orthopedic surgeons in performing precise knee and hip replacements in hospitals.",
+    "extraDesc": "It uses 3D CT-based planning to improve implant accuracy and patient recovery.",
+    "image": "image/daily/2026-12-19-09.jpg"
+  },
+  {
     "date": "2026-12-18",
     "slot": "2026-12-18-18",
     "slotLabel": "18:00 KST",
