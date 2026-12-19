@@ -1199,23 +1199,73 @@ backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같�
         }
 
         /* 왼쪽과 중복되는 제목과 긴 추가 설명은 숨겨서 스크롤 방지 */
-        .quick-facts-panel h2,
-        #info-modal-extra {
+        /* 왼쪽과 중복되는 제목만 숨김 (#info-modal-extra는 다시 표시) */
+        .quick-facts-panel h2 {
             display: none;
         }
 
+        .quick-facts-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: transparent;
+            border: none;
+            padding: 0 4px 0 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(134, 209, 209, 0.35) transparent;
+        }
+
         .quick-facts-panel p {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             line-height: 1.6;
             color: #f1f5f9;
             margin-bottom: 0;
-            display: -webkit-box;
-            -webkit-line-clamp: 10; /* 혹시 긴 설명이 와도 스크롤 대신 말줄임 처리 */
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        }
+
+        #info-modal-extra {
+            display: block;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(134, 209, 209, 0.28);
+            color: var(--cyan-light);
+            font-size: 0.88rem;
+            line-height: 1.55;
         }
 
         .quick-facts-panel p:empty { display: none; }
+
+        /* 오른쪽 하단 HUD 메타 박스 (왼쪽 버튼 영역과 높이 대칭) */
+        .right-meta-box {
+            margin-top: auto;
+            padding: 12px 14px;
+            background: rgba(44, 153, 153, 0.1);
+            border: 1px solid rgba(134, 209, 209, 0.25);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .meta-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--text-sub);
+        }
+
+        .meta-line strong {
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-line strong.accent-yellow {
+            color: var(--yellow);
+        }
 
         /* 모바일/태블릿에서는 위아래로 배치 */
         @media (max-width: 960px) {
