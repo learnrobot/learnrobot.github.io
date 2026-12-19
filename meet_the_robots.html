@@ -1365,6 +1365,20 @@ backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같�
                     <h2 id="info-modal-title">Robot Info</h2>
                     <p id="info-modal-desc"></p>
                     <p id="info-modal-extra" style="color: var(--cyan-light); font-size: 0.88rem;"></p>
+					                </div>
+				<div class="right-meta-box">
+                    <div class="meta-line">
+                        <span><i class="far fa-calendar-alt"></i> Featured</span>
+                        <strong id="right-feature-date">-</strong>
+                    </div>
+                    <div class="meta-line">
+                        <span><i class="fas fa-layer-group"></i> Archive</span>
+                        <strong id="right-archive-index">-</strong>
+                    </div>
+                    <div class="meta-line">
+                        <span><i class="far fa-clock"></i> Next Robot</span>
+                        <strong id="countdown-timer" class="accent-yellow">--:--:--</strong>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1443,6 +1457,9 @@ const CATEGORY_ICONS = {
             document.getElementById('feature-date').innerText = robot.slotLabel
                 ? `${dateText} · ${robot.slotLabel}`
                 : dateText;
+			document.getElementById('right-feature-date').innerText = dateText;
+            document.getElementById('right-archive-index').innerText =
+                `${currentIndex + 1} / ${dailyRobotList.length}`;
             document.getElementById('robot-category-hero').innerText = friendlyCategory;
             document.getElementById('robot-models').innerText = modelName;
 
