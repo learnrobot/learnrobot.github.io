@@ -1198,9 +1198,7 @@ backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같�
             margin-bottom: 12px;
         }
 
-        /* 왼쪽과 중복되는 제목과 긴 추가 설명은 숨겨서 스크롤 방지 */
-        /* 왼쪽과 중복되는 제목만 숨김 (#info-modal-extra는 다시 표시) */
-        .quick-facts-panel h2 {
+      .quick-facts-panel h2 {
             display: none;
         }
 
@@ -1208,13 +1206,11 @@ backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같�
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             background: transparent;
             border: none;
-            padding: 0 4px 0 0;
-            overflow-y: auto;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(134, 209, 209, 0.35) transparent;
+            padding: 0;
+            overflow: hidden; /* 스크롤바 생성 방지 */
         }
 
         .quick-facts-panel p {
@@ -1229,54 +1225,43 @@ backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같�
             padding-top: 12px;
             border-top: 1px dashed rgba(134, 209, 209, 0.28);
             color: var(--cyan-light);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             line-height: 1.55;
+        }
+
+        .quick-facts-list {
+            list-style: none;
+            padding: 12px 0 0 0;
+            margin: 0;
+            border-top: 1px dashed rgba(134, 209, 209, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quick-facts-list:empty {
+            display: none;
+        }
+
+        .quick-facts-list li {
+            position: relative;
+            padding-left: 14px;
+            font-size: 0.87rem;
+            line-height: 1.45;
+            color: #dce6f0;
+        }
+
+        .quick-facts-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--yellow);
         }
 
         .quick-facts-panel p:empty { display: none; }
 
-        /* 오른쪽 하단 HUD 메타 박스 (왼쪽 버튼 영역과 높이 대칭) */
-        .right-meta-box {
-            margin-top: auto;
-            padding: 12px 14px;
-            background: rgba(44, 153, 153, 0.1);
-            border: 1px solid rgba(134, 209, 209, 0.25);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex-shrink: 0;
-        }
+     
 
-        .meta-line {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.82rem;
-            color: var(--text-sub);
-        }
-
-        .meta-line strong {
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-        }
-
-        .meta-line strong.accent-yellow {
-            color: var(--yellow);
-        }
-
-        /* 모바일/태블릿에서는 위아래로 배치 */
-        @media (max-width: 960px) {
-            .poster-card {
-                grid-template-columns: 1fr;
-                height: auto;
-            }
-            .poster-center {
-                height: 320px;
-            }
-        }
     </style>
 	<link rel="stylesheet" href="common-header.css">
 </head>
@@ -1364,22 +1349,10 @@ backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같�
                     </div>
                     <h2 id="info-modal-title">Robot Info</h2>
                     <p id="info-modal-desc"></p>
-                    <p id="info-modal-extra" style="color: var(--cyan-light); font-size: 0.88rem;"></p>
-					                </div>
-				<div class="right-meta-box">
-                    <div class="meta-line">
-                        <span><i class="far fa-calendar-alt"></i> Featured</span>
-                        <strong id="right-feature-date">-</strong>
-                    </div>
-                    <div class="meta-line">
-                        <span><i class="fas fa-layer-group"></i> Archive</span>
-                        <strong id="right-archive-index">-</strong>
-                    </div>
-                    <div class="meta-line">
-                        <span><i class="far fa-clock"></i> Next Robot</span>
-                        <strong id="countdown-timer" class="accent-yellow">--:--:--</strong>
-                    </div>
+                    <p id="info-modal-extra"></p>
+                    <ul id="info-modal-highlights" class="quick-facts-list"></ul>
                 </div>
+				
             </div>
         </section>
 
@@ -1457,9 +1430,7 @@ const CATEGORY_ICONS = {
             document.getElementById('feature-date').innerText = robot.slotLabel
                 ? `${dateText} · ${robot.slotLabel}`
                 : dateText;
-			document.getElementById('right-feature-date').innerText = dateText;
-            document.getElementById('right-archive-index').innerText =
-                `${currentIndex + 1} / ${dailyRobotList.length}`;
+			
             document.getElementById('robot-category-hero').innerText = friendlyCategory;
             document.getElementById('robot-models').innerText = modelName;
 
@@ -1487,7 +1458,15 @@ const CATEGORY_ICONS = {
                 robot.description || 'Explore this innovative robot in action.';
             const extraEl = document.getElementById('info-modal-extra');
             extraEl.innerText = (robot.extraDesc && !robot.extraDesc.includes('\uFFFD')) ? robot.extraDesc : '';
-
+const highlightsEl = document.getElementById('info-modal-highlights');
+            if (Array.isArray(robot.highlights) && robot.highlights.length > 0) {
+                highlightsEl.innerHTML = robot.highlights
+                    .slice(0, 3) // 스크롤 방지를 위해 최대 3줄까지만 표시
+                    .map(item => `<li>${item}</li>`)
+                    .join('');
+            } else {
+                highlightsEl.innerHTML = '';
+            }
             // 5. Prev / Next 버튼 상태
             document.getElementById('btn-prev-day').disabled = (currentIndex >= dailyRobotList.length - 1);
             document.getElementById('btn-next-day').disabled = (currentIndex <= 0);
