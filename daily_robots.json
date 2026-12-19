@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-19",
+    "slot": "2026-12-19-12",
+    "slotLabel": "12:00 KST",
+    "model": "KION Automated Guided Vehicles",
+    "category": "logistics",
+    "company": "KION Group",
+    "country": "de",
+    "url": "https://www.kiongroup.com/en/",
+    "description": "These autonomous mobile robots and automated trucks transport goods efficiently within warehouses and distribution centers, streamlining supply chain operations.",
+    "extraDesc": "They enhance facility productivity through smart navigation and seamless warehouse management integration.",
+    "highlights": [
+      "Automates internal material transport",
+      "Navigates busy warehouse environments",
+      "Integrates with fleet management systems"
+    ],
+    "image": "image/daily/2026-12-19-12.jpg"
+  },
+  {
+    "date": "2026-12-19",
     "slot": "2026-12-19-09",
     "slotLabel": "09:00 KST",
     "model": "Mako SmartRobotics",
