@@ -891,7 +891,7 @@ const links = [
     "title": "Excelland (Hotel & Delivery Robots)",
     "category": "service",
     "source": "Excelland",
-    "url": "https://www.uditech.com.cn/en/",
+    "url": "http://www.uditechai.com/en/",
     "country": "cn",
     "description": "A developer of autonomous delivery robots focusing heavily on the hospitality sector, specifically hotel room delivery.",
     "businessArea": "Hotel Delivery Robotics",
