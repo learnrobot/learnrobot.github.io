@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-20",
+    "slot": "2026-12-20-15",
+    "slotLabel": "15:00 KST",
+    "model": "UDitech AI Cleaning Robots",
+    "category": "service",
+    "company": "UDitech AI",
+    "country": "cn",
+    "url": "http://www.uditechai.com/en/",
+    "description": "These autonomous commercial cleaning robots scrub, sweep, and sanitize floors in large indoor public spaces.",
+    "extraDesc": "They enhance facility hygiene while significantly reducing manual labor costs.",
+    "highlights": [
+      "Autonomous floor scrubbing",
+      "Smart obstacle avoidance",
+      "Commercial facility maintenance"
+    ],
+    "image": "image/daily/2026-12-20-15.jpg"
+  },
+  {
     "date": "2026-12-19",
     "slot": "2026-12-19-12",
     "slotLabel": "12:00 KST",
