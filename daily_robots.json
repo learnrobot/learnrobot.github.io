@@ -3,6 +3,24 @@
     "date": "2026-12-20",
     "slot": "2026-12-20-15",
     "slotLabel": "15:00 KST",
+    "model": "REMUS Autonomous Underwater Vehicle",
+    "category": "marine",
+    "company": "Woods Hole Oceanographic Institution",
+    "country": "us",
+    "url": "https://www.whoi.edu",
+    "description": "REMUS is an autonomous underwater vehicle that explores the deep ocean, mapping the seafloor and collecting critical marine data.",
+    "extraDesc": "These agile subs have successfully explored deep-sea shipwrecks like the Titanic.",
+    "highlights": [
+      "Maps deep ocean floors",
+      "Collects marine environmental data",
+      "Operates completely autonomously underwater"
+    ],
+    "image": "image/daily/2026-12-20-15.jpg"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "2026-12-20-15",
+    "slotLabel": "15:00 KST",
     "model": "UDitech AI Cleaning Robots",
     "category": "service",
     "company": "UDitech AI",
