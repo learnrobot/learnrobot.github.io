@@ -1299,6 +1299,69 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         z-index: 900 !important;
     }
 }
+/* --- 사이드바 Category / Nation 탭 --- */
+.sidebar-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.sidebar-tab-btn {
+    flex: 1;
+    padding: 7px 0;
+    background: rgba(30, 30, 30, 0.7);
+    border: 1px solid rgba(44, 153, 153, 0.5);
+    border-radius: 8px;
+    color: #86D1D1;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-tab-btn:hover {
+    border-color: #FFFB03;
+    color: #FFFB03;
+}
+
+.sidebar-tab-btn.active {
+    background: rgba(44, 153, 153, 0.35);
+    border: 1px solid #FFFB03;
+    color: #FFFB03;
+    box-shadow: 0 0 8px rgba(255, 251, 3, 0.25);
+}
+
+/* Nation 탭 내부 리스트 박스 */
+.nation-group {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 8px 10px;
+    background: rgba(50, 50, 50, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nation-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Chakra Petch', sans-serif;
+    color: #fff;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.2s ease;
+}
+
+.nation-item:hover,
+.nation-item.active {
+    background: rgba(255, 251, 3, 0.12);
+    color: #FFFB03;
+}f1f5f9
     </style>
 </head>
 <body>
@@ -1375,6 +1438,12 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
     </button>
 
     <div class="sidebar-category-list" style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;"> 
+	<div class="sidebar-tabs">
+            <button id="tab-btn-category" class="sidebar-tab-btn active" onclick="switchSidebarTab('category')">Category</button>
+            <button id="tab-btn-nation" class="sidebar-tab-btn" onclick="switchSidebarTab('nation')">Nation</button>
+        </div>
+       <div id="tab-category">
+		
         <div class="category-group" style="padding: 10px; margin-bottom: 10px;">
             <div class="group-title" style="color: #FFFFFF; font-weight: 700; border-bottom: 1px solid rgba(44,153,153,0.2); padding-bottom: 5px; margin-bottom: 8px;">
                 Robot Types <span id="count-hardware" style="font-size: 0.8rem;">(0)</span>
@@ -1404,6 +1473,8 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
             <button class="category-btn cat-software" onclick="filterLinks('organization')">Organization</button>
         </div>
     </div> 
+	<div id="tab-nation" style="display: none;"></div>
+    </div>
 	<div class="side-nav">
             <a href="meet_the_robots.html" class="door-handle-btn btn-yellow">
                 Meet the Robots
@@ -1557,6 +1628,7 @@ function renderHome() {
     
     // 국가별 통계 다시 그리기
     renderCountryStats();
+	document.querySelectorAll('.nation-item').forEach(item => item.classList.remove('active'));
 }
 function closeHomeText() {
     const h1 = document.querySelector('.home-content h1');
@@ -1656,6 +1728,7 @@ function filterLinks(category) {
         }
     });
     if(window.innerWidth <= 1024) closeSidebar();
+	document.querySelectorAll('.nation-item').forEach(item => item.classList.remove('active'));
 }
 
 /* --- 팝업 및 사이드바 제어 --- */
@@ -1681,81 +1754,80 @@ function closeSidebar() {
 
 /* --- 통계 및 카운트 --- */
 /* --- 통계 및 카운트 --- */
-function removeCountryStats() { 
+/* --- 통계 및 카운트 --- */
+function switchSidebarTab(tabName) {
+    const catPanel = document.getElementById('tab-category');
+    const natPanel = document.getElementById('tab-nation');
+    const catBtn = document.getElementById('tab-btn-category');
+    const natBtn = document.getElementById('tab-btn-nation');
+
+    if (tabName === 'nation') {
+        catPanel.style.display = 'none';
+        natPanel.style.display = 'block';
+        catBtn.classList.remove('active');
+        natBtn.classList.add('active');
+    } else {
+        catPanel.style.display = 'block';
+        natPanel.style.display = 'none';
+        catBtn.classList.add('active');
+        natBtn.classList.remove('active');
+    }
+}
+
+function removeCountryStats() {
+    // 기존 우측 오버레이가 남아있을 경우만 정리 (사이드바 Nation 탭은 유지)
     const existing = document.querySelector('.country-stats-overlay');
     if (existing) existing.remove();
-    
-    // (찌꺼기 방지) 구버전 분리형 버튼이 화면에 남아있다면 강제 삭제
     const oldBtn = document.getElementById('stats-toggle-btn');
     if (oldBtn) oldBtn.remove();
 }
 
-// 1. 리스트 열고 닫기 (버튼은 그대로 두고 아래 리스트만 접음)
-function toggleCountryStats(forceState) {
-    const list = document.getElementById('stats-unified-list');
-    if (!list) return;
-    
-    if (forceState !== undefined) {
-        list.style.display = forceState ? 'block' : 'none';
-    } else {
-        list.style.display = (list.style.display === 'none' || list.style.display === '') ? 'block' : 'none';
-    }
-}
-
-// 2. 일체형 캡슐 렌더링
 function renderCountryStats() {
-    removeCountryStats(); // 중복 방지용 싹 지우기
-
-    let overlay = document.createElement('div');
-    overlay.className = 'country-stats-overlay'; // 전체를 감싸는 캡슐
-
-    // 상단 버튼(헤더) 영역 추가
-    let header = document.createElement('div');
-    header.className = 'stats-unified-header';
-    header.innerHTML = 'Sort by nation <i class="fas fa-chevron-down" style="font-size:0.8rem; margin-left:8px;"></i>';
-    header.onclick = () => toggleCountryStats(); // 클릭 시 리스트 접기/펴기
-    overlay.appendChild(header);
-
-    // 하단 리스트 영역 추가
-    let listContainer = document.createElement('div');
-    listContainer.id = 'stats-unified-list';
-    listContainer.className = 'stats-unified-list';
+    removeCountryStats();
+    const nationContainer = document.getElementById('tab-nation');
+    if (!nationContainer || typeof links === 'undefined') return;
 
     const counts = {};
     links.forEach(l => { if (l.country) counts[l.country] = (counts[l.country] || 0) + 1; });
     const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
-    let html = sorted.slice(0, 12).map(([code, count], index) => `
-        <div class="stat-item" onclick="filterByCountry('${code}')" style="cursor: pointer; padding: 4px 0;">
+    const listHtml = sorted.map(([code, count], index) => `
+        <div class="nation-item" data-country="${code}" onclick="filterByCountry('${code}')">
             <div style="display:flex; align-items:center; gap:10px;">
-                <span style="color:#FFF; font-size:0.8rem; width:15px; font-weight: bold;">${index + 1}</span> 
+                <span style="color:#aaa; font-size:0.8rem; width:18px; font-weight:bold;">${index + 1}</span>
                 <span class="fi fi-${code}"></span>
+                <span style="font-size:0.85rem; text-transform:uppercase; opacity:0.85;">${code}</span>
             </div>
             <span class="stat-count">${count}</span>
         </div>
     `).join('');
-    
-    listContainer.innerHTML = html;
-    overlay.appendChild(listContainer);
-    
-    // 완성된 캡슐을 화면에 부착
-    document.body.appendChild(overlay); 
-    toggleCountryStats(window.innerWidth > 1024); // PC만 펼치고 축소 화면은 접힌 상태로 시작
+
+    nationContainer.innerHTML = `
+        <div class="nation-group">
+            <div class="group-title">
+                Sort by Nation <span>(${sorted.length})</span>
+            </div>
+            ${listHtml}
+        </div>
+    `;
 }
 
-// 3. 국가 클릭 시 필터링 및 리스트 접기
 function filterByCountry(countryCode) {
+    // 카테고리 및 기존 국가 선택 해제 후 현재 국가만 강조
     document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-    
-    // 리스트 클릭 시 통계 목록만 숨김 (Sort by Nation 타이틀은 남음)
-    toggleCountryStats(false); 
+    document.querySelectorAll('.nation-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.country === countryCode);
+    });
 
     const container = document.getElementById('link-container');
     container.innerHTML = `<div class="link-grid" id="country-grid"></div>`;
 
     const targetGrid = document.getElementById('country-grid');
     const filteredLinks = links.filter(link => link.country && link.country.toLowerCase() === countryCode.toLowerCase());
+    filteredLinks.sort((a, b) => a.title.toUpperCase().localeCompare(b.title.toUpperCase()));
     renderSpecificLinksSortedCustom(filteredLinks, targetGrid);
+
+    if (window.innerWidth <= 1024) closeSidebar();
 }
 function updateCategoryCounts() {
     let hw = 0, sw = 0;
