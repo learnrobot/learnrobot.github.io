@@ -3,6 +3,24 @@
     "date": "2026-12-20",
     "slot": "2026-12-20-15",
     "slotLabel": "15:00 KST",
+    "model": "FIFISH V-EVO",
+    "category": "marine",
+    "company": "QYSEA",
+    "country": "cn",
+    "url": "https://www.qysea.com/products/fifish-v-evo/",
+    "description": "The FIFISH V-EVO is an underwater robot that captures 4K cinematic footage and conducts deep-sea inspections. It operates in oceans, lakes, and industrial aquatic environments.",
+    "extraDesc": "Features 360-degree omnidirectional movement and ultra-bright dual-LED lighting.",
+    "highlights": [
+      "4K high-resolution underwater camera",
+      "360-degree omnidirectional mobility",
+      "Advanced stabilization technology"
+    ],
+    "image": "image/daily/2026-12-20-15.png"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "2026-12-20-15",
+    "slotLabel": "15:00 KST",
     "model": "FIFISH V6",
     "category": "marine",
     "company": "QYSEA",
