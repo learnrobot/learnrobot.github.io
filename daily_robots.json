@@ -3,6 +3,24 @@
     "date": "2026-12-20",
     "slot": "2026-12-20-15",
     "slotLabel": "15:00 KST",
+    "model": "FIFISH V6",
+    "category": "marine",
+    "company": "QYSEA",
+    "country": "cn",
+    "url": "https://www.qysea.com",
+    "description": "This advanced underwater drone captures 4K video and explores deep aquatic environments. It works in marine research, underwater inspection, and search-and-rescue operations.",
+    "extraDesc": "Features omnidirectional mobility with 360-degree freedom of movement underwater.",
+    "highlights": [
+      "Omnidirectional 6-thruster movement system",
+      "4K ultra-HD camera",
+      "Patented posture lock"
+    ],
+    "image": "image/daily/2026-12-20-15.webp"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "2026-12-20-15",
+    "slotLabel": "15:00 KST",
     "model": "REMUS Autonomous Underwater Vehicle",
     "category": "marine",
     "company": "Woods Hole Oceanographic Institution",
