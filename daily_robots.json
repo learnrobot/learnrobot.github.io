@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-22",
+    "slot": "2026-12-22-15",
+    "slotLabel": "15:00 KST",
+    "model": "MiR Fleet & Autonomous Mobile Robots",
+    "category": "logistics",
+    "company": "Mobile Industrial Robots",
+    "country": "dk",
+    "url": "https://mobile-industrial-robots.com",
+    "description": "MiR autonomous mobile robots automate internal logistics and material transport safely across busy manufacturing facilities and warehouses.",
+    "extraDesc": "They seamlessly navigate dynamic environments without requiring infrastructure changes.",
+    "highlights": [
+      "Collaborative and safe navigation",
+      "Automates internal material transport",
+      "Integrates with fleet management software"
+    ],
+    "image": "image/daily/2026-12-22-15.webp"
+  },
+  {
     "date": "2026-12-20",
     "slot": "2026-12-20-15",
     "slotLabel": "15:00 KST",
