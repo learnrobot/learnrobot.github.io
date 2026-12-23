@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-23",
+    "slot": "2026-12-23-09",
+    "slotLabel": "09:00 KST",
+    "model": "Cosmo",
+    "category": "service",
+    "company": "Cosmo Robotics",
+    "country": "us",
+    "url": "https://www.cosmo-robotics.com",
+    "description": "Cosmo is an interactive service robot designed to assist visitors and enhance customer engagement in retail and hospitality environments.",
+    "extraDesc": "It features advanced conversational AI and autonomous navigation for seamless indoor guidance.",
+    "highlights": [
+      "Autonomous indoor navigation",
+      "Interactive conversational AI",
+      "Enhances retail customer service"
+    ],
+    "image": "image/daily/2026-12-23-09.jpg"
+  },
+  {
     "date": "2026-12-22",
     "slot": "2026-12-22-15",
     "slotLabel": "15:00 KST",
