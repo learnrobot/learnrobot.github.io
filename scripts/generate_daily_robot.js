@@ -176,11 +176,7 @@ Return ONLY a valid JSON object (no markdown fences):
   "url": "https://official-website-url",
   "description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
   "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact.",
-  "highlights": [
-    "Short key fact 1 (max 10 words)",
-    "Short key fact 2 (max 10 words)",
-    "Short key fact 3 (max 10 words)"
-  ]
+  
 }
 `.trim()
         : `
