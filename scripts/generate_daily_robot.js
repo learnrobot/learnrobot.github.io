@@ -158,13 +158,14 @@ async function discoverRobotWithAI(usedModelsList) {
     const prompt = CUSTOM_ROBOT
         ? `
 You are a robotics curator for LearnRobot.com ("Meet the Robots" daily feature).
-Research this specific robot requested by the editor: "${CUSTOM_ROBOT}"
+Research this specific robot or company requested by the editor: "${CUSTOM_ROBOT}"
 
 Strict Rules:
 1. NO military, defense, weaponized, or lethal robots.
 2. Pick the most fitting category from: "industrial", "service", "home", "logistics", "wearable", "mobility", "marine", "medical", "farm".
 3. Write in clear, concise English for general readers.
 4. Provide the real official company/product website URL.
+5. CRITICAL: Do NOT guess, hallucinate, or invent details based on the name or URL alone. If you do not have reliable, factual knowledge about this exact robot/company, return ONLY: {"error": "ERROR_NO_INFO"}
 
 Return ONLY a valid JSON object (no markdown fences):
 {
@@ -173,16 +174,14 @@ Return ONLY a valid JSON object (no markdown fences):
   "company": "Company name",
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
   "url": "https://official-website-url",
- "description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
-  "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact."
-}
-"description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
+  "description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
   "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact.",
   "highlights": [
     "Short key fact 1 (max 10 words)",
     "Short key fact 2 (max 10 words)",
     "Short key fact 3 (max 10 words)"
   ]
+}
 `.trim()
         : `
 You are a robotics curator for LearnRobot.com ("Meet the Robots" daily feature).
@@ -215,7 +214,7 @@ Return ONLY a valid JSON object (no markdown fences):
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.9 }
+generationConfig: { temperature: CUSTOM_ROBOT ? 0.2 : 0.9 }
         })
     });
 
@@ -270,6 +269,10 @@ if (!CUSTOM_ROBOT && robots.some(r => r.slot === currentSlot)) {
         console.log(`🔍 [${attempt}/${maxAttempts}] 로봇 발굴 중...`);
         const candidate = await discoverRobotWithAI(usedList);
         console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
+		const candidate = await discoverRobotWithAI(usedList);
+        if (candidate.error === 'ERROR_NO_INFO') {
+            throw new Error(`AI가 "${CUSTOM_ROBOT}"에 대한 정확한 정보를 찾지 못해 등록을 중단했습니다.`);
+        }
 
      let imgUrl = CUSTOM_IMAGE_URL;
         if (imgUrl) {
