@@ -2524,6 +2524,22 @@ const links = [
     "extraDesc": "At Open Bionics we develop medical devices that enhance the human body, starting with The Hero Arm. Your bionic journey starts here."
   },
   {
+    "id": 1219,
+    "title": "Cosmo Robotics<br>(Pediatric & Rehab Exoskeleton)",
+    "category": "Wearable",
+    "source": "Cosmo Robotics",
+    "url": "https://www.cosmo-robotics.com/",
+    "country": "kr",
+    "description": "A South Korean wearable robotics company developing overground walking exoskeletons for pediatric and adult gait rehabilitation.",
+    "businessArea": "Pediatric & Medical Rehab Exoskeletons",
+    "models": [
+      "Bambini Kids",
+      "Bambini Teens",
+      "EA2 Pro"
+    ],
+    "extraDesc": "Cosmo Robotics develops lightweight wearable exoskeletons like Bambini Kids to support natural overground gait training for children and adults with mobility impairments."
+  },
+  {
     "id": 1001,
     "title": "Amazon<br>(Astro Home Robot)",
     "category": "Home",
