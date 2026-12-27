@@ -627,9 +627,9 @@ aside::-webkit-scrollbar-thumb:hover {
         
         .category-group {
             border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px;
-            padding: 10px; background: rgba(255, 255, 255, 0.03);
+            padding: 6px 8px; background: rgba(255, 255, 255, 0.03);
             transition: border-color 0.3s;
-            max-height: calc(100% - 290px);
+            max-height: calc(100% - 282px);
             min-height: 120px;
             overflow-y: auto;
             flex-shrink: 1;
@@ -652,16 +652,17 @@ aside::-webkit-scrollbar-thumb:hover {
         .category-group:hover { border-color: rgba(255, 251, 3, 0.5); }
 
         .group-title {
-            color: #2C9999; font-weight: 700; font-size: 1.2rem; margin-bottom: 8px;
-            border-bottom: 1px solid rgba(44, 153, 153, 0.2); padding-bottom: 5px;
+            color: #2C9999; font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;
+            border-bottom: 1px solid rgba(44, 153, 153, 0.2); padding-bottom: 4px;
             display: flex; justify-content: space-between; cursor: default;
         }
         
         /* 기존 스크롤 버튼 스타일 */
         .category-btn {
             display: flex; align-items: center; width: 100%; text-align: left;
-            background: transparent; border: none; padding: 6px 10px;
-            color: #E0E0E0; font-family: 'Chakra Petch', sans-serif; font-size: 1rem;
+            background: transparent; border: none; padding: 3px 6px;
+            color: #E0E0E0; font-family: 'Chakra Petch', sans-serif; font-size: 0.82rem;
+            line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             cursor: pointer; border-radius: 6px; transition: all 0.2s;
         }
         .category-btn:hover { color: #FFFB03 !important; background: rgba(255, 251, 3, 0.05); font-weight: 700; }
@@ -934,14 +935,14 @@ font-family: 'Chakra Petch', sans-serif !important;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 22px;
-    height: 22px;
+    width: 19px;
+    height: 19px;
     border: 1px solid #2C9999;
     color: #2C9999;
     border-radius: 50%;
-    font-size: 0.85rem;
+    font-size: 0.74rem;
     font-weight: bold;
-    margin-right: 15px;
+    margin-right: 8px;
     flex-shrink: 0;
     transition: all 0.3s ease;
     font-family: 'Chakra Petch', sans-serif;
@@ -1762,6 +1763,38 @@ body {
 
     <button class="category-btn cat-topic" onclick="scrollToId('safety')">
         <span class="num-badge">❼&nbsp;</span> Safety &amp; Ethics
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('embodied-ai')">
+        <span class="num-badge">❽&nbsp;</span> Embodied AI &amp; Humanoids
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('diy-guide')">
+        <span class="num-badge">❾&nbsp;</span> DIY Robotics Starter Guide
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('control-systems')">
+        <span class="num-badge">❿&nbsp;</span> Control Systems &amp; PID
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('communication')">
+        <span class="num-badge">⓫&nbsp;</span> Communication &amp; IoT
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('drones')">
+        <span class="num-badge">⓬&nbsp;</span> Drones &amp; Aerial Robotics
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('soft-robotics')">
+        <span class="num-badge">⓭&nbsp;</span> Soft Robotics &amp; Bio-Inspiration
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('swarm-robotics')">
+        <span class="num-badge">⓮&nbsp;</span> Swarm Robotics
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('careers')">
+        <span class="num-badge">⓯&nbsp;</span> Careers in Robotics
     </button>
 </div>
 
@@ -2714,6 +2747,911 @@ Services: On-Demand Interaction
             </div>
             <div id="inline-quiz-safety"></div>
         </section>
+
+        <section id="embodied-ai">
+            <div class="content-header">
+                <h1>❽ Embodied AI &amp; Humanoids: Intelligence with a Body</h1>
+                <p>When artificial intelligence steps out of the screen and enters the physical world.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-water"></i> The Swimming Analogy</div>
+                    <p>
+                        Reading 1,000 books about swimming is like a <strong>Chatbot AI</strong>—it knows every word and rule, yet it has never touched water.<br>
+                        Jumping into a pool, feeling buoyancy, and kicking your legs is like <strong>Embodied AI (Physical AI)</strong>: true intelligence that learns by interacting with gravity, weight, and real-world physics!
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. What is Physical AI (Embodied AI)?</h3>
+                <p>
+                    <span class="highlight-term">Physical AI</span> (also called <strong>Embodied AI</strong>) gives AI a physical body—cameras for eyes, motors for muscles, and tactile sensors for touch. Instead of merely generating text or images, Physical AI understands 3D space, physics, friction, and cause-and-effect to perform real-world tasks like folding laundry, assembling parts, or pouring a glass of water.
+                </p>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Chatbot AI vs. Robot AI</h3>
+                <p>
+                    Why can't we just paste a chatbot directly into a robot? Because the physical world has strict consequences—a typo in a chat is harmless, while a wrong command in a robot can drop a fragile box or lose balance!
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-comment-dots" style="color:#86D1D1; margin-right: 8px;"></i>Chatbot AI (Digital World)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Lives purely inside servers and screens. Processes text, code, and pictures with no gravity, no battery limits, and seconds to think before replying.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 240px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-robot" style="color:#FFFB03; margin-right: 8px;"></i>Robot AI (Physical World)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Must react in milliseconds to gravity, slippery floors, and moving objects. Continuously fuses vision, balance, and touch to control dozens of joints at once.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. How Modern Humanoids Think &amp; Act</h3>
+                <p>
+                    In the past, engineers had to hand-code every single step a humanoid took. Today's leading humanoids use <span class="highlight-term">VLA (Vision-Language-Action)</span> models that connect human voice instructions directly to smooth physical movements:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 25px 0; justify-content: center; align-items: stretch; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-eye" style="font-size: 2rem; color: #86D1D1; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">1. SEE &amp; HEAR</strong><br>
+                        <span style="font-size: 0.9rem;">Cameras observe the scene while microphones hear "Pick up the red apple."</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center; border-color: #FFFB03;">
+                        <i class="fas fa-brain" style="font-size: 2rem; color: #FFFB03; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">2. VLA REASONING</strong><br>
+                        <span style="font-size: 0.9rem;">A Vision-Language-Action AI plans how to reach, grasp, and balance.</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-running" style="font-size: 2rem; color: #2C9999; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">3. WHOLE-BODY ACTION</strong><br>
+                        <span style="font-size: 0.9rem;">High-speed controllers move legs, torso, and fingers smoothly in real time.</span>
+                    </div>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-vr-cardboard" style="color: #FFFB03;"></i> Fun Fact: Years of Practice in a Single Day</strong><br>
+                    Through a technique called <strong>Sim-to-Real</strong>, engineers train thousands of virtual humanoid clones simultaneously inside GPU physics simulators. A robot can experience <em>10 years</em> of walking, stumbling, and recovering in just a few hours—then download that skill straight into its real metal body!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-robot"></i> Embodied AI &amp; Humanoids: Technical Deep Dive</h4>
+                <div class="accordion" id="eAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#eC1">Vision-Language-Action (VLA) Foundation Models</button></h2>
+                        <div id="eC1" class="accordion-collapse collapse" data-bs-parent="#eAccordion">
+                            <div class="accordion-body">
+                                <p><strong>VLA Models</strong> extend multimodal LLMs by outputting low-level robot action tokens (joint positions, gripper force, and trajectories) directly from camera frames and natural-language prompts—enabling general-purpose skills across unfamiliar objects without hard-coded scripts.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#eC2">Sim-to-Real Transfer &amp; Teleoperation Data</button></h2>
+                        <div id="eC2" class="accordion-collapse collapse" data-bs-parent="#eAccordion">
+                            <div class="accordion-body">
+                                <p>To bridge the gap between simulation and reality, engineers use <strong>Domain Randomization</strong> (randomly varying floor friction, lighting, and mass during training) alongside <strong>Imitation Learning</strong> from human VR teleoperation demonstrations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-embodied-ai"></div>
+        </section>
+
+        <section id="diy-guide">
+            <div class="content-header">
+                <h1>❾ DIY Robotics Starter Guide: Build Your First Robot</h1>
+                <p>Everything a beginner needs to pick a starter kit, build a mini robot, and start learning hands-on.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-puzzle-piece"></i> The LEGO Car Analogy</div>
+                    <p>
+                        You don't start learning engineering by building a Formula 1 race car!<br>
+                        You start with a small kit—blinking one LED, spinning two wheels, and adding one sensor at a time.<br>
+                        Every advanced humanoid engineer in the world began with a simple tabletop robot.
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Choosing Your Starter Kit</h3>
+                <p>
+                    Picking the right controller board saves weeks of frustration. Match your first <span class="highlight-term">Starter Kit</span> to what excites you most:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-microchip" style="color:#86D1D1; margin-right: 8px;"></i>Arduino Uno Kit</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            <strong>Best for:</strong> Absolute beginners.<br>
+                            Affordable, durable, and ideal for learning wiring, LEDs, servos, and basic C++ motor control.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-laptop-code" style="color:#FFFB03; margin-right: 8px;"></i>Raspberry Pi Kit</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            <strong>Best for:</strong> AI, Vision &amp; ROS 2.<br>
+                            A pocket Linux computer ready for Python, USB cameras, computer vision, and autonomous navigation.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-wifi" style="color:#2C9999; margin-right: 8px;"></i>ESP32 / Micro:bit</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            <strong>Best for:</strong> Wireless &amp; Kids.<br>
+                            Built-in Wi-Fi/Bluetooth for phone-controlled bots (ESP32) or friendly drag-and-drop block coding (Micro:bit).
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. First Mini Robot Project Ideas</h3>
+                <p>
+                    Ready to build? These three classic <span class="highlight-term">Weekend Projects</span> teach core robotics skills step by step without expensive tools:
+                </p>
+
+                <table style="width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: 10px;">
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-car" style="color:#FFFB03; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">① Line-Following Robot Car</strong><br>
+                            <span style="font-size: 0.9rem;">Uses two infrared (IR) sensors underneath the chassis to detect black tape on a white floor and steer automatically along the track.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-satellite-dish" style="color:#86D1D1; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">② Ultrasonic Obstacle-Avoiding Rover</strong><br>
+                            <span style="font-size: 0.9rem;">Mounts an ultrasonic distance sensor on a small servo motor so the rover scans left and right, stops before walls, and chooses the open path.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-cogs" style="color:#2C9999; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">③ Desktop Mini Robot Arm (4-DoF)</strong><br>
+                            <span style="font-size: 0.9rem;">Combines 4 inexpensive servo motors and joysticks to pick up and stack small blocks—a hands-on introduction to joints and kinematics.</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Practical Learning Roadmap</h3>
+                <p>
+                    Follow this three-stage <span class="highlight-term">Hands-On Roadmap</span> to grow steadily from zero experience to building smart autonomous robots:
+                </p>
+
+                <div style="background: rgba(44, 153, 153, 0.08); border: 1px solid rgba(44, 153, 153, 0.4); border-radius: 12px; padding: 20px; margin: 20px 0;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 14px;">
+                            <i class="fas fa-lightbulb" style="color:#FFFB03; width:25px;"></i>
+                            <strong>Stage 1 — Foundations (Weeks 1–2):</strong> Blink LEDs, read buttons, spin DC/Servo motors with a motor driver, and learn safe breadboard wiring.
+                        </li>
+                        <li style="margin-bottom: 14px;">
+                            <i class="fas fa-tools" style="color:#86D1D1; width:25px;"></i>
+                            <strong>Stage 2 — Autonomy (Month 1):</strong> Combine ultrasonic/IR sensors with <code>if-else</code> loops and basic PID tuning to build your first self-driving mini car.
+                        </li>
+                        <li>
+                            <i class="fas fa-flag-checkered" style="color:#86D1D1; width:25px;"></i>
+                            <strong>Stage 3 — Smart Robotics (Months 2–3):</strong> Upgrade to Raspberry Pi + Python + Camera, explore OpenCV object tracking, and test virtual robots in ROS 2 &amp; Gazebo.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-laptop-code" style="color: #FFFB03;"></i> Pro Tip: Start Free in Your Browser!</strong><br>
+                    Don't have hardware yet? Free web simulators like <strong>Tinkercad Circuits</strong> and <strong>Wokwi</strong> let you wire virtual Arduino/ESP32 boards, sensors, and motors right in your browser—with zero risk of burning out real components!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-wrench"></i> DIY Robotics: Technical Deep Dive</h4>
+                <div class="accordion" id="dAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dC1">Essential Bench Tools &amp; Power Safety Tips</button></h2>
+                        <div id="dC1" class="accordion-collapse collapse" data-bs-parent="#dAccordion">
+                            <div class="accordion-body">
+                                <p>A beginner workbench only needs a <strong>solderless breadboard</strong>, jumper wires, a basic <strong>digital multimeter</strong> (to check voltage and shorts before powering on), and a separate battery pack for motors—never power heavy motors directly from a microcontroller's 5V pin.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dC2">Free Simulators &amp; Open-Source Communities</button></h2>
+                        <div id="dC2" class="accordion-collapse collapse" data-bs-parent="#dAccordion">
+                            <div class="accordion-body">
+                                <p>Beginners can prototype circuits on <strong>Tinkercad</strong> or <strong>Wokwi</strong>, design 3D-printable robot mounts in <strong>FreeCAD</strong> or <strong>Fusion</strong>, and follow open-source projects on <strong>Arduino Project Hub</strong>, <strong>Hackster.io</strong>, and the <strong>ROS Discourse</strong> community.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-diy-guide"></div>
+        </section>
+
+        <section id="control-systems">
+            <div class="content-header">
+                <h1>❿ Control Systems &amp; PID: Precision in Motion</h1>
+                <p>How robots measure errors in real time and smoothly correct their speed, angle, and balance.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-shower"></i> The Shower Temperature Analogy</div>
+                    <p>
+                        When you turn on a shower, you feel the water with your hand (<strong>Feedback</strong>).<br>
+                        Too cold? You turn the handle warmer. Too hot? You nudge it back gently until it hits the exact temperature you want.<br>
+                        A robot's <strong>Control System</strong> does this same tiny adjustment hundreds of times per second!
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Open-Loop vs. Closed-Loop Control</h3>
+                <p>
+                    Every automated machine falls into one of two <span class="highlight-term">Control Architectures</span> depending on whether it checks its own results:
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-clock" style="color:#86D1D1; margin-right: 8px;"></i>Open-Loop (Blind Timer)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Runs a fixed command with <strong>no sensor feedback</strong>—like a toaster heating bread for 2 minutes whether the bread is frozen or already burnt.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 240px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-sync-alt" style="color:#FFFB03; margin-right: 8px;"></i>Closed-Loop (Smart Feedback)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Continuously compares sensor readings against the goal—like a smart thermostat or robot arm that adjusts motor power until it reaches the exact target.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. How Feedback Loops Work</h3>
+                <p>
+                    In a closed-loop system, the robot calculates the gap between where it wants to be (<span class="highlight-term">Setpoint</span>) and where it actually is (<span class="highlight-term">Error</span>):
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 25px 0; justify-content: center; align-items: stretch; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-bullseye" style="font-size: 2rem; color: #86D1D1; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">1. SETPOINT</strong><br>
+                        <span style="font-size: 0.9rem;">Define the desired target (e.g., hold arm at 90°).</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center; border-color: #FFFB03;">
+                        <i class="fas fa-tachometer-alt" style="font-size: 2rem; color: #FFFB03; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">2. MEASURE ERROR</strong><br>
+                        <span style="font-size: 0.9rem;">Sensors check current angle (84° → Error = 6°).</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-sliders-h" style="font-size: 2rem; color: #2C9999; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">3. CORRECT</strong><br>
+                        <span style="font-size: 0.9rem;">Controller tunes motor torque smoothly until Error = 0.</span>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. PID Control Basics</h3>
+                <p>
+                    The most famous closed-loop algorithm in robotics is <span class="highlight-term">PID</span> (Proportional-Integral-Derivative). It blends present, past, and future error into one smooth command:
+                </p>
+
+                <table style="width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: 10px;">
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-bolt" style="color:#FFFB03; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">P — Proportional (The Present)</strong><br>
+                            <span style="font-size: 0.9rem;">Pushes harder when far from the target and gentler as it gets close. Too much P alone causes wild wobbling!</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-history" style="color:#86D1D1; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">I — Integral (The Past)</strong><br>
+                            <span style="font-size: 0.9rem;">Adds up tiny lingering errors over time—like steady wind or heavy gravity—and gives an extra boost to eliminate stubborn drift.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-chart-line" style="color:#2C9999; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">D — Derivative (The Future)</strong><br>
+                            <span style="font-size: 0.9rem;">Watches how fast the error is shrinking and applies smooth braking right before the target to prevent overshooting.</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-ship" style="color: #FFFB03;"></i> Fun Fact: Over 100 Years Old and Still Going Strong!</strong><br>
+                    Engineer <strong>Nicolas Minorsky</strong> formalized PID control in <strong>1922</strong> after watching helmsmen steer giant U.S. Navy battleships. More than a century later, that exact math still balances self-driving cars, drones, and reusable space rockets!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-sliders-h"></i> Control Systems: Technical Deep Dive</h4>
+                <div class="accordion" id="csAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#csC1">Tuning Gains (Kp, Ki, Kd) &amp; Overshoot</button></h2>
+                        <div id="csC1" class="accordion-collapse collapse" data-bs-parent="#csAccordion">
+                            <div class="accordion-body">
+                                <p>Engineers tune three weights—<strong>Kp</strong>, <strong>Ki</strong>, and <strong>Kd</strong>—to achieve a critically damped response: fast rise time with minimal <strong>overshoot</strong> (passing the target) and zero oscillation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#csC2">Beyond PID: Model Predictive Control (MPC)</button></h2>
+                        <div id="csC2" class="accordion-collapse collapse" data-bs-parent="#csAccordion">
+                            <div class="accordion-body">
+                                <p>For complex legged robots like quadrupeds and humanoids, engineers pair PID joint loops with <strong>MPC (Model Predictive Control)</strong>, which simulates physics several steps into the future to pick optimal foot placement and torque constraints.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-control-systems"></div>
+        </section>
+
+        <section id="communication">
+            <div class="content-header">
+                <h1>⓫ Communication &amp; IoT: How Robots Talk</h1>
+                <p>From tiny wired nerves inside a robot's body to high-speed 5G links and cloud-connected robot fleets.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-building"></i> The Company Office Analogy</div>
+                    <p>
+                        Inside an office, coworkers pass quick notes across their desks—just like <strong>Wired Protocols</strong> (UART, I2C, CAN) linking chips inside a robot.<br>
+                        When they need big data from headquarters, they call over the internet—just like <strong>Wi-Fi, 5G, and Cloud Robotics</strong> connecting robots to distant servers and teammates!
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Internal Wired Protocols (UART, I2C, CAN)</h3>
+                <p>
+                    Microcontrollers, sensors, and motor drivers speak standardized digital languages over physical copper wires called <span class="highlight-term">Communication Buses</span>:
+                </p>
+
+                <table style="width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: 10px;">
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-exchange-alt" style="color:#FFFB03; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">UART (Simple 1-to-1 Serial)</strong><br>
+                            <span style="font-size: 0.9rem;">Uses two wires (TX to send, RX to receive) to link two devices directly—commonly used for GPS modules, Bluetooth chips, and debugging on a PC.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-project-diagram" style="color:#86D1D1; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">I2C (Two Wires, Many Sensors)</strong><br>
+                            <span style="font-size: 0.9rem;">Connects dozens of sensors (IMUs, OLED screens, temperature chips) to a single brain using just two shared lines (SDA &amp; SCL), giving each device a unique address.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-network-wired" style="color:#2C9999; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">CAN Bus (Heavy-Duty &amp; Noise-Proof)</strong><br>
+                            <span style="font-size: 0.9rem;">Built for harsh electrical noise around powerful motors. Reliably coordinates smart actuators in cars, industrial arms, and humanoid joints without losing messages.</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Wireless Links (Wi-Fi, Bluetooth, 5G)</h3>
+                <p>
+                    Mobile robots cut the cord using <span class="highlight-term">Wireless Connectivity</span> tailored to range, power, and speed:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fab fa-bluetooth-b" style="color:#86D1D1; margin-right: 8px;"></i>Bluetooth / BLE</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Ultra-low power for short distances (~10m). Ideal for smartphone remote controls, wearables, and quick robot setup.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-wifi" style="color:#2C9999; margin-right: 8px;"></i>Wi-Fi</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            High bandwidth inside homes and factories. Great for streaming HD camera feeds, ROS 2 topics, and warehouse fleet maps.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-broadcast-tower" style="color:#FFFB03; margin-right: 8px;"></i>5G Cellular</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Wide outdoor coverage with ultra-low latency—enabling remote teleoperation, delivery robots, and massive IoT factory fleets.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Cloud Robotics &amp; IoT</h3>
+                <p>
+                    A small mobile robot cannot carry a giant supercomputer on its back. With <span class="highlight-term">Cloud Robotics</span>, robots offload heavy AI computation to cloud servers and share what they learn—when one warehouse robot figures out how to grip a brand-new package, every other robot in the fleet can download that skill instantly!
+                </p>
+
+                <div style="background: rgba(44, 153, 153, 0.08); border: 1px solid rgba(44, 153, 153, 0.4); border-radius: 12px; padding: 18px 20px; margin: 18px 0;">
+                    <strong style="color: #86D1D1; font-size: 1.05rem;"><i class="fas fa-cloud" style="color:#FFFB03; margin-right: 8px;"></i>Smart IoT Teamwork</strong>
+                    <p style="font-size: 0.92rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                        In smart buildings, IoT-connected robots even "talk" directly to automatic doors, elevators, and traffic lights—calling an elevator to the 3rd floor without needing a mechanical finger to press the button!
+                    </p>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-car" style="color: #FFFB03;"></i> Fun Fact: From Car Engines to Humanoid Limbs</strong><br>
+                    The <strong>CAN Bus</strong> protocol used in modern humanoids was invented by Bosch in <strong>1986</strong> to stop luxury cars from carrying hundreds of pounds of tangled copper wires. Today, two twisted CAN wires can reliably control an entire robot arm!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-network-wired"></i> Communication &amp; IoT: Technical Deep Dive</h4>
+                <div class="accordion" id="cmAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cmC1">UART vs. I2C vs. SPI Speed &amp; Wiring Trade-offs</button></h2>
+                        <div id="cmC1" class="accordion-collapse collapse" data-bs-parent="#cmAccordion">
+                            <div class="accordion-body">
+                                <p><strong>UART</strong> is asynchronous and simple but point-to-point. <strong>I2C</strong> saves pins with addressing at moderate speed (100–400 kHz). <strong>SPI</strong> uses 4+ wires for full-duplex, multi-megahertz speed—ideal for high-rate IMUs, SD cards, and displays.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cmC2">MQTT, Edge Computing &amp; 5G Latency</button></h2>
+                        <div id="cmC2" class="accordion-collapse collapse" data-bs-parent="#cmAccordion">
+                            <div class="accordion-body">
+                                <p>IoT fleets use lightweight publish/subscribe protocols like <strong>MQTT</strong> for telemetry. Because network dropouts can be dangerous, safety-critical reflexes always run locally on <strong>Edge AI</strong> hardware, while cloud servers handle fleet scheduling and long-term model updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-communication"></div>
+        </section>
+
+        <section id="drones">
+            <div class="content-header">
+                <h1>⓬ Drones &amp; Aerial Robotics: Mastering the Sky</h1>
+                <p>How four spinning blades defy gravity, stay rock-steady in wind, and fly autonomously through 3D space.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-fan"></i> The Spinning Fan Analogy</div>
+                    <p>
+                        Hold a strong desk fan pointing straight down: it pushes air toward the floor, and by Newton's Third Law, the air pushes back up!<br>
+                        A quadcopter uses <strong>four high-speed fans (propellers)</strong>—carefully balancing their speeds so it can hover still, tilt forward, or spin cleanly in midair.
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. How Quadcopters Fly (Lift, Thrust &amp; Torque)</h3>
+                <p>
+                    Unlike airplanes that need forward speed and wings, multirotor drones rely purely on motor <span class="highlight-term">Thrust</span> and clever rotation physics:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-arrow-up" style="color:#FFFB03; margin-right: 8px;"></i>Lift &amp; Hover</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            When total upward <strong>Thrust</strong> equals gravity, the drone hovers effortlessly. Spin all 4 motors faster to climb; slower to descend.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-sync" style="color:#86D1D1; margin-right: 8px;"></i>Counter-Rotating Pairs</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Two diagonal propellers spin clockwise (CW) and two spin counter-clockwise (CCW) so their twisting forces cancel out—stopping the drone from spinning wildly.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-compass" style="color:#2C9999; margin-right: 8px;"></i>Pitch, Roll &amp; Yaw</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            To fly forward, the rear motors spin faster to tilt the nose down (<strong>Pitch</strong>). Varying left/right speeds tilts sideways (<strong>Roll</strong>); varying CW vs. CCW turns heading (<strong>Yaw</strong>).
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Flight Controller - The Aerial Brain</h3>
+                <p>
+                    A human pilot could never manually balance four spinning motors fast enough—a quadcopter would flip in half a second! Inside every drone sits a dedicated <span class="highlight-term">Flight Controller</span> running ultra-fast PID loops:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 25px 0; justify-content: center; align-items: stretch; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-balance-scale" style="font-size: 2rem; color: #86D1D1; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">IMU &amp; BAROMETER</strong><br>
+                        <span style="font-size: 0.9rem;">Detects tiny wind gusts, tilt angles, and altitude changes.</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center; border-color: #FFFB03;">
+                        <i class="fas fa-microchip" style="font-size: 2rem; color: #FFFB03; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">FLIGHT CONTROLLER</strong><br>
+                        <span style="font-size: 0.9rem;">Calculates exact motor speeds 400–1,000 times per second.</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-fan" style="font-size: 2rem; color: #2C9999; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">ESCs &amp; MOTORS</strong><br>
+                        <span style="font-size: 0.9rem;">Electronic Speed Controllers spin brushless rotors smoothly.</span>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. GPS Navigation &amp; Obstacle Avoidance</h3>
+                <p>
+                    Modern aerial robots fly pre-planned missions, inspect bridges, and deliver medicine safely using two complementary <span class="highlight-term">Autonomy Systems</span>:
+                </p>
+
+                <div style="background: rgba(44, 153, 153, 0.08); border: 1px solid rgba(44, 153, 153, 0.4); border-radius: 12px; padding: 20px; margin: 20px 0;">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 220px;">
+                            <strong style="color: #FFFB03; font-size: 1.05rem;"><i class="fas fa-satellite" style="margin-right: 6px;"></i>GPS &amp; Return-to-Home (RTH)</strong>
+                            <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                                Locks onto orbiting satellites to hold steady outdoor position, follow GPS waypoints, and automatically fly back to its takeoff pad if battery runs low or signal is lost.
+                            </p>
+                        </div>
+                        <div style="flex: 1; min-width: 220px;">
+                            <strong style="color: #86D1D1; font-size: 1.05rem;"><i class="fas fa-eye" style="margin-right: 6px;"></i>Omnidirectional Obstacle Avoidance</strong>
+                            <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                                Uses stereo cameras, infrared sensors, or lightweight LiDAR to build a 3D map of trees, power lines, and walls—braking or routing smoothly around hazards.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-helicopter" style="color: #FFFB03;"></i> Fun Fact: The First Drone on Another Planet!</strong><br>
+                    NASA's <strong>Ingenuity</strong> helicopter flew 72 times on Mars! Because Mars's atmosphere is less than 1% as dense as Earth's, Ingenuity had to be ultra-light (1.8 kg) and spin its carbon-fiber blades at roughly <strong>2,500 RPM</strong>—about 5× faster than an Earth helicopter!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-paper-plane"></i> Drones &amp; Aerial Robotics: Technical Deep Dive</h4>
+                <div class="accordion" id="drAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#drC1">PX4 / ArduPilot Firmware &amp; Sensor Fusion</button></h2>
+                        <div id="drC1" class="accordion-collapse collapse" data-bs-parent="#drAccordion">
+                            <div class="accordion-body">
+                                <p>Open-source autopilots like <strong>PX4</strong> and <strong>ArduPilot</strong> run an <strong>Extended Kalman Filter (EKF)</strong> that fuses noisy IMU, magnetometer, barometer, and GPS data into one accurate estimate of 3D position and attitude.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#drC2">Optical Flow &amp; Indoor GPS-Denied Flight</button></h2>
+                        <div id="drC2" class="accordion-collapse collapse" data-bs-parent="#drAccordion">
+                            <div class="accordion-body">
+                                <p>GPS signals cannot penetrate roofs or tunnels. Indoor drones stay stable using downward-facing <strong>Optical Flow</strong> cameras (like an optical computer mouse watching the floor) combined with <strong>Visual-Inertial Odometry (VIO)</strong> and rangefinders.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-drones"></div>
+        </section>
+
+        <section id="soft-robotics">
+            <div class="content-header">
+                <h1>⓭ Soft Robotics &amp; Bio-Inspiration: Nature's Design</h1>
+                <p>Replacing stiff metal joints with flexible, nature-inspired bodies built for gentle and delicate work.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-feather-alt"></i> The Octopus Tentacle Analogy</div>
+                    <p>
+                        An octopus has zero bones, yet it can squeeze through tiny gaps, wrap gently around fragile shells, and lift surprisingly heavy objects.<br>
+                        <strong>Soft Robotics</strong> borrows this exact flexibility—building robots out of soft, bendable materials instead of rigid metal beams!
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Bio-Inspiration - Learning from Nature</h3>
+                <p>
+                    Evolution has spent millions of years perfecting movement. <span class="highlight-term">Bio-Inspiration</span> translates biological blueprints into clever machines: gecko-inspired adhesive pads for climbing glass, cheetah-like flexible spines for sprinting, and octopus-like arms that bend smoothly in every direction.
+                </p>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Flexible Materials &amp; Pneumatic Grippers</h3>
+                <p>
+                    Instead of heavy gears and sharp clamps, soft robots rely on <span class="highlight-term">Elastomers</span> (silicone rubber) and air pressure to bend and grasp safely:
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-leaf" style="color:#86D1D1; margin-right: 8px;"></i>Compliant Materials</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Silicone polymers, soft fabrics, and shape-memory alloys absorb impact naturally—making them inherently safe around humans and fragile items.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 240px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-wind" style="color:#FFFB03; margin-right: 8px;"></i>Pneumatic Soft Grippers</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Hollow rubber fingers lined with tiny air chambers. Pumping air in makes the fingers curl smoothly around tomatoes, eggs, or uneven shapes without bruising them.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Medical &amp; Precision Applications</h3>
+                <p>
+                    Because soft robots bend around obstacles instead of forcing through them, they unlock breakthroughs in <span class="highlight-term">Healthcare &amp; Delicate Automation</span>:
+                </p>
+
+                <div style="background: rgba(44, 153, 153, 0.08); border: 1px solid rgba(44, 153, 153, 0.4); border-radius: 12px; padding: 20px; margin: 20px 0;">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 220px;">
+                            <strong style="color: #FFFB03; font-size: 1.05rem;"><i class="fas fa-heartbeat" style="margin-right: 6px;"></i>Medical &amp; Rehab</strong>
+                            <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                                Flexible surgical endoscopes navigate safely inside the human body, while soft wearable exosuits gently assist stroke patients in walking and gripping again.
+                            </p>
+                        </div>
+                        <div style="flex: 1; min-width: 220px;">
+                            <strong style="color: #86D1D1; font-size: 1.05rem;"><i class="fas fa-apple-alt" style="margin-right: 6px;"></i>Food &amp; Fragile Handling</strong>
+                            <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                                Soft grippers pick ripe berries, pastries, and glassware on high-speed packaging lines where rigid steel claws would crush them.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-coffee" style="color: #FFFB03;"></i> Fun Fact: The Coffee-Ground Balloon Gripper!</strong><br>
+                    Researchers invented a universal soft gripper by filling a simple rubber balloon with ordinary <strong>ground coffee</strong>. When pressed onto an object and vacuumed, the coffee grains lock solid (<strong>Granular Jamming</strong>)—effortlessly lifting raw eggs, lightbulbs, or tiny coins!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-hand-holding-heart"></i> Soft Robotics: Technical Deep Dive</h4>
+                <div class="accordion" id="srAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#srC1">Pneumatic Networks (PneuNets) &amp; Granular Jamming</button></h2>
+                        <div id="srC1" class="accordion-collapse collapse" data-bs-parent="#srAccordion">
+                            <div class="accordion-body">
+                                <p><strong>PneuNets</strong> bond an extensible top silicone layer with an inextensible bottom layer so inflating internal chambers produces predictable bending. <strong>Granular Jamming</strong> rapidly transitions a soft pouch from fluid-like compliance to rigid stiffness using vacuum pressure.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#srC2">Modeling Soft Deformations &amp; Stretchable Sensors</button></h2>
+                        <div id="srC2" class="accordion-collapse collapse" data-bs-parent="#srAccordion">
+                            <div class="accordion-body">
+                                <p>Unlike rigid arms with fixed joint angles, soft robots have theoretically infinite degrees of freedom. Engineers rely on <strong>Finite Element Analysis (FEA)</strong>, liquid-metal stretchable strain sensors, and machine learning to track and control soft shapes accurately.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-soft-robotics"></div>
+        </section>
+
+        <section id="swarm-robotics">
+            <div class="content-header">
+                <h1>⓮ Swarm Robotics: Power in Numbers</h1>
+                <p>How dozens or thousands of simple robots collaborate like ants and bees to solve huge challenges.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-bug"></i> The Ant Colony Analogy</div>
+                    <p>
+                        No single ant holds a master map or shouts commands over a megaphone.<br>
+                        Yet by following simple local rules and signaling nearby neighbors, an entire colony builds bridges, finds the shortest food trail, and repairs its nest.<br>
+                        <strong>Swarm Robotics</strong> brings this unstoppable teamwork to fleets of autonomous robots!
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Decentralized Control - No Single Boss</h3>
+                <p>
+                    The secret to swarm intelligence is <span class="highlight-term">Decentralized Control</span>—spreading decision-making across every robot instead of relying on one fragile master computer:
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-server" style="color:#86D1D1; margin-right: 8px;"></i>Centralized Control</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            One central server commands every robot. Easy to plan, but creates a <strong>single point of failure</strong>—if the server crashes, the whole fleet freezes.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 240px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-project-diagram" style="color:#FFFB03; margin-right: 8px;"></i>Decentralized Swarm Control</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Each robot senses its surroundings and coordinates with nearby peers. If 5 robots break down, the remaining swarm seamlessly fills the gap (<strong>Fault Tolerance</strong>).
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Multi-Robot Collaboration</h3>
+                <p>
+                    Complex group intelligence—called <span class="highlight-term">Emergent Behavior</span>—arises naturally from three simple local steps repeated across the swarm:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 25px 0; justify-content: center; align-items: stretch; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-broadcast-tower" style="font-size: 2rem; color: #86D1D1; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">1. LOCAL SENSING</strong><br>
+                        <span style="font-size: 0.9rem;">Each bot tracks its immediate environment and nearest teammates.</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center; border-color: #FFFB03;">
+                        <i class="fas fa-share-alt" style="font-size: 2rem; color: #FFFB03; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">2. PEER SIGNALING</strong><br>
+                        <span style="font-size: 0.9rem;">Robots share simple status cues ("Area cleared" or "Need help lifting").</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-users" style="font-size: 2rem; color: #2C9999; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">3. TEAMWORK</strong><br>
+                        <span style="font-size: 0.9rem;">Together the group maps huge spaces or moves heavy loads smoothly.</span>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Real-World Uses (Logistics &amp; Disaster Rescue)</h3>
+                <p>
+                    Swarms shine wherever tasks cover huge areas or carry high risk for humans:
+                </p>
+
+                <table style="width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: 10px;">
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-boxes" style="color:#FFFB03; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">Smart Warehouses &amp; Logistics</strong><br>
+                            <span style="font-size: 0.9rem;">Hundreds of mobile fulfillment robots zip across warehouse floors, dynamically rerouting around each other to deliver shelves to human packers in seconds.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-first-aid" style="color:#86D1D1; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">Disaster Search &amp; Rescue</strong><br>
+                            <span style="font-size: 0.9rem;">Swarms of low-cost micro-drones or crawling bots spread rapidly through collapsed buildings or wildfire zones to locate survivors and relay live maps.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-seedling" style="color:#2C9999; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">Precision Agriculture &amp; Drone Shows</strong><br>
+                            <span style="font-size: 0.9rem;">Small field swarms inspect crop health row by row without compacting soil, while aerial swarms paint synchronized 3D art across the night sky.</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-route" style="color: #FFFB03;"></i> Fun Fact: Digital Ant Trails!</strong><br>
+                    Inspired by ants leaving chemical scents to mark short food paths, computer scientists created <strong>Ant Colony Optimization (ACO)</strong>. Robot swarms use virtual "pheromones" in shared maps to automatically discover faster routes and dissolve traffic jams!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-sitemap"></i> Swarm Robotics: Technical Deep Dive</h4>
+                <div class="accordion" id="swAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#swC1">Emergent Behavior &amp; Boids Flocking Rules</button></h2>
+                        <div id="swC1" class="accordion-collapse collapse" data-bs-parent="#swAccordion">
+                            <div class="accordion-body">
+                                <p>Craig Reynolds' classic <strong>Boids</strong> model proves that lifelike flocking needs just three local rules per robot: <strong>Separation</strong> (avoid crowding), <strong>Alignment</strong> (match neighbor heading), and <strong>Cohesion</strong> (steer toward local group center).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#swC2">Scalability, Fault Tolerance &amp; Mesh Networks</button></h2>
+                        <div id="swC2" class="accordion-collapse collapse" data-bs-parent="#swAccordion">
+                            <div class="accordion-body">
+                                <p>True swarms scale from 10 to 10,000 units without rewriting code. Robots communicate via peer-to-peer <strong>Mesh Networks</strong> (such as Ultra-Wideband or Wi-Fi Direct), keeping coordination alive even when internet or GPS infrastructure is destroyed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-swarm-robotics"></div>
+        </section>
+
+        <section id="careers">
+            <div class="content-header">
+                <h1>⓯ Careers in Robotics: Your Future in the Field</h1>
+                <p>Explore the core roles behind real robots, how to build a standout portfolio, and where the industry is heading.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-film"></i> The Film Crew Analogy</div>
+                    <p>
+                        No single person shoots, directs, scores, and edits a blockbuster movie alone—it takes a diverse crew of specialists.<br>
+                        Building a robot is the exact same team sport: whether you love designing physical parts, wiring circuits, writing AI code, or managing products, <strong>there is a place for you in robotics!</strong>
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Core Robotics Career Paths</h3>
+                <p>
+                    Most robotics teams revolve around three foundational <span class="highlight-term">Engineering Disciplines</span> working side by side:
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-cogs" style="color:#86D1D1; margin-right: 8px;"></i>Mechanical Engineer</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Designs the robot's skeleton, joints, gearboxes, and 3D CAD assemblies—balancing strength, weight, and thermal cooling.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-microchip" style="color:#2C9999; margin-right: 8px;"></i>Electrical / Embedded</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Creates custom PCBs, battery safety systems, sensor wiring, and low-level C/C++ firmware that talks directly to hardware.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 210px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-code" style="color:#FFFB03; margin-right: 8px;"></i>Software &amp; AI Engineer</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Builds ROS 2 architectures, SLAM navigation, computer vision, and Embodied AI / reinforcement learning policies in Python &amp; C++.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Beginner Portfolio Tips</h3>
+                <p>
+                    In robotics hiring, <strong>showing what you built</strong> often speaks louder than grades alone. Follow these proven <span class="highlight-term">Portfolio Habits</span>:
+                </p>
+
+                <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid #2C9999; border-radius: 12px; padding: 20px; margin-top: 15px;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 12px;">
+                            <i class="fab fa-github" style="color:#FFFB03; width:25px;"></i>
+                            <strong>Publish Clean Projects on GitHub:</strong> Share 2–3 well-documented projects (even Gazebo simulations!) with wiring diagrams, architecture notes, and clear README files.
+                        </li>
+                        <li style="margin-bottom: 12px;">
+                            <i class="fas fa-video" style="color:#86D1D1; width:25px;"></i>
+                            <strong>Record Short Demo Videos:</strong> A 30-second clip of your mini rover avoiding walls or your simulated arm grasping a cube immediately proves your skills to recruiters.
+                        </li>
+                        <li>
+                            <i class="fas fa-layer-group" style="color:#86D1D1; width:25px;"></i>
+                            <strong>Explain Failures &amp; Trade-offs:</strong> Engineers love hearing <em>why</em> a motor overheated or a PID loop oscillated—and how you systematically debugged and fixed it.
+                        </li>
+                    </ul>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Future Outlook &amp; Beyond Coding</h3>
+                <p>
+                    From humanoid factories and surgical assistants to autonomous farms and lunar rovers, robotics is entering a decade of massive growth. Beyond core R&amp;D, companies urgently hire <span class="highlight-term">Robotics Field Technicians</span>, <strong>Simulation Specialists</strong>, <strong>HRI Designers</strong>, and <strong>Robotics Product Managers</strong>—opening doors for people from every background.
+                </p>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-rocket" style="color: #FFFB03;"></i> Fun Fact: No PhD Required!</strong><br>
+                    While research scientists push frontier AI, some of the fastest-growing careers in robotics are hands-on <strong>Robotics Field Technicians &amp; Integration Engineers</strong> who deploy, calibrate, and maintain real robots in hospitals, warehouses, and factories—and you just completed your first major step right here!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-briefcase"></i> Careers in Robotics: Technical Deep Dive</h4>
+                <div class="accordion" id="crAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#crC1">Essential Tools &amp; Resume Keywords by Role</button></h2>
+                        <div id="crC1" class="accordion-collapse collapse" data-bs-parent="#crAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Mechanical:</strong> SolidWorks, Fusion, FEA, GD&amp;T, 3D printing.<br><strong>Electrical:</strong> KiCad/Altium PCB design, oscilloscopes, STM32/ESP32, CAN/I2C.<br><strong>Software/AI:</strong> Linux, C++/Python, ROS 2, Gazebo/Isaac Sim, OpenCV, PyTorch.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#crC2">Breaking Into Robotics from Non-Traditional Backgrounds</button></h2>
+                        <div id="crC2" class="accordion-collapse collapse" data-bs-parent="#crAccordion">
+                            <div class="accordion-body">
+                                <p>Join local makerspaces, enter competitions (such as FIRST, RoboCup, or Kaggle vision challenges), contribute documentation or bug fixes to open-source ROS 2 packages, and pair your domain strength (design, healthcare, logistics, or business) with foundational robotics literacy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-careers"></div>
+        </section>
 <section id="synergy" style="background: rgba(44, 153, 153, 0.03); border-top: 1px solid rgba(134, 209, 209, 0.2);">
     <div class="content-header" style="text-align: center; border-bottom: none; margin-bottom: 30px;">
         
@@ -2753,12 +3691,12 @@ Services: On-Demand Interaction
 <div style="margin-top: 50px; padding: 20px 20px 100px 20px; border-top: 1px solid #444; text-align: center;">
     <h3 style="color: #86D1D1; margin-bottom: 10px;">🎉 Final Assessment</h3>
     <p style="font-size: 1.1rem; color: #fff; margin-bottom: 30px;">
-        Answer all 28 inline quizzes perfectly to claim your Certificate of Completion.
+        Answer all 60 inline quizzes perfectly to claim your Certificate of Completion.
     </p>
 
     <div id="cert-area" style="background: rgba(0,0,0,0.4); border: 2px dashed #9b59b6; border-radius: 15px; padding: 30px; max-width: 600px; margin: 0 auto;">
         <p id="cert-status" style="color: #ccc; margin-bottom: 15px; font-weight: bold; font-size: 1.1rem;">
-            Quizzes Answered: 0 / 28
+            Quizzes Answered: 0 / 60
         </p>
         <div style="width: 100%; background: #222; border-radius: 10px; height: 12px; margin-bottom: 25px; overflow: hidden; border: 1px solid #444;">
             <div id="cert-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #86D1D1, #9b59b6); transition: width 0.4s ease;"></div>
@@ -2860,7 +3798,55 @@ const quizData = [
     { q: "What is a 'Cobot' designed to do?", a: "Work safely alongside humans", b: "Operate only inside locked cages", ans: "A" },
     { q: "Which sensor stops a cobot immediately upon gentle contact?", a: "Speaker", b: "Torque / Force Sensor", ans: "B" },
     { q: "What does HRI stand for in robotics?", a: "Human-Robot Interaction", b: "High-Resolution Image", ans: "A" },
-    { q: "Which standard defines safety guidelines for cobots?", a: "HTTP 404", b: "ISO/TS 15066", ans: "B" }
+    { q: "Which standard defines safety guidelines for cobots?", a: "HTTP 404", b: "ISO/TS 15066", ans: "B" },
+
+    // --- 🏆 8. Embodied AI & Humanoids 본문 퀴즈 (58~61) ---
+    { q: "What makes 'Physical AI' different from a chatbot?", a: "It has a body interacting with the real world", b: "It only works on paper", ans: "A" },
+    { q: "What does 'VLA' stand for in modern humanoid AI?", a: "Very Large Antenna", b: "Vision-Language-Action", ans: "B" },
+    { q: "What is 'Sim-to-Real' training?", a: "Training AI in simulation, then deploying on real robots", b: "Buying real parts at a store", ans: "A" },
+    { q: "Which physical challenge must a humanoid handle constantly?", a: "Font size", b: "Gravity & Balance", ans: "B" },
+
+    // --- 🏆 9. DIY Robotics Starter Guide 본문 퀴즈 (62~65) ---
+    { q: "Which board is best for learning basic circuits and motors?", a: "Arduino", b: "TV Remote", ans: "A" },
+    { q: "Which board is best for camera AI and ROS 2 projects?", a: "Simple Battery", b: "Raspberry Pi", ans: "B" },
+    { q: "Which beginner robot follows a black track on the floor?", a: "Line-Following Robot", b: "Submarine Drone", ans: "A" },
+    { q: "Which free browser tool lets you test Arduino circuits virtually?", a: "Calculator", b: "Tinkercad / Wokwi", ans: "B" },
+
+    // --- 🏆 10. Control Systems & PID 본문 퀴즈 (66~69) ---
+    { q: "What makes a Closed-Loop system different from Open-Loop?", a: "It uses sensor feedback to correct errors", b: "It never uses electricity", ans: "A" },
+    { q: "In PID control, which part predicts fast changes to prevent overshoot?", a: "Proportional (P)", b: "Derivative (D)", ans: "B" },
+    { q: "Which everyday device is a classic Open-Loop example?", a: "Simple timer toaster", b: "Self-balancing humanoid", ans: "A" },
+    { q: "What is the desired target value in a control loop called?", a: "Battery Pack", b: "Setpoint", ans: "B" },
+
+    // --- 🏆 11. Communication & IoT 본문 퀴즈 (70~73) ---
+    { q: "Which wired bus is noise-proof and widely used in cars and robot joints?", a: "CAN Bus", b: "HDMI", ans: "A" },
+    { q: "Which protocol links many sensors using just 2 shared wires (SDA/SCL)?", a: "Bluetooth", b: "I2C", ans: "B" },
+    { q: "Which wireless technology excels at ultra-low-latency outdoor robot control?", a: "5G Cellular", b: "Infrared Remote", ans: "A" },
+    { q: "What lets a fleet of robots share AI computing and learned skills?", a: "Mechanical Gears", b: "Cloud Robotics", ans: "B" },
+
+    // --- 🏆 12. Drones & Aerial Robotics 본문 퀴즈 (74~77) ---
+    { q: "What upward force keeps a quadcopter hovering against gravity?", a: "Thrust / Lift", b: "Friction", ans: "A" },
+    { q: "Why do quadcopters spin two propellers CW and two CCW?", a: "To make more noise", b: "To cancel twisting torque", ans: "B" },
+    { q: "What is the onboard brain that balances a drone's 4 motors?", a: "Flight Controller", b: "USB Hub", ans: "A" },
+    { q: "Which system helps an outdoor drone hold position and Return-to-Home?", a: "Speaker", b: "GPS", ans: "B" },
+
+    // --- 🏆 13. Soft Robotics & Bio-Inspiration 본문 퀴즈 (78~81) ---
+    { q: "What materials are soft robots mainly made from?", a: "Flexible silicone & elastomers", b: "Heavy cast iron", ans: "A" },
+    { q: "What is designing robots based on animals like octopuses called?", a: "Overclocking", b: "Bio-Inspiration", ans: "B" },
+    { q: "Why are pneumatic soft grippers great for handling fruits and eggs?", a: "They conform gently without crushing", b: "They heat up the food", ans: "A" },
+    { q: "What effect makes a coffee-ground balloon gripper stiffen under vacuum?", a: "Bluetooth Pairing", b: "Granular Jamming", ans: "B" },
+
+    // --- 🏆 14. Swarm Robotics 본문 퀴즈 (82~85) ---
+    { q: "Which natural groups inspired Swarm Robotics?", a: "Ant colonies & honeybee swarms", b: "Solitary polar bears", ans: "A" },
+    { q: "How do swarm robots coordinate without one central master server?", a: "Manual remote wires", b: "Decentralized Control", ans: "B" },
+    { q: "What advantage lets a swarm keep working even if several robots fail?", a: "Fault Tolerance", b: "Single Point of Failure", ans: "A" },
+    { q: "Where are robot swarms widely used in the real world?", a: "Only underwater submarines", b: "Logistics & Disaster Rescue", ans: "B" },
+
+    // --- 🏆 15. Careers in Robotics 본문 퀴즈 (86~89) ---
+    { q: "Which engineer designs a robot's skeleton, joints, and 3D CAD parts?", a: "Mechanical Engineer", b: "Audio Mixer", ans: "A" },
+    { q: "Which engineer focuses on PCBs, sensors, power boards, and firmware?", a: "Graphic Designer", b: "Electrical / Embedded Engineer", ans: "B" },
+    { q: "What makes a beginner robotics portfolio stand out most?", a: "Documented projects & demo videos", b: "Blank resume pages", ans: "A" },
+    { q: "Which fast-growing role deploys and maintains real robots without a PhD?", a: "Movie Critic", b: "Robotics Field Technician", ans: "B" }
 ];
 
 let currentQ = null;
@@ -3565,7 +4551,15 @@ function renderSectionQuizzes() {
         { id: 'inline-quiz-ai', title: 'AI & Vision', color: '#9b59b6', start: 34, end: 37 },
         { id: 'inline-quiz-ros', title: 'ROS 2', color: '#9b59b6', start: 40, end: 43 },
         { id: 'inline-quiz-navigation', title: 'Navigation & SLAM', color: '#9b59b6', start: 50, end: 53 },
-        { id: 'inline-quiz-safety', title: 'Safety & Ethics', color: '#9b59b6', start: 54, end: 57 }
+        { id: 'inline-quiz-safety', title: 'Safety & Ethics', color: '#9b59b6', start: 54, end: 57 },
+        { id: 'inline-quiz-embodied-ai', title: 'Embodied AI & Humanoids', color: '#9b59b6', start: 58, end: 61 },
+        { id: 'inline-quiz-diy-guide', title: 'DIY Robotics Starter Guide', color: '#9b59b6', start: 62, end: 65 },
+        { id: 'inline-quiz-control-systems', title: 'Control Systems & PID', color: '#9b59b6', start: 66, end: 69 },
+        { id: 'inline-quiz-communication', title: 'Communication & IoT', color: '#9b59b6', start: 70, end: 73 },
+        { id: 'inline-quiz-drones', title: 'Drones & Aerial Robotics', color: '#9b59b6', start: 74, end: 77 },
+        { id: 'inline-quiz-soft-robotics', title: 'Soft Robotics & Bio-Inspiration', color: '#9b59b6', start: 78, end: 81 },
+        { id: 'inline-quiz-swarm-robotics', title: 'Swarm Robotics', color: '#9b59b6', start: 82, end: 85 },
+        { id: 'inline-quiz-careers', title: 'Careers in Robotics', color: '#9b59b6', start: 86, end: 89 }
     ];
 
     sections.forEach(sec => {
@@ -3612,7 +4606,7 @@ window.checkInlineAns = function(btn, correctAns, selectedAns) {
     const quizCard = btn.closest('.quiz-card');
     const parent = btn.parentElement;
 
-    // 이미 28문제를 모두 맞춰서 시험이 끝난 상태면 클릭 방지
+    // 이미 60문제를 모두 맞춰서 시험이 끝난 상태면 클릭 방지
     if(quizCard && quizCard.dataset.solved === "true") return;
 
     // 1. 기존 버튼 색상 초기화 (초기 상태로 되돌림)
@@ -3654,9 +4648,9 @@ window.updateCertUI = function() {
     const status = document.getElementById('cert-status');
     const btn = document.getElementById('claim-cert-btn');
 
-    if(bar) bar.style.width = (window.correctInline / 28 * 100) + '%';
+    if(bar) bar.style.width = (window.correctInline / 60 * 100) + '%';
 
-    if(window.correctInline === 28) {
+    if(window.correctInline === 60) {
         status.innerHTML = '<span style="color:#9b59b6; font-size: 1.2rem;"><i class="fas fa-check-circle"></i> Perfect! You have mastered Robotics 101.</span>';
         btn.style.background = '#FFFB03';
         btn.style.color = '#000';
@@ -3666,12 +4660,12 @@ window.updateCertUI = function() {
         btn.style.border = 'none';
         btn.onclick = claimCertificate;
         
-        // 진짜 28문제를 완벽하게 다 맞추었을 때만 모든 문제를 잠금 처리
+        // 진짜 60문제를 완벽하게 다 맞추었을 때만 모든 문제를 잠금 처리
         document.querySelectorAll('.quiz-card').forEach(card => {
             card.dataset.solved = "true";
         });
     } else {
-        status.innerHTML = `<span style="color:#9b59b6; font-size: 1.1rem;">Quizzes Completed: ${window.correctInline} / 28</span>`;
+        status.innerHTML = `<span style="color:#9b59b6; font-size: 1.1rem;">Quizzes Completed: ${window.correctInline} / 60</span>`;
         btn.innerHTML = '<i class="fas fa-search"></i> Find Unanswered Quiz';
         btn.style.cursor = 'pointer';
         btn.style.background = 'transparent';
@@ -3878,7 +4872,7 @@ document.addEventListener('DOMContentLoaded', renderSectionQuizzes);
             
             <div id="final-name-display" class="cert-name-display"></div>
             
-            <div class="cert-text">has successfully mastered the foundational concepts of Robotics 101, including Mechanics, Electronics, Programming, AI Vision, ROS 2, Navigation &amp; SLAM, and Safety &amp; Ethics.</div>
+            <div class="cert-text">has successfully mastered all 15 core modules of Robotics 101—spanning Hardware &amp; Control (Mechanics, Electronics, PID, Soft Robotics), Intelligence &amp; Autonomy (Programming, AI Vision, ROS 2, SLAM, Embodied AI, Drones, Swarm Robotics), and Real-World Engineering (Communication, Safety &amp; Ethics, DIY Projects, and Careers).</div>
             
             <!-- [수정 전] 라벨이 밑줄 아래에 있던 기존 레이아웃을 지우고 아래 코드로 교체하세요 -->
 <div class="cert-footer-layout">
