@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-27",
+    "slot": "2026-12-27-12",
+    "slotLabel": "12:00 KST",
+    "model": "Mammotion Luba & Yuka",
+    "category": "farm",
+    "company": "Mammotion",
+    "country": "cn",
+    "url": "https://mammotion.com",
+    "description": "Mammotion designs advanced perimeter-wire-free robotic lawn mowers and outdoor property maintenance robots that navigate using RTK-GPS and AI vision.",
+    "extraDesc": "Their all-wheel-drive mowers handle complex terrains and steep slopes with ease.",
+    "highlights": [],
+    "image": "image/daily/2026-12-27-12.jpg"
+  },
+  {
+    "date": "2026-12-27",
     "slot": "2026-12-27-09",
     "slotLabel": "09:00 KST",
     "model": "Luba and Yuka Series",
