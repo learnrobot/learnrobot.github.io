@@ -629,7 +629,7 @@ aside::-webkit-scrollbar-thumb:hover {
             border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px;
             padding: 6px 8px; background: rgba(255, 255, 255, 0.03);
             transition: border-color 0.3s;
-            max-height: calc(100% - 282px);
+            max-height: calc(100% - 318px);
             min-height: 120px;
             overflow-y: auto;
             flex-shrink: 1;
@@ -666,6 +666,117 @@ aside::-webkit-scrollbar-thumb:hover {
             cursor: pointer; border-radius: 6px; transition: all 0.2s;
         }
         .category-btn:hover { color: #FFFB03 !important; background: rgba(255, 251, 3, 0.05); font-weight: 700; }
+
+        /* [신규] 사이드바 1줄 컴팩트 찾기(검색) 박스 스타일 */
+        .sidebar-search-box {
+            flex-shrink: 0;
+            height: 32px;
+            border: 1px solid rgba(44, 153, 153, 0.4);
+            border-radius: 8px;
+            padding: 0 7px;
+            background: rgba(0, 0, 0, 0.38);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .sidebar-search-box:focus-within {
+            border-color: #FFFB03;
+            box-shadow: 0 0 10px rgba(255, 251, 3, 0.2);
+        }
+        .sidebar-search-icon {
+            color: #2C9999;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+        .sidebar-search-box.has-query .sidebar-search-icon {
+            display: none;
+        }
+        #r101-search-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.8rem;
+        }
+        #r101-search-input::placeholder {
+            color: #888;
+        }
+        .sidebar-search-controls {
+            display: none;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        .sidebar-search-box.has-query .sidebar-search-controls {
+            display: flex;
+        }
+        #r101-search-count {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #FFFB03;
+            white-space: nowrap;
+            margin-right: 2px;
+        }
+        .sidebar-search-nav-btn {
+            background: rgba(44, 153, 153, 0.15);
+            border: 1px solid rgba(44, 153, 153, 0.4);
+            color: #86D1D1;
+            border-radius: 4px;
+            width: 19px;
+            height: 19px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.65rem;
+            padding: 0;
+            transition: all 0.2s;
+        }
+        .sidebar-search-nav-btn:hover:not(:disabled) {
+            border-color: #FFFB03;
+            color: #FFFB03;
+            background: rgba(255, 251, 3, 0.12);
+        }
+        .sidebar-search-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        #r101-search-clear {
+            background: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            width: 16px;
+            height: 19px;
+            padding: 0;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        #r101-search-clear:hover {
+            color: #FFFB03;
+        }
+        /* 오른쪽 본문 검색어 하이라이트 스타일 */
+        mark.r101-search-hit {
+            background: rgba(44, 153, 153, 0.5);
+            color: #ffffff;
+            border-radius: 3px;
+            padding: 0 2px;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+        mark.r101-search-hit.active-hit {
+            background: #FFFB03;
+            color: #111111;
+            font-weight: 700;
+            box-shadow: 0 0 10px rgba(255, 251, 3, 0.85);
+        }
         
         /* 페이지 이동 링크 버튼 스타일 (네모 박스 형태) */
         .nav-link-btn {
@@ -875,7 +986,7 @@ font-family: 'Chakra Petch', sans-serif !important;
     }
 
     .category-group {
-        max-height: calc(100% - 335px);
+        max-height: calc(100% - 370px);
     }
 
     /* 4. 본문 상단 배너(로봇 배너 + 뉴스) 세로 나열 */
@@ -1796,6 +1907,23 @@ body {
     <button class="category-btn cat-topic" onclick="scrollToId('careers')">
         <span class="num-badge">⓯&nbsp;</span> Careers in Robotics
     </button>
+</div>
+
+<div class="sidebar-search-box" id="r101-search-box" role="search" aria-label="Search Robotics 101 topics">
+    <i class="fas fa-search sidebar-search-icon"></i>
+    <input type="text" id="r101-search-input" placeholder="Search topics..." autocomplete="off" />
+    <div class="sidebar-search-controls">
+        <span id="r101-search-count">0/0</span>
+        <button type="button" id="r101-search-prev" class="sidebar-search-nav-btn" title="Previous match (Shift+Enter)" aria-label="Previous match" disabled>
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <button type="button" id="r101-search-next" class="sidebar-search-nav-btn" title="Next match (Enter)" aria-label="Next match" disabled>
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <button type="button" id="r101-search-clear" title="Clear search (Esc)" aria-label="Clear search">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
 </div>
 
 
@@ -4930,6 +5058,181 @@ document.addEventListener('DOMContentLoaded', renderSectionQuizzes);
             `;
         }
     });
+</script>
+<script>
+    (function() {
+        const searchBox = document.getElementById('r101-search-box');
+        const inputEl = document.getElementById('r101-search-input');
+        const clearBtn = document.getElementById('r101-search-clear');
+        const countEl = document.getElementById('r101-search-count');
+        const prevBtn = document.getElementById('r101-search-prev');
+        const nextBtn = document.getElementById('r101-search-next');
+        const mainArea = document.getElementById('main-scroll-area');
+
+        if (!inputEl || !mainArea) return;
+
+        let matches = [];
+        let currentIndex = -1;
+        let lastQuery = '';
+        let debounceTimer = null;
+
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function clearHighlights() {
+            const marks = mainArea.querySelectorAll('mark.r101-search-hit');
+            const parents = new Set();
+            marks.forEach(mark => {
+                const parent = mark.parentNode;
+                if (parent) {
+                    parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                    parents.add(parent);
+                }
+            });
+            parents.forEach(p => p.normalize());
+            matches = [];
+            currentIndex = -1;
+        }
+
+        function focusMatch(idx) {
+            if (matches.length === 0) return;
+            currentIndex = ((idx % matches.length) + matches.length) % matches.length;
+
+            matches.forEach(m => m.classList.remove('active-hit'));
+            const target = matches[currentIndex];
+            target.classList.add('active-hit');
+
+            countEl.textContent = `${currentIndex + 1}/${matches.length}`;
+            countEl.style.color = '#FFFB03';
+
+            const collapseEl = target.closest('.accordion-collapse');
+            if (collapseEl && !collapseEl.classList.contains('show')) {
+                if (window.bootstrap && bootstrap.Collapse) {
+                    bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+                } else {
+                    collapseEl.classList.add('show');
+                }
+                setTimeout(() => {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 220);
+            } else {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function runSearch(rawQuery) {
+            clearHighlights();
+            const query = rawQuery.trim();
+            lastQuery = query;
+
+            if (searchBox) searchBox.classList.toggle('has-query', rawQuery.length > 0);
+
+            if (!query) {
+                countEl.textContent = '0/0';
+                countEl.style.color = '#86D1D1';
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                return;
+            }
+
+            const regex = new RegExp(escapeRegExp(query), 'gi');
+            const sections = mainArea.querySelectorAll('section');
+            const textNodes = [];
+
+            sections.forEach(sec => {
+                const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+                    acceptNode: function(node) {
+                        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                        const parent = node.parentElement;
+                        if (!parent) return NodeFilter.FILTER_REJECT;
+                        if (parent.closest('style, script, noscript, input, textarea, .quiz-card button')) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                });
+                let currentNode;
+                while ((currentNode = walker.nextNode())) {
+                    if (regex.test(currentNode.nodeValue)) {
+                        textNodes.push(currentNode);
+                    }
+                    regex.lastIndex = 0;
+                }
+            });
+
+            textNodes.forEach(node => {
+                const text = node.nodeValue;
+                const frag = document.createDocumentFragment();
+                let lastPos = 0;
+                let m;
+                regex.lastIndex = 0;
+
+                while ((m = regex.exec(text)) !== null) {
+                    if (m.index > lastPos) {
+                        frag.appendChild(document.createTextNode(text.slice(lastPos, m.index)));
+                    }
+                    const mark = document.createElement('mark');
+                    mark.className = 'r101-search-hit';
+                    mark.textContent = m[0];
+                    frag.appendChild(mark);
+                    matches.push(mark);
+                    lastPos = regex.lastIndex;
+                }
+
+                if (lastPos < text.length) {
+                    frag.appendChild(document.createTextNode(text.slice(lastPos)));
+                }
+                if (node.parentNode) {
+                    node.parentNode.replaceChild(frag, node);
+                }
+            });
+
+            if (matches.length === 0) {
+                countEl.textContent = '0/0';
+                countEl.style.color = '#ff6b6b';
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+                nextBtn.disabled = false;
+                focusMatch(0);
+            }
+        }
+
+        inputEl.addEventListener('input', () => {
+            if (searchBox) searchBox.classList.toggle('has-query', inputEl.value.length > 0);
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                runSearch(inputEl.value);
+            }, 180);
+        });
+
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (inputEl.value.trim() !== lastQuery) {
+                    clearTimeout(debounceTimer);
+                    runSearch(inputEl.value);
+                } else if (matches.length > 0) {
+                    focusMatch(currentIndex + (e.shiftKey ? -1 : 1));
+                }
+            } else if (e.key === 'Escape') {
+                inputEl.value = '';
+                clearTimeout(debounceTimer);
+                runSearch('');
+            }
+        });
+
+        prevBtn.addEventListener('click', () => focusMatch(currentIndex - 1));
+        nextBtn.addEventListener('click', () => focusMatch(currentIndex + 1));
+        clearBtn.addEventListener('click', () => {
+            inputEl.value = '';
+            clearTimeout(debounceTimer);
+            runSearch('');
+            inputEl.focus();
+        });
+    })();
 </script>
 <script src="common-header.js"></script>
 </body>
