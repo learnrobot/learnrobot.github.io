@@ -629,6 +629,25 @@ aside::-webkit-scrollbar-thumb:hover {
             border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px;
             padding: 10px; background: rgba(255, 255, 255, 0.03);
             transition: border-color 0.3s;
+            max-height: calc(100% - 290px);
+            min-height: 120px;
+            overflow-y: auto;
+            flex-shrink: 1;
+            scrollbar-width: thin;
+            scrollbar-color: #333 transparent;
+        }
+        .category-group::-webkit-scrollbar {
+            width: 5px;
+        }
+        .category-group::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .category-group::-webkit-scrollbar-thumb {
+            background-color: #333;
+            border-radius: 3px;
+        }
+        .category-group::-webkit-scrollbar-thumb:hover {
+            background-color: #2C9999;
         }
         .category-group:hover { border-color: rgba(255, 251, 3, 0.5); }
 
@@ -852,6 +871,10 @@ font-family: 'Chakra Petch', sans-serif !important;
 
     .sidebar-close {
         display: block !important; /* 사이드바 내부 닫기 버튼 표시 */
+    }
+
+    .category-group {
+        max-height: calc(100% - 335px);
     }
 
     /* 4. 본문 상단 배너(로봇 배너 + 뉴스) 세로 나열 */
@@ -1524,6 +1547,7 @@ body {
             gap: 8px;
             margin-top: auto;
             width: 100%;
+            flex-shrink: 0;
         }
 
         .door-handle-btn {
@@ -1730,6 +1754,14 @@ body {
     
     <button class="category-btn cat-topic" onclick="scrollToId('ros')">
         <span class="num-badge">❺&nbsp;</span> ROS 2
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('navigation')">
+        <span class="num-badge">❻&nbsp;</span> Navigation &amp; SLAM
+    </button>
+
+    <button class="category-btn cat-topic" onclick="scrollToId('safety')">
+        <span class="num-badge">❼&nbsp;</span> Safety &amp; Ethics
     </button>
 </div>
 
@@ -2446,6 +2478,242 @@ Services: On-Demand Interaction
             </div>
 			<div id="inline-quiz-ros"></div>
         </section>
+
+        <section id="navigation">
+            <div class="content-header">
+                <h1>❻ Navigation &amp; SLAM: Finding the Way</h1>
+                <p>How autonomous robots build maps, pinpoint their location, and reach destinations without crashing.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-compass"></i> The Dark Room Analogy</div>
+                    <p>
+                        Imagine walking into an unfamiliar dark room with only a flashlight.<br>
+                        As you shine the light around, you remember where the table and walls are (<strong>Mapping</strong>), while using those landmarks to figure out where you are standing (<strong>Localization</strong>).<br>
+                        Autonomous robots do both at the exact same time to explore the world!
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. SLAM - Simultaneous Localization and Mapping</h3>
+                <p>
+                    <span class="highlight-term">SLAM</span> stands for <strong>Simultaneous Localization and Mapping</strong>. It solves a classic chicken-and-egg problem: to find where you are, you need a map; to draw an accurate map, you need to know where you are. SLAM uses sensor data and math to continuously update both together.
+                </p>
+
+                <div style="display: flex; gap: 15px; margin: 25px 0; justify-content: center; align-items: stretch; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-broadcast-tower" style="font-size: 2rem; color: #86D1D1; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">1. SCAN</strong><br>
+                        <span style="font-size: 0.9rem;">LiDAR or cameras capture surrounding walls and shapes.</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center; border-color: #FFFB03;">
+                        <i class="fas fa-crosshairs" style="font-size: 2rem; color: #FFFB03; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">2. MATCH</strong><br>
+                        <span style="font-size: 0.9rem;">Compare new scans with known landmarks to track motion.</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-right" style="color:#555;"></i></div>
+                    <div class="step-box" style="flex: 1; min-width: 190px; text-align: center;">
+                        <i class="fas fa-map-marked-alt" style="font-size: 2rem; color: #2C9999; margin-bottom: 10px;"></i><br>
+                        <strong style="color:#fff;">3. UPDATE MAP</strong><br>
+                        <span style="font-size: 0.9rem;">Expand the 2D/3D map and lock in the robot's exact pose.</span>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Path Planning - Choosing the Best Route</h3>
+                <p>
+                    Once a robot has a map, it needs to decide how to travel from point A to point B. Modern navigation stacks split this job into two cooperating <span class="highlight-term">Planners</span>:
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-route" style="color:#FFFB03; margin-right: 8px;"></i>① Global Planner (The Big Picture)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Works like Google Maps. Using algorithms such as <strong>A* (A-Star)</strong> or <strong>Dijkstra</strong>, it calculates the shortest, safest overall route from start to goal on the full map.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-directions" style="color:#86D1D1; margin-right: 8px;"></i>② Local Planner (Real-Time Steering)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Works like a driver's reflexes. It adjusts wheel speed and steering several times per second to stay on the path while smoothly curving around sudden obstacles.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Obstacle Avoidance - Dodging the Unexpected</h3>
+                <p>
+                    Real environments are never static—people walk across hallways, chairs move, and boxes appear out of nowhere. <span class="highlight-term">Obstacle Avoidance</span> creates invisible safety bubbles around detected objects so the robot slows down, reroutes, or stops safely.
+                </p>
+
+                <div style="background: rgba(44, 153, 153, 0.08); border: 1px solid rgba(44, 153, 153, 0.4); border-radius: 12px; padding: 20px; margin: 20px 0;">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 220px;">
+                            <strong style="color: #86D1D1; font-size: 1.05rem;"><i class="fas fa-cube" style="margin-right: 6px;"></i>Static Obstacles</strong>
+                            <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                                Fixed structures like walls, pillars, and shelves that are permanently recorded on the map.
+                            </p>
+                        </div>
+                        <div style="flex: 1; min-width: 220px;">
+                            <strong style="color: #FFFB03; font-size: 1.05rem;"><i class="fas fa-walking" style="margin-right: 6px;"></i>Dynamic Obstacles</strong>
+                            <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 0; color: #ccc;">
+                                Moving humans, pets, or forklifts tracked in real time so the robot can predict motion and give way safely.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-space-shuttle" style="color: #FFFB03;"></i> Fun Fact: Autonomous Driving on Mars</strong><br>
+                    Radio signals between Earth and Mars take up to 20 minutes one way! NASA's <strong>Perseverance</strong> rover uses an onboard system called <strong>AutoNav</strong> to build 3D maps of rocks and choose its own path across the Martian surface without waiting for human drivers.
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-map"></i> Navigation &amp; SLAM: Technical Deep Dive</h4>
+                <div class="accordion" id="nAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nC1">LiDAR SLAM vs. Visual SLAM (V-SLAM)</button></h2>
+                        <div id="nC1" class="accordion-collapse collapse" data-bs-parent="#nAccordion">
+                            <div class="accordion-body">
+                                <p><strong>LiDAR SLAM</strong> measures exact distances with laser pulses, delivering high precision even in complete darkness. <strong>Visual SLAM (V-SLAM)</strong> relies on affordable cameras and feature tracking, capturing rich visual details while requiring stronger lighting and compute power.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nC2">A* Algorithm &amp; Costmaps</button></h2>
+                        <div id="nC2" class="accordion-collapse collapse" data-bs-parent="#nAccordion">
+                            <div class="accordion-body">
+                                <p>Robots divide spaces into grid cells called a <strong>Costmap</strong>, where walls and nearby safety margins have high traversal costs. The <strong>A* (A-Star)</strong> search algorithm combines traveled distance with a goal-distance heuristic to rapidly compute the lowest-cost path.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-navigation"></div>
+        </section>
+
+        <section id="safety">
+            <div class="content-header">
+                <h1>❼ Safety &amp; Ethics: Living &amp; Working Together</h1>
+                <p>Designing robots that protect human bodies, earn trust, and act responsibly in society.</p>
+            </div>
+
+            <div class="article-content">
+                <div class="analogy-box">
+                    <div class="analogy-title"><i class="fas fa-hands-helping"></i> The Kitchen Partner Analogy</div>
+                    <p>
+                        Think about cooking side by side with a friend in a busy kitchen.<br>
+                        You watch where their hands are, slow down when carrying a hot pan, and call out "Behind you!" so nobody gets hurt.<br>
+                        <strong>Robot Safety &amp; Ethics</strong> teaches machines the same awareness, physical gentleness, and trustworthy rules when sharing space with humans.
+                    </p>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">1. Cobots - Collaborative Robots</h3>
+                <p>
+                    For decades, heavy factory robots had to be locked inside steel safety cages because a single collision could be fatal. Today, <span class="highlight-term">Cobots</span> (Collaborative Robots) are engineered from the ground up to work safely right next to people.
+                </p>
+
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <div class="step-box" style="flex: 1; min-width: 240px;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-shield-alt" style="color:#86D1D1; margin-right: 8px;"></i>Traditional Industrial Robot</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Built for maximum speed and heavy payloads. Operates behind safety fences and stops completely if a human opens the gate.
+                        </p>
+                    </div>
+                    <div class="step-box" style="flex: 1; min-width: 240px; border-color: #FFFB03;">
+                        <strong style="color:#fff; font-size: 1.1rem;"><i class="fas fa-handshake" style="color:#FFFB03; margin-right: 8px;"></i>Cobot (Collaborative Robot)</strong>
+                        <p style="font-size: 0.9rem; margin-top: 8px; margin-bottom: 0;">
+                            Features lightweight rounded edges, padded joints, and power/force limits so it can hand tools directly to humans without cages.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">2. Safety Sensors - Built-in Reflexes</h3>
+                <p>
+                    Safe robots never rely on software alone—they combine multiple layers of <span class="highlight-term">Safety Hardware</span> so they react in milliseconds if a person gets too close.
+                </p>
+
+                <table style="width: 100%; border-collapse: separate; border-spacing: 0 10px; margin-top: 10px;">
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-hand-paper" style="color:#FFFB03; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">Torque &amp; Force Sensors</strong><br>
+                            <span style="font-size: 0.9rem;">Built inside every cobot joint. The moment the arm feels an unexpected gentle tap—even a light brush against a human shoulder—it halts instantly.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-satellite-dish" style="color:#86D1D1; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">Safety Laser Scanners &amp; Light Curtains</strong><br>
+                            <span style="font-size: 0.9rem;">Create invisible warning and stop zones around the robot. Entering the outer zone slows the robot down; entering the inner zone triggers a full protective stop.</span>
+                        </td>
+                    </tr>
+                    <tr style="background: #252525;">
+                        <td style="padding: 15px; border-radius: 8px 0 0 8px; width: 55px; text-align: center;">
+                            <i class="fas fa-power-off" style="color:#ff5555; font-size: 1.5rem;"></i>
+                        </td>
+                        <td style="padding: 15px; border-radius: 0 8px 8px 0;">
+                            <strong style="color:#fff;">Emergency Stop (E-Stop) &amp; Fail-Safe Brakes</strong><br>
+                            <span style="font-size: 0.9rem;">Physical red cut-off buttons and mechanical brakes that lock heavy joints in place if power ever fails, preventing arms from collapsing.</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="color: #FFFB03; margin-top: 40px;">3. Human-Robot Interaction (HRI) &amp; Ethics</h3>
+                <p>
+                    <span class="highlight-term">HRI (Human-Robot Interaction)</span> studies how people and robots communicate comfortably and predictably—using LED status lights, clear voice cues, and natural body language so humans always know what the robot will do next.
+                </p>
+
+                <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid #2C9999; border-radius: 12px; padding: 20px; margin-top: 15px;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 12px;">
+                            <i class="fas fa-user-shield" style="color:#FFFB03; width:25px;"></i>
+                            <strong>Privacy &amp; Data Protection:</strong> Home and hospital robots carry cameras and microphones—data must be encrypted and strictly limited to the task.
+                        </li>
+                        <li style="margin-bottom: 12px;">
+                            <i class="fas fa-balance-scale-right" style="color:#86D1D1; width:25px;"></i>
+                            <strong>Fairness &amp; Accountability:</strong> AI models must be tested against bias, and humans—not machines—remain legally and ethically accountable for decisions.
+                        </li>
+                        <li>
+                            <i class="fas fa-comments" style="color:#86D1D1; width:25px;"></i>
+                            <strong>Transparent Intent:</strong> Clear visual signals (like turn indicators or expressive eyes) build trust and reduce anxiety around autonomous machines.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="fun-fact">
+                    <strong><i class="fas fa-book" style="color: #FFFB03;"></i> Fun Fact: Asimov's Three Laws of Robotics</strong><br>
+                    Sci-fi author <strong>Isaac Asimov</strong> coined the word "Robotics" in 1941 and wrote the famous <em>Three Laws of Robotics</em>—starting with Law #1: "A robot may not injure a human being." While fictional, they inspired generations of engineers to build real-world safety standards!
+                </div>
+            </div>
+
+            <div class="deep-dive-container">
+                <h4 class="deep-dive-title"><i class="fas fa-shield-alt"></i> Safety &amp; Ethics: Technical Deep Dive</h4>
+                <div class="accordion" id="sAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sC1">ISO 10218 &amp; ISO/TS 15066 Safety Standards</button></h2>
+                        <div id="sC1" class="accordion-collapse collapse" data-bs-parent="#sAccordion">
+                            <div class="accordion-body">
+                                <p><strong>ISO 10218</strong> defines core industrial robot safety requirements, while <strong>ISO/TS 15066</strong> specifically governs collaborative robots—setting exact biomechanical force and pressure limits for different parts of the human body during Speed &amp; Separation Monitoring or Power &amp; Force Limiting.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sC2">AI Ethics, Privacy &amp; Algorithmic Transparency</button></h2>
+                        <div id="sC2" class="accordion-collapse collapse" data-bs-parent="#sAccordion">
+                            <div class="accordion-body">
+                                <p>Ethical robotics frameworks (such as the IEEE Global Initiative and EU AI Act) emphasize <strong>explainability</strong>, <strong>human-in-the-loop oversight</strong>, and <strong>privacy-by-design</strong> (processing sensor data locally on-device rather than uploading raw video to the cloud).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="inline-quiz-safety"></div>
+        </section>
 <section id="synergy" style="background: rgba(44, 153, 153, 0.03); border-top: 1px solid rgba(134, 209, 209, 0.2);">
     <div class="content-header" style="text-align: center; border-bottom: none; margin-bottom: 30px;">
         
@@ -2485,12 +2753,12 @@ Services: On-Demand Interaction
 <div style="margin-top: 50px; padding: 20px 20px 100px 20px; border-top: 1px solid #444; text-align: center;">
     <h3 style="color: #86D1D1; margin-bottom: 10px;">🎉 Final Assessment</h3>
     <p style="font-size: 1.1rem; color: #fff; margin-bottom: 30px;">
-        Answer all 20 inline quizzes perfectly to claim your Certificate of Completion.
+        Answer all 28 inline quizzes perfectly to claim your Certificate of Completion.
     </p>
 
     <div id="cert-area" style="background: rgba(0,0,0,0.4); border: 2px dashed #9b59b6; border-radius: 15px; padding: 30px; max-width: 600px; margin: 0 auto;">
         <p id="cert-status" style="color: #ccc; margin-bottom: 15px; font-weight: bold; font-size: 1.1rem;">
-            Quizzes Answered: 0 / 20
+            Quizzes Answered: 0 / 28
         </p>
         <div style="width: 100%; background: #222; border-radius: 10px; height: 12px; margin-bottom: 25px; overflow: hidden; border: 1px solid #444;">
             <div id="cert-progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #86D1D1, #9b59b6); transition: width 0.4s ease;"></div>
@@ -2580,7 +2848,19 @@ const quizData = [
     { q: "What is a 'Cobot'?", a: "Collaborative Robot", b: "Cold Robot", ans: "A" },
     { q: "First industrial robot?", a: "Unimate", b: "Terminator", ans: "A" },
     { q: "Roomba is a...?", a: "Vacuum Robot", b: "Chef Robot", ans: "A" },
-    { q: "Sophia is a...?", a: "Humanoid", b: "Drone", ans: "A" }
+    { q: "Sophia is a...?", a: "Humanoid", b: "Drone", ans: "A" },
+
+    // --- 🏆 6. Navigation & SLAM 본문 퀴즈 (50~53) ---
+    { q: "What does SLAM stand for?", a: "Simultaneous Localization and Mapping", b: "Simple Laser Action Mode", ans: "A" },
+    { q: "Which planner calculates the overall route on a map?", a: "Motor Driver", b: "Global Planner", ans: "B" },
+    { q: "What helps a robot dodge a person stepping in front?", a: "Obstacle Avoidance", b: "Soldering", ans: "A" },
+    { q: "Which algorithm is commonly used to find the shortest path?", a: "HTML", b: "A* (A-Star)", ans: "B" },
+
+    // --- 🏆 7. Safety & Ethics 본문 퀴즈 (54~57) ---
+    { q: "What is a 'Cobot' designed to do?", a: "Work safely alongside humans", b: "Operate only inside locked cages", ans: "A" },
+    { q: "Which sensor stops a cobot immediately upon gentle contact?", a: "Speaker", b: "Torque / Force Sensor", ans: "B" },
+    { q: "What does HRI stand for in robotics?", a: "Human-Robot Interaction", b: "High-Resolution Image", ans: "A" },
+    { q: "Which standard defines safety guidelines for cobots?", a: "HTTP 404", b: "ISO/TS 15066", ans: "B" }
 ];
 
 let currentQ = null;
@@ -3283,7 +3563,9 @@ function renderSectionQuizzes() {
         { id: 'inline-quiz-electronics', title: 'Electronics', color: '#9b59b6', start: 20, end: 23 },
         { id: 'inline-quiz-programming', title: 'Programming', color: '#9b59b6', start: 30, end: 33 },
         { id: 'inline-quiz-ai', title: 'AI & Vision', color: '#9b59b6', start: 34, end: 37 },
-        { id: 'inline-quiz-ros', title: 'ROS 2', color: '#9b59b6', start: 40, end: 43 }
+        { id: 'inline-quiz-ros', title: 'ROS 2', color: '#9b59b6', start: 40, end: 43 },
+        { id: 'inline-quiz-navigation', title: 'Navigation & SLAM', color: '#9b59b6', start: 50, end: 53 },
+        { id: 'inline-quiz-safety', title: 'Safety & Ethics', color: '#9b59b6', start: 54, end: 57 }
     ];
 
     sections.forEach(sec => {
@@ -3330,7 +3612,7 @@ window.checkInlineAns = function(btn, correctAns, selectedAns) {
     const quizCard = btn.closest('.quiz-card');
     const parent = btn.parentElement;
 
-    // 이미 20문제를 모두 맞춰서 시험이 끝난 상태면 클릭 방지
+    // 이미 28문제를 모두 맞춰서 시험이 끝난 상태면 클릭 방지
     if(quizCard && quizCard.dataset.solved === "true") return;
 
     // 1. 기존 버튼 색상 초기화 (초기 상태로 되돌림)
@@ -3372,9 +3654,9 @@ window.updateCertUI = function() {
     const status = document.getElementById('cert-status');
     const btn = document.getElementById('claim-cert-btn');
 
-    if(bar) bar.style.width = (window.correctInline / 20 * 100) + '%';
+    if(bar) bar.style.width = (window.correctInline / 28 * 100) + '%';
 
-    if(window.correctInline === 20) {
+    if(window.correctInline === 28) {
         status.innerHTML = '<span style="color:#9b59b6; font-size: 1.2rem;"><i class="fas fa-check-circle"></i> Perfect! You have mastered Robotics 101.</span>';
         btn.style.background = '#FFFB03';
         btn.style.color = '#000';
@@ -3384,12 +3666,12 @@ window.updateCertUI = function() {
         btn.style.border = 'none';
         btn.onclick = claimCertificate;
         
-        // 진짜 20문제를 완벽하게 다 맞추었을 때만 모든 문제를 잠금 처리
+        // 진짜 28문제를 완벽하게 다 맞추었을 때만 모든 문제를 잠금 처리
         document.querySelectorAll('.quiz-card').forEach(card => {
             card.dataset.solved = "true";
         });
     } else {
-        status.innerHTML = `<span style="color:#9b59b6; font-size: 1.1rem;">Quizzes Completed: ${window.correctInline} / 20</span>`;
+        status.innerHTML = `<span style="color:#9b59b6; font-size: 1.1rem;">Quizzes Completed: ${window.correctInline} / 28</span>`;
         btn.innerHTML = '<i class="fas fa-search"></i> Find Unanswered Quiz';
         btn.style.cursor = 'pointer';
         btn.style.background = 'transparent';
@@ -3596,7 +3878,7 @@ document.addEventListener('DOMContentLoaded', renderSectionQuizzes);
             
             <div id="final-name-display" class="cert-name-display"></div>
             
-            <div class="cert-text">has successfully mastered the foundational concepts of Robotics 101, including Mechanics, Electronics, Programming, AI Vision, and ROS 2.</div>
+            <div class="cert-text">has successfully mastered the foundational concepts of Robotics 101, including Mechanics, Electronics, Programming, AI Vision, ROS 2, Navigation &amp; SLAM, and Safety &amp; Ethics.</div>
             
             <!-- [수정 전] 라벨이 밑줄 아래에 있던 기존 레이아웃을 지우고 아래 코드로 교체하세요 -->
 <div class="cert-footer-layout">
