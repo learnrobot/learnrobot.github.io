@@ -265,10 +265,11 @@ if (!CUSTOM_ROBOT && robots.some(r => r.slot === currentSlot)) {
         console.log(`🔍 [${attempt}/${maxAttempts}] 로봇 발굴 중...`);
         const candidate = await discoverRobotWithAI(usedList);
         console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
-		const candidate = await discoverRobotWithAI(usedList);
+		
         if (candidate.error === 'ERROR_NO_INFO') {
             throw new Error(`AI가 "${CUSTOM_ROBOT}"에 대한 정확한 정보를 찾지 못해 등록을 중단했습니다.`);
         }
+		console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
 
      let imgUrl = CUSTOM_IMAGE_URL;
         if (imgUrl) {
