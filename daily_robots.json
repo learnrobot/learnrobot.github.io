@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-27",
+    "slot": "2026-12-27-09",
+    "slotLabel": "09:00 KST",
+    "model": "Eilik",
+    "category": "home",
+    "company": "Living.ai",
+    "country": "cn",
+    "url": "https://living.ai/",
+    "description": "Eilik is a companion desktop robot designed to interact with users through expressive animations, touch sensors, and emotional responses in a home environment.",
+    "extraDesc": "It features dynamic micro-expressions and can connect with other Eilik units for social play.",
+    "highlights": [],
+    "image": "image/daily/2026-12-27-09.png"
+  },
+  {
     "date": "2026-12-23",
     "slot": "2026-12-23-09",
     "slotLabel": "09:00 KST",
@@ -10,7 +24,6 @@
     "url": "https://www.cosmo-robotics.com",
     "description": "Bambini Kids is a wearable overground walking exoskeleton designed specifically for pediatric rehabilitation. It helps children with cerebral palsy or mobility impairments practice natural walking patterns safely.",
     "extraDesc": "Developed by Cosmo Robotics, its lightweight and modular design adapts to a child's growth while supporting effective gait training in clinics and daily life.",
-  
     "image": "image/daily/2026-12-23-09.jpg"
   },
   {
