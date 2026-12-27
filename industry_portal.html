@@ -993,18 +993,24 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         .category-group {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3px 6px;
-            padding: 8px 6px !important;
-            margin-bottom: 6px !important;
+            gap: 1px 6px;
+            padding: 6px 6px !important;
+            margin-bottom: 5px !important;
+        }
+        .category-group:last-child {
+            margin-bottom: 0 !important;
         }
         .category-group .group-title {
             grid-column: 1 / -1;
-            margin-bottom: 5px !important;
+            padding-bottom: 3px !important;
+            margin-bottom: 4px !important;
             font-size: 1rem; /* 제목도 살짝 키움 */
         }
         .category-btn {
             font-size: 0.94rem !important; /* 기존 0.82rem -> 0.94rem 확대 */
-            padding: 3px 3px !important;
+            padding: 1px 3px !important;
+            line-height: 1.25 !important;
+            border-width: 1px !important;
             gap: 3px !important;
             letter-spacing: 0 !important;
         }
@@ -1303,12 +1309,12 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
 .sidebar-tabs {
     display: flex;
     gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .sidebar-tab-btn {
     flex: 1;
-    padding: 7px 0;
+    padding: 5px 0;
     background: rgba(30, 30, 30, 0.7);
     border: 1px solid rgba(44, 153, 153, 0.5);
     border-radius: 8px;
