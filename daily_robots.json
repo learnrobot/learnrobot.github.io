@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-28",
+    "slot": "2026-12-28-18",
+    "slotLabel": "18:00 KST",
+    "model": "HAL (Hybrid Assistive Limb)",
+    "category": "wearable",
+    "company": "Cyberdyne",
+    "country": "jp",
+    "url": "https://www.cyberdyne.jp/en/",
+    "description": "HAL is a wearable cyborg suit that assists and improves physical capabilities for people with motor impairments in medical and care settings.",
+    "extraDesc": "It detects faint bio-electric signals from the wearer's skin to initiate intended movement.",
+    "highlights": [],
+    "image": "image/daily/2026-12-28-18.png"
+  },
+  {
     "date": "2026-12-27",
     "slot": "2026-12-27-12",
     "slotLabel": "12:00 KST",
