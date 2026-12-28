@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<a href="/drive-abroad/" target="_blank" style="display:inline-block; padding:12px 24px; background:#FFFB03; color:#000; font-weight:bold; border-radius:8px; text-decoration:none;">
-  🚗 DriveAbroad
-</a>
     <title>LearnRobot - Global Robotics Portal, Humanoids & AI News</title>
 <meta name="description" content="Explore 300+ global robotics companies, humanoid robot specs, daily AI robotics news, and interactive learning guides." />
 <link rel="canonical" href="https://www.learnrobot.com/" />
@@ -149,6 +146,7 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6); /* 명판이 떠 있는 듯한 입체감 */
         
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s ease;
 }
 
@@ -216,6 +214,7 @@
 .btn-purple { --theme-color: #b052ff; }
 .btn-orange { --theme-color: #ff8c00; }
 .btn-yellow { --theme-color: #FFFB03; }
+.btn-pink   { --theme-color: #ff4d8d; }
 
 /* 양옆 공간에 나타나는 SVG 글자 폰트 강제 설정 (가독성 강화) */
 .svg-tech-title { 
@@ -283,6 +282,12 @@
             .svg-human-desc { font-size: 26px !important; }
             #info-head text, #info-arm text { transform: translateX(45px); }
             #info-body text, #info-leg text { transform: translateX(-45px); }
+            .button-group { gap: 12px; }
+            .door-handle-btn {
+                width: calc(50% - 10px);
+                max-width: 180px;
+                padding: 12px 0 15px 0;
+            }
         }
 @keyframes button-wave {
     0%, 100% { transform: translateY(0); }
@@ -296,6 +301,7 @@
 .door-handle-btn:nth-child(3) { animation-delay: 0.6s; }
 .door-handle-btn:nth-child(4) { animation-delay: 0.9s; }
 .door-handle-btn:nth-child(5) { animation-delay: 1.2s; }
+.door-handle-btn:nth-child(6) { animation-delay: 1.5s; }
 
 
 /* 마우스를 올렸을 때 애니메이션 멈춤 */
@@ -501,6 +507,9 @@
 	<div onclick="window.location.href='news.html'" class="door-handle-btn btn-blue">
         Latest News
     </div>
+    <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" class="door-handle-btn btn-pink">
+        DriveAbroad
+    </a>
  
 </div>
 <script>
