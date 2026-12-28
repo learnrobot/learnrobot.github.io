@@ -192,13 +192,15 @@
     transform: translateY(-3px);
 }
 
-.lr-email-wrap {
+.lr-email-wrap,
+.lr-drive-wrap {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.lr-email-tooltip {
+.lr-email-tooltip,
+.lr-drive-tooltip {
     position: absolute;
     top: 38px;
     right: 50%;
@@ -218,7 +220,8 @@
     z-index: 10010;
 }
 
-.lr-email-wrap:hover .lr-email-tooltip {
+.lr-email-wrap:hover .lr-email-tooltip,
+.lr-drive-wrap:hover .lr-drive-tooltip {
     opacity: 1;
     visibility: visible;
     transform: translateX(50%) translateY(0);
@@ -540,14 +543,16 @@ html, body {
         min-height: 0 !important;
     }
 }
-/* 햄버거 메뉴 안 이메일 툴팁 (아이콘 위쪽으로 표시) */
-.lr-drawer-sns .lr-email-tooltip {
+/* 햄버거 메뉴 안 이메일 & DriveAbroad 툴팁 (아이콘 위쪽으로 표시) */
+.lr-drawer-sns .lr-email-tooltip,
+.lr-drawer-sns .lr-drive-tooltip {
     top: auto;
     bottom: calc(100% + 10px);
     transform: translateX(50%) translateY(6px);
 }
 
 .lr-drawer-sns .lr-email-wrap:hover .lr-email-tooltip,
+.lr-drawer-sns .lr-drive-wrap:hover .lr-drive-tooltip,
 .lr-drawer-sns .lr-email-tooltip.copied {
     opacity: 1;
     visibility: visible;
