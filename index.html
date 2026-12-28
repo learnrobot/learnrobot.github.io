@@ -1,1687 +1,367 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BHWJFXWFDQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-BHWJFXWFDQ');
-</script>
-    <title>Meet the Robots: Humanoid & AI Robot Specs Directory | LearnRobot</title>
-<meta name="description" content="Compare specs, features, and official links of leading humanoid and service robots worldwide." />
-<link rel="canonical" href="https://www.learnrobot.com/" />
-    <link rel="icon" href="image/favicon.png?v=2" type="image/png">
-   
-
-    <!-- 기존 data.js 연동 -->
-    <script src="data.js"></script>
-
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2674022896970936" crossorigin="anonymous"></script>
-
-    <!-- Fonts & Icons -->
-    
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Exo+2:wght@600;700&family=Inter:wght@600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.2/css/flag-icons.min.css" />
-
-    <style>
-        :root {
-            --bg-dark: #0f1216;
-            --bg-card: rgba(26, 31, 38, 0.88);
-            --cyan: #2C9999;
-            --cyan-light: #86D1D1;
-            --yellow: #FFFB03;
-            --text-main: #f1f5f9;
-            --text-sub: #b8c4d0;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            background-color: var(--bg-dark);
-            /* 👇 기존 radial-gradient 대신 어두운 반투명 필터 + 배경 이미지 적용 */
-            background-image:
-                linear-gradient(rgba(15, 18, 22, 0.8), rgba(15, 18, 22, 0.8)),
-                url('image/3.future_world.png');
-            background-size: cover;       /* 화면을 꽉 채우되 비율 유지 */
-            background-position: center;  /* 이미지 중앙 정렬 */
-            background-repeat: no-repeat; /* 반복 방지 */
-            background-attachment: fixed; /* 스크롤해도 배경 고정 */
-            color: var(--text-main);
-            font-family: 'Chakra Petch', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* --- Header --- */
-        /* --- Tour 페이지와 동일한 상단 헤더 & 전광판 --- */
-        header {
-            background: rgba(20, 20, 20, 0.85);
-            backdrop-filter: blur(4px) saturate(120%);
-            -webkit-backdrop-filter: blur(4px) saturate(120%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            height: 100px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 1.5rem;
-            z-index: 9999;
-            gap: 20px;
-            flex-shrink: 0;
-            
-        }
-        .logo-link { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 15px; }
-        .logo-image { height: 60px; width: auto; object-fit: contain; border-radius: 50%; }
-
- .header-ad-box {
-            width: 728px;
-            height: 90px;
-            flex-shrink: 0; /* 좌우 버튼에 밀려 찌그러지지 않게 고정 */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            margin: 0 15px;
-        }
-
-        /* 우측 버튼 (Hall of Fame / 언어 / SNS) */
-        .auth-buttons { display: flex; gap: 15px; align-items: center; }
-        .lang-wrapper { position: relative; z-index: 1000; display: flex; gap: 10px; }
-        .lang-btn {
-            background: transparent;
-            border: 2px solid #2C9999;
-            color: #2C9999;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 0.9rem;
-        }
-        .lang-btn:hover, .lang-btn.active { border-color: #FFFB03; color: #FFFB03; box-shadow: 0 0 10px rgba(255, 251, 3, 0.3); }
-        .lang-dropdown {
-            display: none;
-            position: absolute;
-            top: 45px;
-            right: 0;
-            background: rgba(20, 20, 20, 0.95);
-            border: 1px solid #2C9999;
-            border-radius: 8px;
-            width: 160px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            overflow: hidden;
-            flex-direction: column;
-        }
-        .lang-dropdown.show { display: flex; animation: slideDown 0.3s ease; }
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        .lang-dropdown a {
-            padding: 10px 15px;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: background 0.2s;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .lang-dropdown a:hover { background: rgba(44, 153, 153, 0.2); color: #FFFB03; }
-        .lang-dropdown a:last-child { border-bottom: none; }
-
-        .sns-icons { display: flex; gap: 15px; align-items: center; }
-        .sns-icons a { color: #2C9999; font-size: 1.8rem; display: inline-block; transition: color 0.3s ease, transform 0.3s ease; }
-        .sns-icons a:hover { color: #FFFB03; transform: translateY(-5px); }
-
-        .email-hover-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
-        .email-tooltip {
-            position: absolute;
-            top: 40px;
-            right: 50%;
-            transform: translateX(50%) translateY(10px);
-            background: rgba(10, 15, 20, 0.95);
-            border: 1px solid #FFFB03;
-            color: #FFFB03;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.8), 0 0 10px rgba(255, 251, 3, 0.2);
-            pointer-events: none;
-            z-index: 100;
-        }
-        .email-hover-wrap:hover .email-tooltip { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
-
-        /* 구글 번역 상단 배너 숨김 */
-        .goog-te-banner-frame, .goog-te-banner-frame.skiptranslate { display: none !important; }
-        body > .skiptranslate { display: none !important; }
-        body { top: 0px !important; position: static !important; margin-top: 0px !important; }
-        .goog-tooltip { display: none !important; }
-        .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
-
-        /* Who makes Robots 전광판 (Ticker) */
-        .ticker-wrapper {
-            display: flex;
-            align-items: center;
-            height: 31px;
-            flex-shrink: 0;
-            background: rgba(20, 20, 20, 0.5);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(44, 153, 153, 0.4);
-            border-bottom: 1px solid rgba(44, 153, 153, 0.4);
-            width: 100%;
-            z-index: 50;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-        }
-        .ticker-label {
-            position: relative;
-            flex-shrink: 0;
-            background: #2C9999;
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 500;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            padding: 0 15px;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            z-index: 10;
-            box-shadow: 5px 0 15px rgba(0,0,0,0.9);
-        }
-        .ticker-label::after {
-            content: '';
-            position: absolute;
-            right: -10px;
-            top: 0;
-            border-top: 20px solid transparent;
-            border-bottom: 20px solid transparent;
-            border-left: 10px solid #2C9999;
-        }
-        .ticker-container { flex-grow: 1; overflow: hidden; display: flex; margin-left: 15px; }
-        .ticker-content { display: flex; width: max-content; animation: tickerScroll 2000s linear infinite; }
-        .ticker-content:hover { animation-play-state: paused; }
-        .ticker-track { display: flex; gap: 40px; padding-right: 40px; }
-        .ticker-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 1rem;
-            text-decoration: none;
-            cursor: pointer;
-            white-space: nowrap;
-            padding: 2px 8px;
-            border-radius: 6px;
-            transition: background 0.3s;
-        }
-        .ticker-item:hover { background: rgba(255, 255, 255, 0.1); }
-        .ticker-item .fi, .ticker-item .fa-globe { font-size: 1.8rem !important; border-radius: 3px; line-height: 1; flex-shrink: 0; }
-        .ticker-item .co-name { color: #ffffff; font-weight: 700; letter-spacing: 0.5px; }
-        .ticker-item .co-desc { color: #FFFB03; font-weight: 500; font-size: 0.95rem; }
-        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        /* Hall of Fame 팝업 모달 */
-        .wiki-modal-overlay {
-            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 10000;
-            justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s;
-        }
-        .wiki-modal-box {
-            background: rgba(15, 20, 25, 0.95); border: 2px solid #9b59b6; border-radius: 15px;
-            width: 90%; max-width: 450px; padding: 25px; text-align: center; position: relative;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(155, 89, 182, 0.2);
-            transform: translateY(20px); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .wiki-close { position: absolute; top: 15px; right: 20px; color: #ccc; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
-        .wiki-close:hover { color: #FF5555; transform: scale(1.2); }
-        .wiki-img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; border: 1px solid #555; }
-        .visit-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background: #9b59b6; color: #fff !important; font-weight: 900; text-decoration: none;
-            width: 100%; border-radius: 6px; padding: 8px 0; transition: all 0.3s ease;
-        }
-        .visit-btn:hover { transform: scale(1.03); opacity: 0.9; }
-
-        /* 모바일 헤더 대응 */
-        @media (max-width: 1024px) {
-            header { padding: 0 12px; gap: 8px; }
-            .header-ad-box { display: none; }
-            .sns-icons { display: none; }
-            .logo-image { height: 40px !important; }
-            .lang-btn .hof-label { display: none; }
-            .lang-btn { padding: 4px 8px; font-size: 0.85rem; }
-        }
-        @media (max-width: 768px) {
-            .ticker-label { font-size: 0.7rem; padding: 0 10px; }
-            .ticker-item { font-size: 0.9rem; }
-            .ticker-item .fi, .ticker-item .fa-globe { font-size: 1.5rem !important; }
-        }
-
-        .daily-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 251, 3, 0.12);
-            border: 1px solid var(--yellow);
-            color: var(--yellow);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        main {
-            flex: 1;
-            width: 100%;
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .page-intro {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 0.9rem;
-        }
-
-        .page-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow: 0 0 15px rgba(134, 209, 209, 0.35);
-            margin: 0;
-        }
-
-        .page-subtitle {
-            color: var(--text-sub);
-            font-size: 0.95rem;
-        }
-
-       .stage-card {
-            width: 100%; /* 내용 길이와 상관없이 항상 최대 폭 유지 */
-            background: rgba(18, 24, 32, 0.32);
-            backdrop-filter: blur(8px) saturate(120%);
-            -webkit-backdrop-filter: blur(8px) saturate(120%);
-            border: 1px solid rgba(134, 209, 209, 0.35);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(44, 153, 153, 0.08);
-        }
-
-        /* 2. 상단 바: 날짜(고정) : 모델명(남는 공간) : 타이머(고정) */
-        .stage-top-bar {
-            display: grid;
-            grid-template-columns: 140px minmax(0, 1fr) 140px;
-            align-items: center;
-            gap: 16px;
-            height: 76px; /* 상단 바 높이 완전 고정 */
-            padding: 0 22px;
-            background: rgba(44, 153, 153, 0.14);
-            border-bottom: 1px solid rgba(44, 153, 153, 0.3);
-        }
-.pill-date,
-        .countdown-box {
-            white-space: nowrap; /* 날짜와 타이머 줄바꿈 절대 금지 */
-        }
-       .top-model-center {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            gap: 10px;
-            min-width: 0; /* grid 안에서 말줄임이 작동하기 위한 필수 속성 */
-            overflow: hidden;
-        }
-
-        .top-model-center .info-label {
-            color: var(--yellow);
-            flex-shrink: 0; /* 'Model :' 글자는 절대 줄어들지 않게 고정 */
-            white-space: nowrap;
-        }
-.info-value-model {
-            font-family: 'Exo 2', sans-serif;
-            font-size: clamp(1.25rem, 2vw, 1.75rem);
-            font-weight: 900;
-            color: var(--yellow);
-            line-height: 1.2;
-            text-shadow: 0 0 14px rgba(255, 251, 3, 0.25);
-            white-space: nowrap;       /* 한 줄 유지 */
-            overflow: hidden;          /* 넘치는 글자 숨김 */
-            text-overflow: ellipsis;   /* 끝에 ... 표시 */
-        }
-        .stage-top-bar .countdown-box {
-            justify-self: end; /* 타이머를 오른쪽 끝으로 정렬 */
-        }
-
-        /* 모바일에서는 세로로 깔끔하게 쌓이도록 처리 */
-        @media (max-width: 768px) {
-            .stage-top-bar {
-                grid-template-columns: 1fr;
-                justify-items: center;
-                gap: 10px;
-                padding: 14px 16px;
-            }
-            .stage-top-bar .countdown-box {
-                justify-self: center;
-            }
-        }
-
-        .meta-pills {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .pill {
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .pill-date {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--cyan-light);
-            border: 1px solid rgba(134, 209, 209, 0.3);
-        }
-
-        .pill-pool {
-            background: rgba(44, 153, 153, 0.18);
-            color: #d8f3f3;
-            border: 1px solid rgba(44, 153, 153, 0.4);
-        }
-
-        .countdown-box {
-            font-size: 0.9rem;
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        /* [핵심 변경] 왼쪽 텍스트 정보(1) : 오른쪽 유튜브 영상(1.5) */
-       .stage-body {
-            display: grid;
-            height: 450px; 
-            grid-template-columns: 1.8fr 1.2fr;
-            align-items: stretch;
-        }
-        /* --- 왼쪽: 로봇 정보 영역 --- */
-        .robot-details {
-            padding: 1.6rem 1.4rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-            gap: 1.2rem;
-        }
-		/* 왼쪽 정보 리스트 (Model / Sector / Description / Company) */
-        .info-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .info-row {
-            display: grid;
-            grid-template-columns: 170px 1fr;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .info-row.company-line {
-            align-items: center;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .info-label {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.3px;
-        }
-
-        /* Model 줄만 노란색 강조 */
-        .info-row.model-line .info-label {
-            color: var(--yellow);
-        }
-
-        .info-value-model {
-            font-family: 'Exo 2', sans-serif;
-            font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-            font-weight: 900;
-            color: var(--yellow);
-            line-height: 1.2;
-            text-shadow: 0 0 14px rgba(255, 251, 3, 0.25);
-        }
-
-        .info-value-sector {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .info-value-sector i {
-            color: #ffffff;
-        }
-
-     .info-value-desc {
-            color: #ffffff;
-            font-size: 1.12rem;
-            line-height: 1.55;
-            max-height: 215px; /* 👈 설명글 최대 높이 제한 */
-            overflow-y: auto;  /* 👈 넘칠 때만 스크롤바 표시 */
-            padding-right: 6px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(134, 209, 209, 0.4) transparent;
-        }
-
-        .info-value-company {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-.info-value-company .company-info {
-    font-family: 'Exo 2', sans-serif;
-    color: #ffffff;
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
-        /* 1순위: 가장 크게 보이는 로봇 분류 (Cleaning / Farming / Factory 등) */
-        .robot-category-hero {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.75rem, 2.8vw, 2.45rem);
-            font-weight: 900;
-            color: var(--yellow);
-            line-height: 1.15;
-            text-shadow: 0 0 18px rgba(255, 251, 3, 0.25);
-            margin-bottom: 16px;
-        }
-
-        .robot-category-hero i {
-            font-size: 0.85em;
-            color: var(--cyan-light);
-        }
-
-        .robot-sub-area {
-            font-size: 0.88rem;
-            color: var(--cyan-light);
-            font-weight: 600;
-            margin-bottom: 1.1rem;
-            letter-spacing: 0.4px;
-        }
-
-        /* 2순위: 분류보다 작은 모델명 */
-        .robot-model-block {
-            margin-bottom: 1rem;
-            padding-left: 12px;
-            border-left: 3px solid var(--cyan);
-        }
-
-        .model-label {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-sub);
-            margin-bottom: 2px;
-        }
-
-        .robot-model-name {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: clamp(1.25rem, 1.8vw, 1.65rem);
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.2;
-        }
-
-        /* 3순위: 크지 않은 텍스트로 회사명 + 홈페이지 나란히 배열 */
-        .company-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin-bottom: 1rem;
-        }
-
-        .company-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #e2e8f0;
-        }
-
-        .company-site-link {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--cyan-light);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: rgba(44, 153, 153, 0.18);
-            border: 1px solid rgba(134, 209, 209, 0.35);
-            transition: all 0.2s ease;
-        }
-
-        .company-site-link:hover {
-            background: var(--cyan);
-            color: #ffffff;
-        }
-
-        .robot-desc {
-            color: var(--text-sub);
-            font-size: 0.9rem;
-            line-height: 1.55;
-        }
-
-        /* 하단 컨트롤 영역 */
-        .action-row {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-top: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .day-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .day-nav-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-action {
-            padding: 7px 12px;
-            border-radius: 7px;
-            font-family: 'Chakra Petch', sans-serif;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
-            border: 1px solid transparent;
-        }
-
-        .btn-yt-outline { background: transparent; border-color: var(--yellow); color: var(--yellow); }
-        .btn-yt-outline:hover { background: rgba(255, 251, 3, 0.15); }
-        .btn-day { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; }
-        .btn-day:hover:not(:disabled) { border-color: var(--cyan-light); color: var(--cyan-light); }
-        .btn-day:disabled { opacity: 0.35; cursor: not-allowed; }
-
-        /* --- 오른쪽: Video Container (16:9) --- */
-     .video-wrapper {
-            position: relative;
-            width: 100%;
-            height: 100%; /* 👈 기존 min-height, aspect-ratio 대신 100%로 통일 */
-            background: transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .video-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .video-launcher {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            background:
-                transparent;
-        }
-		/* 크롤링된 로봇 대표 이미지 */
-        .launcher-bg-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.55; /* 이미지 밝기 (0.4 ~ 0.8 사이로 조절 가능) */
-            z-index: 1;
-        }
-        .video-launcher .play-yt-btn {
-            position: relative;
-            z-index: 2;
-        }
-        .extra-desc {
-            margin-top: 8px;
-            color: var(--text-sub);
-            font-size: 1.02rem;
-            line-height: 1.5;
-            border-top: 1px dashed rgba(255, 255, 255, 0.12);
-            padding-top: 8px;
-        }
-		
-
-        .launcher-icon {
-            font-size: 3.2rem;
-            color: var(--cyan-light);
-            margin-bottom: 14px;
-            filter: drop-shadow(0 0 12px rgba(134, 209, 209, 0.5));
-        }
-
-        .launcher-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-
-        .launcher-sub {
-            color: var(--text-sub);
-            font-size: 0.95rem;
-            max-width: 460px;
-            margin-bottom: 22px;
-        }
-
-        .play-yt-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--yellow);
-            color: #111;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            padding: 13px 28px;
-            border-radius: 50px;
-            text-decoration: none;
-            box-shadow: 0 0 22px rgba(255, 251, 3, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .play-yt-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 32px rgba(255, 251, 3, 0.8);
-        }
-
-        .play-yt-btn i {
-            font-size: 1.3rem;
-            color: #d90429;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 8px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            padding: 0;
-            color: rgba(255, 255, 255, 0.55);
-            font-size: 0.8rem;
-            border-top: none;
-            pointer-events: none;
-            z-index: 50;
-        }
-        footer a, footer span {
-            color: inherit;
-            text-decoration: none;
-            font-weight: 700;
-            pointer-events: auto;
-        }
-
-     @media (max-width: 960px) {
-            .stage-body { grid-template-columns: 1fr; height: auto; }
-            .video-wrapper { aspect-ratio: 16 / 9; height: auto; }
-            .robot-details { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        }
-/* --- 왼쪽 세로 네비게이션 + 메인 콘텐츠 레이아웃 --- */
-        main {
-            max-width: none;
-            margin: 0;
-            padding: 1rem 2rem 15px 1.5rem;
-        }
-
-.page-layout {
-            display: flex;
-            flex: 1;                 /* 화면 남은 높이를 꽉 채움 */
-            align-items: stretch;    /* center -> stretch 변경 */
-            gap: 32px;
-            width: 100%;
-        }
-
-        .side-nav {
-            display: flex;
-            flex-direction: column;
-            align-self: flex-end;    /* 왼쪽 버튼만 바닥으로 밀착 */
-            gap: 8px;
-            flex-shrink: 0;
-            width: 232px;
-        }
-
-        .page-content {
-            flex: 1;
-            align-self: center;      /* 오른쪽 로봇 카드는 중앙 유지 */
-            min-width: 0;
-            max-width: 1320px;
-            margin: 0 auto;
-        }
-
-        /* index.html 버튼 디자인 유지 */
-        .door-handle-btn {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 700;
-			line-height: 1.5;
-            width: 100%;
-            padding: 9px 0 13px 0;
-            box-sizing: border-box;
-            background: linear-gradient(180deg, #d8dce3 0%, #a2abb5 100%);
-            color: #1a1e24;
-            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
-            border-radius: 8px;
-            border: 3px solid var(--theme-color);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .door-handle-btn::after {
-            content: '';
-            position: absolute;
-            bottom: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60%;
-            height: 3px;
-            background: repeating-linear-gradient(
-                90deg,
-                #1a1e24,
-                #1a1e24 4px,
-                transparent 4px,
-                transparent 6px
-            );
-            opacity: 0.7;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .door-handle-btn:hover:not(.active) {
-            transform: translateX(4px);
-            box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
-        }
-
-        .door-handle-btn:hover::after {
-            background: repeating-linear-gradient(
-                90deg,
-                var(--theme-color),
-                var(--theme-color) 4px,
-                transparent 4px,
-                transparent 6px
-            );
-            width: 80%;
-            filter: drop-shadow(0 0 4px var(--theme-color));
-        }
-
-        /* 현재 페이지(눌린 상태) 표시 */
-        .door-handle-btn.active {
-            background: var(--theme-color);
-            color: #11151a;
-            text-shadow: none;
-            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45), 0 0 16px var(--theme-color);
-            transform: scale(0.97);
-            cursor: default;
-            pointer-events: none;
-        }
-
-        .door-handle-btn.active::after {
-            width: 82%;
-            background: repeating-linear-gradient(
-                90deg,
-                #11151a,
-                #11151a 4px,
-                transparent 4px,
-                transparent 6px
-            );
-            opacity: 0.85;
-        }
-
-        /* 각 버튼별 고유 테마 컬러 */
-        .btn-yellow { --theme-color: #FFFB03; }
-        .btn-green  { --theme-color: #00ff88; }
-        .btn-purple { --theme-color: #b052ff; }
-        .btn-orange { --theme-color: #ff8c00; }
-        .btn-blue   { --theme-color: #00d2ff; }
-
-        /* 화면이 좁아지면(태블릿/모바일) 위쪽 가로 정렬로 자동 전환 */
-        @media (max-width: 1120px) {
-            .page-layout {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 16px;
-            }
-            .side-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                width: 100%;
-                gap: 10px;
-            }
-            .door-handle-btn {
-                width: 150px;
-                padding: 10px 0 14px 0;
-                font-size: 0.85rem;
-            }
-        }
-		/* 카드 배경 이미지 레이어 */
-        .stage-card {
-            position: relative;
-            width: 100%;
-            background: rgba(18, 24, 32, 0.72);
-            backdrop-filter: blur(8px) saturate(120%);
-            -webkit-backdrop-filter: blur(8px) saturate(120%);
-            border: 1px solid rgba(134, 209, 209, 0.35);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(44, 153, 153, 0.08);
-        }
-
-        .stage-card-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            opacity: 0.28; /* 배경 사진 은은하게 (0.2 ~ 0.35 추천) */
-            z-index: 0;
-            pointer-events: none;
-            transition: background-image 0.4s ease;
-        }
-
-        .stage-top-bar,
-        .stage-body {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* 단일 카드 레이아웃 (좌우 분할 제거) */
-        .stage-body {
-            display: grid;
-            grid-template-columns: 1fr;
-            height: auto;
-            min-height: 400px;
-        }
-
-        .robot-details {
-            padding: 1.8rem 2.2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-right: none;
-            gap: 1.4rem;
-        }
-
-        /* 3줄 핵심 요약 스타일 */
-        .summary-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .summary-item {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            background: rgba(0, 0, 0, 0.35);
-            border-left: 3px solid var(--cyan-light);
-            padding: 10px 14px;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .summary-tag {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--yellow);
-            min-width: 118px;
-            flex-shrink: 0;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-
-        .summary-text {
-            color: #ffffff;
-            font-size: 1.08rem;
-            line-height: 1.45;
-        }
-
-        /* 회사 홈페이지 + 유튜브 버튼 묶음 */
-        .company-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .yt-site-link {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #111;
-            background: var(--yellow);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 6px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .yt-site-link:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 14px rgba(255, 251, 3, 0.5);
-        }
-
-        .yt-site-link i {
-            color: #d90429;
-            font-size: 1rem;
-        }
-		/* --- 3단 레이아웃 통합 카드 (선·배경 차이 제거) --- */
-        .poster-card {
-            position: relative;
-            width: 100%;
-            height: 520px;
-            border-radius: 16px;
-            overflow: hidden;
-            background: rgba(15, 20, 28, 0.1); /* 숫자만 조절 (0 = 완전 투명, 1 = 완전 불투명) */
-backdrop-filter: blur(8px) saturate(120%); /* 선택: 기존 .stage-card와 같은 블러 효과 */
--webkit-backdrop-filter: blur(8px) saturate(120%);
-            border: 1px solid rgba(134, 209, 209, 0.4);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-            display: grid;
-            grid-template-columns: 270px 1fr 310px;
-        }
-
-        /* 왼쪽 영역: 모델명, 분야, 회사명 + 버튼 */
-        .poster-left {
-            padding: 28px 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            background: transparent;
-            border: none;
-            z-index: 2;
-        }
-
-        .poster-title-group {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 24px; /* 세 줄 간격 여유 있게 조정 */
-        }
-
- .poster-model {
-            font-family: 'Exo 2', sans-serif;
-            font-size: clamp(1.55rem, 2.3vw, 2.2rem);
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            color: var(--yellow);
-            line-height: 1.22;
-            word-break: keep-all;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
-        }
-
-        .sector-badge {
-            background: rgba(44, 153, 153, 0.85);
-            color: #ffffff;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            white-space: nowrap;
-        }
-
-        .poster-company {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Exo 2', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.3;
-        }
-
-        .poster-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .poster-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 11px 16px;
-            border-radius: 8px;
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            border: 1px solid transparent;
-        }
-
-        .poster-btn:hover { transform: translateY(-2px); }
-
-        .btn-official {
-            background: rgba(44, 153, 153, 0.25);
-            border-color: var(--cyan-light);
-            color: #ffffff;
-        }
-        .btn-official:hover { background: var(--cyan); }
-
-        .btn-yt {
-            background: var(--yellow);
-            color: #111;
-            box-shadow: 0 0 18px rgba(255, 251, 3, 0.35);
-        }
-        .btn-yt i { color: #d90429; font-size: 1.1rem; }
-
-        /* 가운데 영역: 잘리지 않는 원본 이미지 */
-        .poster-center {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background: transparent;
-            overflow: hidden;
-        }
-
-     .poster-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover; /* contain -> cover로 변경 */
-            background-position: center;
-            background-repeat: no-repeat;
-            transition: background-image 0.4s ease;
-        }
-
-        /* 오른쪽 영역: Prev/Today/Next + Quick Facts */
-        .poster-right {
-            padding: 28px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            background: transparent;
-            border: none;
-            z-index: 2;
-            overflow: hidden;
-        }
-
-        .poster-right .day-nav-group {
-            justify-content: flex-end;
-            flex-shrink: 0;
-        }
-
-        /* Quick Facts 테두리·박스·스크롤 제거 */
-        .quick-facts-panel {
-            flex: 1;
-            background: transparent;
-            border: none;
-            border-radius: 0;
-            padding: 0;
-            box-shadow: none;
-            overflow: hidden;
-        }
-
-        .quick-facts-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--cyan-light);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 12px;
-        }
-
-      .quick-facts-panel h2 {
-            display: none;
-        }
-
-        .quick-facts-panel {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            background: transparent;
-            border: none;
-            padding: 0;
-            overflow: hidden; /* 스크롤바 생성 방지 */
-        }
-
-        .quick-facts-panel p {
-            font-size: 0.94rem;
-            line-height: 1.6;
-            color: #f1f5f9;
-            margin-bottom: 0;
-        }
-
-        #info-modal-extra {
-            display: block;
-            padding-top: 12px;
-            border-top: 1px dashed rgba(134, 209, 209, 0.28);
-            color: var(--cyan-light);
-            font-size: 0.9rem;
-            line-height: 1.55;
-        }
-
-        .quick-facts-list {
-            list-style: none;
-            padding: 12px 0 0 0;
-            margin: 0;
-            border-top: 1px dashed rgba(134, 209, 209, 0.28);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .quick-facts-list:empty {
-            display: none;
-        }
-
-        .quick-facts-list li {
-            position: relative;
-            padding-left: 14px;
-            font-size: 0.87rem;
-            line-height: 1.45;
-            color: #dce6f0;
-        }
-
-        .quick-facts-list li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--yellow);
-        }
-
-        .quick-facts-panel p:empty { display: none; }
-
-     
-
-    </style>
-	<link rel="stylesheet" href="common-header.css">
-</head>
-<body>
-
-    <div id="common-header" data-hof="true"></div>
-
-    <!-- Who makes Robots 전광판 -->
-    <div class="ticker-wrapper">
-        <div class="ticker-label">Who makes Robots</div>
-        <div class="ticker-container">
-            <div class="ticker-content" id="ticker-content"></div>
-        </div>
-    </div>
-
-    <main>
-	<div class="page-layout">
-            <!-- 왼쪽 세로 네비게이션 -->
-            <aside class="side-nav">
-                <a href="index.html" class="door-handle-btn btn-yellow active">
-                    Meet the Robots
-                </a>
-                <a href="robotics_tour.html" class="door-handle-btn btn-green">
-                    Robotics Tour
-                </a>
-                <a href="robotics_101.html" class="door-handle-btn btn-purple">
-                    Robotics 101
-                </a>
-                <a href="industry_portal.html" class="door-handle-btn btn-orange">
-                    Industry Portal
-                </a>
-                <a href="news.html" class="door-handle-btn btn-blue">
-                    Latest News
-                </a>
-            </aside>
-			<div class="page-content">
-  <div class="page-intro">
-            
-            <h1 class="page-title">Meet the Robots</h1>
-            
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DriveAbroad</title>
+    <script type="module" crossorigin src="./assets/index-DbH3L5jD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BoyP2G3i.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- ==================== FULL-SCREEN 4-CLIP VIDEO STAGE ==================== -->
+      <div id="video-stage" class="video-stage">
+        <video
+          id="clip-video"
+          class="bg-media"
+          playsinline
+          preload="auto"
+        ></video>
+
+        <!-- Hidden preloader for seamless transition to next clip -->
+        <video
+          id="clip-preloader"
+          class="hidden"
+          preload="auto"
+          muted
+          playsinline
+          aria-hidden="true"
+        ></video>
+
+        <!-- Subtle atmospheric edge vignette -->
+        <div class="stage-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- ==================== CLEAN TOP HUD BAR ==================== -->
+      <header class="hud-top">
+        <div class="brand-card glass">
+          <span class="uk-badge" aria-hidden="true">UK</span>
+          <div class="brand-text">
+            <h1>London Stop &amp; Learn</h1>
+            <p id="stage-subtitle">Stage 1 / 4 · Westminster Bridge</p>
+          </div>
         </div>
 
-        <section class="poster-card">
-            <!-- 1. 왼쪽: 모델명, 분야, 국기+회사명 + 버튼 -->
-            <div class="poster-left">
-                <div class="poster-title-group">
-                    <span id="feature-date" class="pill pill-date" style="display: none;">Loading...</span>
-                    <div id="robot-models" class="poster-model">-</div>
-                    <span id="robot-category-hero" class="sector-badge">Robot</span>
-                    <div id="robot-company" class="poster-company">Loading...</div>
-                </div>
+        <!-- 4-Stage Interactive Checkpoint Stepper -->
+        <nav id="route-stepper" class="route-stepper glass" aria-label="4 London driving stages"></nav>
 
-                <div class="poster-actions">
-                    <a id="btn-official-site" href="#" target="_blank" class="poster-btn btn-official">
-                        Official Website <i class="fas fa-external-link-alt"></i>
-                    </a>
-                    <a id="btn-youtube-site" href="#" target="_blank" class="poster-btn btn-yt">
-                        <i class="fab fa-youtube"></i> Watch Video
-                    </a>
-                </div>
+        <!-- Compact Status & Cockpit Toggle -->
+        <div class="top-right-controls">
+          <div class="status-pill glass hidden" aria-live="polite">
+            <span id="status-dot" class="status-dot stopped"></span>
+            <span id="status-label">Ready to Drive</span>
+            <span class="pill-sep">|</span>
+            <span id="quiz-score-label">Quiz 0/4</span>
+          </div>
+
+          <button
+            type="button"
+            id="toggle-cockpit-btn"
+            class="hud-toggle-btn glass active"
+            title="Show/Hide UK Right-Hand Drive (RHD) Dashboard"
+          >
+            <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
+            </svg>
+            <span>Cockpit UI</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast Notification Banner -->
+      <div id="toast-banner" class="toast-banner glass hidden" role="status" aria-live="polite"></div>
+
+      <!-- ==================== INITIAL START OVERLAY (OVER CLIP 1 FIRST FRAME) ==================== -->
+      <section id="start-overlay" class="start-overlay" aria-label="Start driving guide">
+        <div class="start-card glass">
+          <div class="start-badge">LONDON 4-STAGE STOP &amp; LEARN</div>
+          <h2>London Driving Simulator</h2>
+          <p class="start-route-line">
+            Westminster Bridge → Yellow Box Junction → Parliament Square → Whitehall
+          </p>
+          <p class="start-desc">
+            The vehicle automatically stops after each stage for an official UK road sign quiz.
+          </p>
+          <button type="button" id="start-drive-btn" class="primary-cta start-cta">
+            <span>Start Driving</span>
+            <kbd class="keycap">Space</kbd>
+          </button>
+          <div class="start-hints">
+            <span>Press the right <strong>ACCEL</strong> pedal or <strong>Space</strong> to start</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISUAL-FIRST STOP & LEARN + MINI QUIZ CARD ==================== -->
+      <div
+        id="learning-overlay"
+        class="learning-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-live="polite"
+        aria-label="UK traffic rules learning and quiz card"
+      >
+        <section id="learning-card" class="learning-card glass">
+          <div class="card-header">
+            <div class="card-meta">
+              <span id="card-step-pill" class="step-pill">CHECKPOINT 1 / 4</span>
+              <span id="card-location" class="location-pill">Westminster Bridge</span>
             </div>
+            <span id="card-clip-tag" class="time-tag">CLIP 1</span>
+          </div>
 
-            <!-- 2. 가운데: 잘리지 않는 원본 이미지 -->
-            <div class="poster-center">
-                <div id="poster-bg" class="poster-bg"></div>
+          <!-- Large Official UK Road Sign Stage (Top-Center Visual Focus) -->
+          <div class="sign-stage">
+            <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
+          </div>
+
+          <!-- 1-Line Core Title + 1-Line Punchy Rule Summary -->
+          <div class="card-headline">
+            <h2 id="card-title" class="card-title">Keep Left · Right-Hand Drive</h2>
+            <p id="card-one-liner" class="card-one-liner">Always keep the center line to your right!</p>
+          </div>
+
+          <!-- Compact 1-Line Mini Quiz + Short Keyword Buttons -->
+          <div id="quiz-box" class="quiz-box">
+            <div class="quiz-header">
+              <span class="quiz-label">QUIZ</span>
+              <p id="quiz-question" class="quiz-question"></p>
             </div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+          </div>
 
-            <!-- 3. 오른쪽: Prev/Today/Next + Quick Facts -->
-            <div class="poster-right">
-                <div class="day-nav-group">
-                    <button id="btn-prev-day" class="btn-action btn-day" onclick="changeDayOffset(-1)">
-                        <i class="fas fa-chevron-left"></i> Prev
-                    </button>
-                    <button id="btn-today" class="btn-action btn-day" onclick="resetToToday()">
-                        Today
-                    </button>
-                    <button id="btn-next-day" class="btn-action btn-day" onclick="changeDayOffset(1)">
-                        Next <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-
-                <div class="quick-facts-panel">
-                    <div class="quick-facts-label">
-                        <i class="fas fa-list-ul"></i> Quick Facts
-                    </div>
-                    <h2 id="info-modal-title">Robot Info</h2>
-                    <p id="info-modal-desc"></p>
-                    <p id="info-modal-extra"></p>
-                    <ul id="info-modal-highlights" class="quick-facts-list"></ul>
-                </div>
-				
-            </div>
+          <div class="card-actions">
+            <button type="button" id="card-replay-btn" class="dock-secondary-btn">
+              ↺ Replay Clip
+            </button>
+            <button type="button" id="card-next-btn" class="primary-cta compact locked">
+              <span id="card-next-label">Answer the quiz to continue</span>
+              <kbd id="card-next-key" class="keycap hidden">Space</kbd>
+            </button>
+          </div>
         </section>
+      </div>
 
-        
-    </main>
+      <!-- ==================== COURSE FINISH POPUP ==================== -->
+      <div id="finish-overlay" class="finish-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+        <div class="finish-card glass">
+          <div class="finish-trophy" aria-hidden="true">🏆</div>
+          <div class="finish-badge">COURSE COMPLETE</div>
+          <h2 id="finish-title">London Course Complete!</h2>
+          <p id="finish-subtitle" class="finish-subtitle">
+            You've completed all UK road rule lessons from Westminster Bridge to Whitehall.
+          </p>
 
-    <footer>
-        <span>&copy; 2026 Learnrobot.com All rights reserved.</span>
-        <span style="margin: 0 10px; opacity: 0.5;">|</span>
-        <a href="privacy.html">Privacy Policy</a>
-    </footer>
-
-    <script>
-        const CURATED_VIDEO_IDS = {
-            // 특정 로봇의 유튜브 영상 ID를 직접 지정하고 싶을 때 추가
-        };
-
-        const FRIENDLY_CATEGORY_LABELS = {
-            industrial: 'Factory Robot',
-            service: 'Service Robot',
-            home: 'Home & Cleaning Robot',
-            logistics: 'Delivery & Logistics Robot',
-            wearable: 'Wearable Robot',
-            mobility: 'Autonomous Mobility',
-            marine: 'Ocean & Marine Robot',
-            medical: 'Medical Robot',
-            farm: 'Farming Robot'
-        };
-
-const CATEGORY_ICONS = {
-            industrial: 'fa-industry',
-            service: 'fa-concierge-bell',
-            cleaning: 'fa-broom',       // 👈 청소로봇 빗자루 아이콘 추가
-            home: 'fa-house-signal',
-            logistics: 'fa-truck-fast',
-            wearable: 'fa-person-walking',
-            mobility: 'fa-car-side',
-            marine: 'fa-water',
-            medical: 'fa-heart-pulse',
-            farm: 'fa-tractor'
-        };
-
-        let dailyRobotList = [];
-        let currentIndex = 0; // 0 = 오늘(최신) 로봇
-
-        function formatDateStr(dateStr) {
-            if (!dateStr) return 'Today';
-            const [y, m, d] = dateStr.split('-').map(Number);
-            if (!y || !m || !d) return dateStr;
-            return new Date(y, m - 1, d).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric'
-            });
-        }
-
-        function renderDailyRobot() {
-            if (!dailyRobotList.length) {
-                document.getElementById('robot-models').innerText = 'Robot data not found';
-                return;
-            }
-
-            const robot = dailyRobotList[currentIndex];
-            const companyName = robot.company || 'Unknown Company';
-            const modelName = robot.model || companyName;
-            const catKey = (robot.category || 'service').toLowerCase();
-            const sectorText = (robot.sector || '').trim();
-            const friendlyCategory = sectorText || FRIENDLY_CATEGORY_LABELS[catKey] || 'Robot';
-
-            const searchQuery = `${companyName} ${modelName} robot demo`.trim();
-            const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
-            const videoId = robot.videoId || CURATED_VIDEO_IDS[companyName] || '';
-
- const dateText = formatDateStr(robot.date);
-            document.getElementById('feature-date').innerText = robot.slotLabel
-                ? `${dateText} · ${robot.slotLabel}`
-                : dateText;
-			
-            document.getElementById('robot-category-hero').innerText = friendlyCategory;
-            document.getElementById('robot-models').innerText = modelName;
-
-            const flagHtml = robot.country
-                ? `<span class="fi fi-${robot.country.toLowerCase()}" style="font-size: 1.2rem; border-radius: 2px;"></span>`
-                : `<i class="fas fa-building" style="color: var(--cyan-light);"></i>`;
-            document.getElementById('robot-company').innerHTML = `${flagHtml} <span>${companyName}</span>`;
-
-            // 2. 버튼 링크 (공식 홈페이지 & 유튜브)
-            document.getElementById('btn-official-site').href = robot.url || '#';
-            document.getElementById('btn-youtube-site').href = videoId
-                ? `https://www.youtube.com/watch?v=${videoId}`
-                : ytSearchUrl;
-
-            // 3. 배경 포스터 이미지
-            const bgEl = document.getElementById('poster-bg');
-            const isValidImg = robot.image && !robot.image.includes('\uFFFD');
-            bgEl.style.backgroundImage = isValidImg
-                ? `url('${robot.image}')`
-                : `radial-gradient(circle at 70% 30%, rgba(44, 153, 153, 0.35), #0f141c)`;
-
-            // 4. About 팝업 내용 채우기
-            document.getElementById('info-modal-title').innerText = `${modelName} — ${companyName}`;
-            document.getElementById('info-modal-desc').innerText =
-                robot.description || 'Explore this innovative robot in action.';
-            const extraEl = document.getElementById('info-modal-extra');
-            extraEl.innerText = (robot.extraDesc && !robot.extraDesc.includes('\uFFFD')) ? robot.extraDesc : '';
-const highlightsEl = document.getElementById('info-modal-highlights');
-            if (Array.isArray(robot.highlights) && robot.highlights.length > 0) {
-                highlightsEl.innerHTML = robot.highlights
-                    .slice(0, 3) // 스크롤 방지를 위해 최대 3줄까지만 표시
-                    .map(item => `<li>${item}</li>`)
-                    .join('');
-            } else {
-                highlightsEl.innerHTML = '';
-            }
-            // 5. Prev / Next 버튼 상태
-            document.getElementById('btn-prev-day').disabled = (currentIndex >= dailyRobotList.length - 1);
-            document.getElementById('btn-next-day').disabled = (currentIndex <= 0);
-        }
-
-        function openInfoModal() {
-            document.getElementById('info-modal-overlay').classList.add('show');
-        }
-
-        function closeInfoModal(e) {
-            if (e && e.target.id !== 'info-modal-overlay' && e.type === 'click') return;
-            document.getElementById('info-modal-overlay').classList.remove('show');
-        }
-
-        // Prev(-1): 이전 날짜(배열 뒤쪽), Next(+1): 최신 날짜(배열 앞쪽)
-        function changeDayOffset(delta) {
-            const nextIdx = currentIndex - delta;
-            if (nextIdx < 0 || nextIdx >= dailyRobotList.length) return;
-            currentIndex = nextIdx;
-            renderDailyRobot();
-        }
-
-        function resetToToday() {
-            currentIndex = 0;
-            renderDailyRobot();
-        }
-
-        function updateCountdown() {
-            const now = new Date();
-            const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-            const diff = tomorrow - now;
-
-            const h = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
-            const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-            const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-
-            const timerEl = document.getElementById('countdown-timer');
-            if (timerEl) timerEl.innerText = `${h}:${m}:${s}`;
-        }
-
-        window.addEventListener('DOMContentLoaded', async () => {
-            try {
-                const res = await fetch(`daily_robots.json?t=${Date.now()}`);
-                if (!res.ok) throw new Error('JSON 로드 실패');
-                const data = await res.json();
-                if (Array.isArray(data)) dailyRobotList = data;
-            } catch (err) {
-                console.error('daily_robots.json 불러오기 오류:', err);
-            }
-            renderDailyRobot();
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        });
-    </script>
-	<!-- Hall of Fame 팝업 -->
-    <div id="wiki-overlay" class="wiki-modal-overlay" onclick="closeRobotWiki(event)">
-        <div class="wiki-modal-box" onclick="event.stopPropagation()">
-            <i class="fas fa-times wiki-close" onclick="closeRobotWiki()"></i>
-            <div style="color: #9b59b6; font-family: 'Orbitron', sans-serif; font-weight: bold; margin-bottom: 15px;">
-                <i class="fab fa-wikipedia-w"></i> Hall of Fame
+          <div class="finish-score-box">
+            <div class="score-metric">
+              <span class="score-label">Final Quiz Score</span>
+              <strong id="finish-score-value" class="score-value">4 / 4</strong>
             </div>
-            <img id="wiki-img" class="wiki-img" src="" alt="Robot Image" style="display:none;">
-            <h2 id="wiki-title" style="color: #fff; font-weight: 900; margin-bottom: 10px;">Loading...</h2>
-            <p id="wiki-desc" style="color: #ccc; font-size: 0.95rem; line-height: 1.5;">Connecting to Wikipedia...</p>
-            <a id="wiki-link" href="#" target="_blank" class="visit-btn" style="margin-top:10px;">
-                Read Full Article <i class="fas fa-external-link-alt" style="font-size:0.8rem;"></i>
-            </a>
+            <div class="score-divider"></div>
+            <div class="score-metric">
+              <span class="score-label">First-Try Accuracy</span>
+              <strong id="finish-accuracy-value" class="score-value accent">100%</strong>
+            </div>
+          </div>
+
+          <div id="finish-stage-list" class="finish-stage-list"></div>
+
+          <div class="finish-actions">
+            <button type="button" id="finish-close-btn" class="dock-secondary-btn">
+              Explore View
+            </button>
+            <button type="button" id="finish-restart-btn" class="primary-cta">
+              <span>Drive Again from Start</span>
+              <kbd class="keycap">Space</kbd>
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- ==================== UK RIGHT-HAND DRIVE (RHD) COCKPIT OVERLAY ==================== -->
+      <footer id="rhd-cockpit" class="rhd-cockpit" aria-label="UK Right-Hand Drive dashboard">
+        <!-- Current Clip Progress Scrubber -->
+        <div class="timeline-shell glass">
+          <span id="clip-badge" class="clip-badge">CLIP 1/4</span>
+          <span id="time-elapsed" class="time-mono">00:00</span>
+
+          <div id="timeline-track" class="timeline-track" role="slider" aria-label="Current clip playback position">
+            <div id="timeline-progress" class="timeline-progress"></div>
+            <div id="timeline-thumb" class="timeline-thumb"></div>
+          </div>
+
+          <span id="time-duration" class="time-mono">00:00</span>
+
+          <div class="timeline-tools">
+            <button type="button" id="speed-cycle-btn" class="micro-tool-btn" title="Change playback speed">
+              0.75×
+            </button>
+            <button type="button" id="mute-toggle-btn" class="micro-tool-btn" title="Toggle video mute">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Main RHD Semi-Transparent Dashboard Deck -->
+        <div class="dashboard-deck glass">
+          <!-- Left / Center Console: UK Left-Hand Traffic Info + Turn Signals -->
+          <div class="console-left">
+            <div class="rhd-tag-row">
+              <span class="rhd-pill">RHD · UK Right-Hand Drive</span>
+              <span id="dash-drive-mode" class="dash-mode stopped">P · STOPPED</span>
+            </div>
+
+            <div class="indicator-cluster">
+              <button
+                type="button"
+                id="signal-left-btn"
+                class="signal-btn"
+                title="Left turn signal (Shortcut: Q)"
+                aria-pressed="false"
+              >
+                <span class="signal-arrow">◀</span>
+                <span class="signal-text">Left <kbd>Q</kbd></span>
+              </button>
+
+              <div class="cluster-speedometer" aria-hidden="true">
+                <div id="dash-mph" class="mph-num">0</div>
+                <div class="mph-unit">MPH</div>
+              </div>
+
+              <button
+                type="button"
+                id="signal-right-btn"
+                class="signal-btn"
+                title="Right turn signal (Shortcut: E)"
+                aria-pressed="false"
+              >
+                <span class="signal-text"><kbd>E</kbd> Right</span>
+                <span class="signal-arrow">▶</span>
+              </button>
+            </div>
+
+            <div class="console-hint">
+              Space: Drive/Stop · Brake = Pause · Accel = Drive/Next Stage · Q/E: Indicators
+            </div>
+          </div>
+
+          <!-- Right Side: UK Right-Hand Steering Wheel + Brake / Accel Pedals -->
+          <div class="driver-side-right">
+            <div class="pedals-group" role="group" aria-label="Brake and accelerator pedals">
+              <button
+                type="button"
+                id="pedal-brake-btn"
+                class="pedal-btn brake"
+                title="Brake (Pause video)"
+              >
+                <span class="pedal-grip" aria-hidden="true"></span>
+                <span class="pedal-title">BRAKE</span>
+                <span class="pedal-sub">Stop</span>
+              </button>
+
+              <button
+                type="button"
+                id="pedal-accel-btn"
+                class="pedal-btn accel"
+                title="Accelerator (Start / Resume / Next stage)"
+              >
+                <span class="pedal-grip" aria-hidden="true"></span>
+                <span class="pedal-title">ACCEL</span>
+                <span class="pedal-sub">Drive</span>
+              </button>
+            </div>
+
+            <!-- Right-Side UK Steering Wheel -->
+            <div id="steering-wheel-wrap" class="steering-wheel-wrap" aria-hidden="true">
+              <svg
+                id="steering-wheel-svg"
+                class="steering-wheel-svg"
+                viewBox="0 0 220 220"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="110" cy="110" r="94" stroke="rgba(148,163,184,0.34)" stroke-width="18" />
+                <circle cx="110" cy="110" r="94" stroke="rgba(15,23,42,0.88)" stroke-width="13" />
+                <rect x="106" y="10" width="8" height="14" rx="3" fill="#38bdf8" />
+                <path
+                  d="M24 106 L80 100 L80 122 L26 122 Z"
+                  fill="rgba(30,41,59,0.92)"
+                  stroke="rgba(148,163,184,0.3)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M196 106 L140 100 L140 122 L194 122 Z"
+                  fill="rgba(30,41,59,0.92)"
+                  stroke="rgba(148,163,184,0.3)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M96 142 L124 142 L119 198 L101 198 Z"
+                  fill="rgba(30,41,59,0.92)"
+                  stroke="rgba(148,163,184,0.3)"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="110"
+                  cy="112"
+                  r="36"
+                  fill="rgba(15,23,42,0.96)"
+                  stroke="rgba(148,163,184,0.42)"
+                  stroke-width="2.5"
+                />
+                <circle
+                  cx="110"
+                  cy="112"
+                  r="24"
+                  fill="rgba(30,41,59,0.8)"
+                  stroke="rgba(56,189,248,0.4)"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="110"
+                  y="110"
+                  text-anchor="middle"
+                  fill="#e2e8f0"
+                  font-size="11"
+                  font-weight="800"
+                  letter-spacing="1.2"
+                >
+                  UK
+                </text>
+                <text
+                  x="110"
+                  y="123"
+                  text-anchor="middle"
+                  fill="#38bdf8"
+                  font-size="8.5"
+                  font-weight="700"
+                  letter-spacing="1"
+                >
+                  RHD
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating Restore Cockpit Button -->
+      <button
+        type="button"
+        id="floating-restore-cockpit"
+        class="floating-restore-btn glass hidden"
+      >
+        <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="2.5"/>
+          <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
+        </svg>
+        <span>Show Cockpit UI</span>
+      </button>
     </div>
 
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-    <script>
-        // 1. Who makes Robots 전광판 생성
-        window.addEventListener('DOMContentLoaded', () => {
-            const tickerContent = document.getElementById('ticker-content');
-            if (tickerContent && typeof links !== 'undefined') {
-                let shuffled = [...links].sort(() => 0.5 - Math.random());
-                let htmlString = '';
-                shuffled.forEach(link => {
-                    const flag = link.country ? `<span class="fi fi-${link.country}"></span>` : '<i class="fas fa-globe" style="color:#888;"></i>';
-                    const cleanTitle = link.title.replace(/<br\s*\/?>/gi, ' ');
-                    const cleanTooltip = cleanTitle.replace(/<[^>]*>?/gm, '');
-
-                    let coName = cleanTitle;
-                    let coDesc = '';
-                    if (cleanTitle.includes('(')) {
-                        const splitIdx = cleanTitle.indexOf('(');
-                        coName = cleanTitle.substring(0, splitIdx).trim();
-                        coDesc = cleanTitle.substring(splitIdx).trim();
-                    }
-
-                    htmlString += `
-                        <a href="${link.url}" target="_blank" class="ticker-item" title="${cleanTooltip}">
-                            ${flag}
-                            <span class="co-name">${coName}</span>
-                            <span class="co-desc">${coDesc}</span>
-                        </a>`;
-                });
-
-                tickerContent.innerHTML = `
-                    <div class="ticker-track">${htmlString}</div>
-                    <div class="ticker-track">${htmlString}</div>
-                `;
-            }
-        });
-
-        // 2. 구글 번역기
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'en,ko,ja,zh-CN,es,fr,de,ru,pt,it',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-        function toggleLanguageMenu() {
-            const dropdown = document.getElementById('lang-dropdown');
-            if (dropdown) dropdown.classList.toggle('show');
-        }
-        document.addEventListener('click', function(e) {
-            const langWrapper = document.querySelector('.lang-wrapper');
-            const dropdown = document.getElementById('lang-dropdown');
-            if (langWrapper && dropdown && !langWrapper.contains(e.target)) {
-                dropdown.classList.remove('show');
-            }
-        });
-        function changeLanguage(langCode) {
-            const selectField = document.querySelector('.goog-te-combo');
-            if (selectField) {
-                selectField.value = langCode;
-                selectField.dispatchEvent(new Event('change'));
-            }
-            const langText = document.getElementById('lang-current-text');
-            if (langText) langText.innerText = langCode.toUpperCase().split('-')[0];
-            const dropdown = document.getElementById('lang-dropdown');
-            if (dropdown) dropdown.classList.remove('show');
-        }
-        setInterval(() => {
-            const bannerFrame = document.querySelector('.goog-te-banner-frame');
-            if (bannerFrame) bannerFrame.remove();
-            const topGhostDiv = document.querySelector('body > div.skiptranslate');
-            if (topGhostDiv) topGhostDiv.style.display = 'none';
-            document.body.style.position = 'static';
-            document.body.style.top = '0px';
-        }, 100);
-
-        // 3. Hall of Fame 위키 팝업
-        const famousRobots = [
-            'Unimate', 'Shakey_the_robot', 'PUMA_(robot)', 'ASIMO', 'Atlas_(robot)',
-            'Ameca_(robot)', 'Valkyrie_(robot)', 'Robonaut', 'Optimus_(robot)',
-            'Sojourner_(rover)', 'Opportunity_(rover)', 'Curiosity_(rover)',
-            'Perseverance_(rover)', 'Lunokhod_1', 'Canadarm', 'Roomba', 'AIBO',
-            'Kismet_(robot)', 'Sophia_(robot)', 'Baxter_(robot)', 'PackBot',
-            'BigDog', 'Spot_(robot)', 'Da_Vinci_Surgical_System', 'Paro_(robot)',
-            'Cyberdyne_HAL', 'Ingenuity_(helicopter)', 'Digit_(robot)', 'Cassie_(robot)'
-        ];
-        function openRobotWiki() {
-            const overlay = document.getElementById('wiki-overlay');
-            const box = document.querySelector('.wiki-modal-box');
-            overlay.style.display = 'flex';
-            setTimeout(() => { overlay.style.opacity = '1'; box.style.transform = 'translateY(0)'; }, 10);
-
-            const randomRobot = famousRobots[Math.floor(Math.random() * famousRobots.length)];
-            fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${randomRobot}`)
-                .then(r => r.json())
-                .then(data => {
-                    document.getElementById('wiki-title').innerText = data.title;
-                    document.getElementById('wiki-desc').innerText = data.extract;
-                    document.getElementById('wiki-link').href = data.content_urls.desktop.page;
-                    const imgEl = document.getElementById('wiki-img');
-                    if (data.thumbnail && data.thumbnail.source) {
-                        imgEl.src = data.thumbnail.source;
-                        imgEl.style.display = 'block';
-                    } else {
-                        imgEl.style.display = 'none';
-                    }
-                })
-                .catch(() => {
-                    document.getElementById('wiki-title').innerText = 'Database Error';
-                    document.getElementById('wiki-desc').innerText = 'Failed to load data from Wikipedia.';
-                });
-        }
-        function closeRobotWiki(e) {
-            if (e && e.target.id !== 'wiki-overlay' && e.type === 'click') return;
-            const overlay = document.getElementById('wiki-overlay');
-            const box = document.querySelector('.wiki-modal-box');
-            overlay.style.opacity = '0';
-            box.style.transform = 'translateY(20px)';
-            setTimeout(() => { overlay.style.display = 'none'; }, 300);
-        }
-
-        // 4. 이메일 복사
-        function copyEmail(event) {
-            event.preventDefault();
-            const tooltip = document.getElementById('email-tooltip-text');
-            navigator.clipboard.writeText('learnrobot@learnrobot.com').then(() => {
-                tooltip.innerText = 'Copied!';
-                tooltip.style.color = '#2ecc71';
-                tooltip.style.borderColor = '#2ecc71';
-                setTimeout(() => {
-                    tooltip.innerText = 'click to copy';
-                    tooltip.style.color = '#FFFB03';
-                    tooltip.style.borderColor = '#FFFB03';
-                }, 2000);
-            });
-        }
-    </script>
-	<script src="common-header.js"></script>
-</body>
+  </body>
 </html>
