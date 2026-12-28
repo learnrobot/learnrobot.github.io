@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>London Stop &amp; Learn — UK Driving Simulator</title>
+    <script type="module" crossorigin src="./assets/index-5nMYbC2v.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B7tsyLf2.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- ==================== FULL-SCREEN 4-CLIP VIDEO STAGE ==================== -->
+      <div id="video-stage" class="video-stage">
+        <video
+          id="clip-video"
+          class="bg-media"
+          playsinline
+          preload="auto"
+        ></video>
+
+        <!-- Hidden preloader for seamless transition to next clip -->
+        <video
+          id="clip-preloader"
+          class="hidden"
+          preload="auto"
+          muted
+          playsinline
+          aria-hidden="true"
+        ></video>
+
+        <!-- Subtle atmospheric edge vignette -->
+        <div class="stage-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- ==================== CLEAN TOP HUD BAR ==================== -->
+      <header class="hud-top">
+        <div class="brand-card glass">
+          <span class="uk-badge" aria-hidden="true">UK</span>
+          <div class="brand-text">
+            <h1>London Stop &amp; Learn</h1>
+            <p id="stage-subtitle">구간 1 / 4 · 웨스트민스터 다리</p>
+          </div>
+        </div>
+
+        <!-- 4-Stage Interactive Checkpoint Stepper -->
+        <nav id="route-stepper" class="route-stepper glass" aria-label="런던 주행 4개 구간"></nav>
+
+        <!-- Compact Status & Cockpit Toggle -->
+        <div class="top-right-controls">
+          <div class="status-pill glass" aria-live="polite">
+            <span id="status-dot" class="status-dot stopped"></span>
+            <span id="status-label">주행 준비</span>
+            <span class="pill-sep">|</span>
+            <span id="quiz-score-label">퀴즈 0/4</span>
+          </div>
+
+          <button
+            type="button"
+            id="toggle-cockpit-btn"
+            class="hud-toggle-btn glass active"
+            title="영국식 우측 운전석(RHD) 대시보드 표시/숨김"
+          >
+            <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
+            </svg>
+            <span>운전석 UI</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast Notification Banner -->
+      <div id="toast-banner" class="toast-banner glass hidden" role="status" aria-live="polite"></div>
+
+      <!-- ==================== INITIAL START OVERLAY (OVER CLIP 1 FIRST FRAME) ==================== -->
+      <section id="start-overlay" class="start-overlay" aria-label="주행 시작 안내">
+        <div class="start-card glass">
+          <div class="start-badge">LONDON 4-STAGE STOP &amp; LEARN</div>
+          <h2>런던 실제 도로 주행 시뮬레이터</h2>
+          <p class="start-route-line">
+            웨스트민스터 다리 → 노란 격자 교차로 → 의회 광장 → 화이트홀
+          </p>
+          <p class="start-desc">
+            각 구간 주행이 끝나면 자동으로 정지하고 영국 공식 도로 표지판 퀴즈가 열립니다.
+          </p>
+          <button type="button" id="start-drive-btn" class="primary-cta start-cta">
+            <span>주행 시작</span>
+            <kbd class="keycap">Space</kbd>
+          </button>
+          <div class="start-hints">
+            <span>우측 <strong>ACCEL</strong> 페달 또는 <strong>Space</strong>로 바로 출발</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISUAL-FIRST STOP & LEARN + MINI QUIZ CARD ==================== -->
+      <section
+        id="learning-card"
+        class="learning-card glass hidden"
+        aria-live="polite"
+        aria-label="영국 교통 규칙 학습 및 퀴즈 카드"
+      >
+        <div class="card-header">
+          <div class="card-meta">
+            <span id="card-step-pill" class="step-pill">CHECKPOINT 1 / 4</span>
+            <span id="card-location" class="location-pill">웨스트민스터 다리</span>
+          </div>
+          <span id="card-clip-tag" class="time-tag">CLIP 1</span>
+        </div>
+
+        <!-- Large Official UK Road Sign Stage (Top-Center Visual Focus) -->
+        <div class="sign-stage">
+          <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
+        </div>
+
+        <!-- 1-Line Core Title + 1-Line Punchy Rule Summary -->
+        <div class="card-headline">
+          <h2 id="card-title" class="card-title">좌측통행 · 우측 운전석</h2>
+          <p id="card-one-liner" class="card-one-liner">중앙선은 항상 내 오른쪽!</p>
+        </div>
+
+        <!-- Compact 1-Line Mini Quiz + Short Keyword Buttons -->
+        <div id="quiz-box" class="quiz-box">
+          <div class="quiz-header">
+            <span class="quiz-label">QUIZ</span>
+            <p id="quiz-question" class="quiz-question"></p>
+          </div>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="card-replay-btn" class="dock-secondary-btn">
+            ↺ 다시 보기
+          </button>
+          <button type="button" id="card-next-btn" class="primary-cta compact locked">
+            <span id="card-next-label">퀴즈를 맞혀 주세요</span>
+            <kbd id="card-next-key" class="keycap hidden">Space</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== COURSE FINISH POPUP ==================== -->
+      <div id="finish-overlay" class="finish-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+        <div class="finish-card glass">
+          <div class="finish-trophy" aria-hidden="true">🏆</div>
+          <div class="finish-badge">COURSE COMPLETE</div>
+          <h2 id="finish-title">런던 코스 완주!</h2>
+          <p id="finish-subtitle" class="finish-subtitle">
+            웨스트민스터 다리부터 화이트홀까지 모든 영국 도로 규칙 학습을 마쳤습니다.
+          </p>
+
+          <div class="finish-score-box">
+            <div class="score-metric">
+              <span class="score-label">최종 퀴즈 점수</span>
+              <strong id="finish-score-value" class="score-value">4 / 4</strong>
+            </div>
+            <div class="score-divider"></div>
+            <div class="score-metric">
+              <span class="score-label">첫 시도 정확도</span>
+              <strong id="finish-accuracy-value" class="score-value accent">100%</strong>
+            </div>
+          </div>
+
+          <div id="finish-stage-list" class="finish-stage-list"></div>
+
+          <div class="finish-actions">
+            <button type="button" id="finish-close-btn" class="dock-secondary-btn">
+              화면 둘러보기
+            </button>
+            <button type="button" id="finish-restart-btn" class="primary-cta">
+              <span>처음부터 다시 주행</span>
+              <kbd class="keycap">Space</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== UK RIGHT-HAND DRIVE (RHD) COCKPIT OVERLAY ==================== -->
+      <footer id="rhd-cockpit" class="rhd-cockpit" aria-label="영국식 우측 운전석 대시보드">
+        <!-- Current Clip Progress Scrubber -->
+        <div class="timeline-shell glass">
+          <span id="clip-badge" class="clip-badge">CLIP 1/4</span>
+          <span id="time-elapsed" class="time-mono">00:00</span>
+
+          <div id="timeline-track" class="timeline-track" role="slider" aria-label="현재 클립 재생 위치">
+            <div id="timeline-progress" class="timeline-progress"></div>
+            <div id="timeline-thumb" class="timeline-thumb"></div>
+          </div>
+
+          <span id="time-duration" class="time-mono">00:00</span>
+
+          <div class="timeline-tools">
+            <button type="button" id="speed-cycle-btn" class="micro-tool-btn" title="재생 배속 변경">
+              1.0×
+            </button>
+            <button type="button" id="mute-toggle-btn" class="micro-tool-btn" title="영상 음소거 토글">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Main RHD Semi-Transparent Dashboard Deck -->
+        <div class="dashboard-deck glass">
+          <!-- Left / Center Console: UK Left-Hand Traffic Info + Turn Signals -->
+          <div class="console-left">
+            <div class="rhd-tag-row">
+              <span class="rhd-pill">RHD · 영국 우측 운전석</span>
+              <span id="dash-drive-mode" class="dash-mode stopped">P · STOPPED</span>
+            </div>
+
+            <div class="indicator-cluster">
+              <button
+                type="button"
+                id="signal-left-btn"
+                class="signal-btn"
+                title="좌측 깜빡이 (단축키 Q)"
+                aria-pressed="false"
+              >
+                <span class="signal-arrow">◀</span>
+                <span class="signal-text">좌 깜빡이 <kbd>Q</kbd></span>
+              </button>
+
+              <div class="cluster-speedometer" aria-hidden="true">
+                <div id="dash-mph" class="mph-num">0</div>
+                <div class="mph-unit">MPH</div>
+              </div>
+
+              <button
+                type="button"
+                id="signal-right-btn"
+                class="signal-btn"
+                title="우측 깜빡이 (단축키 E)"
+                aria-pressed="false"
+              >
+                <span class="signal-text"><kbd>E</kbd> 우 깜빡이</span>
+                <span class="signal-arrow">▶</span>
+              </button>
+            </div>
+
+            <div class="console-hint">
+              Space: 주행/정지 · 브레이크=일시정지 · 액셀=주행/다음 구간 · Q/E: 깜빡이
+            </div>
+          </div>
+
+          <!-- Right Side: UK Right-Hand Steering Wheel + Brake / Accel Pedals -->
+          <div class="driver-side-right">
+            <div class="pedals-group" role="group" aria-label="브레이크 및 액셀 페달">
+              <button
+                type="button"
+                id="pedal-brake-btn"
+                class="pedal-btn brake"
+                title="브레이크 (영상 일시정지)"
+              >
+                <span class="pedal-grip" aria-hidden="true"></span>
+                <span class="pedal-title">BRAKE</span>
+                <span class="pedal-sub">정지</span>
+              </button>
+
+              <button
+                type="button"
+                id="pedal-accel-btn"
+                class="pedal-btn accel"
+                title="액셀 (주행 시작 / 재개 / 다음 구간)"
+              >
+                <span class="pedal-grip" aria-hidden="true"></span>
+                <span class="pedal-title">ACCEL</span>
+                <span class="pedal-sub">주행</span>
+              </button>
+            </div>
+
+            <!-- Right-Side UK Steering Wheel -->
+            <div id="steering-wheel-wrap" class="steering-wheel-wrap" aria-hidden="true">
+              <svg
+                id="steering-wheel-svg"
+                class="steering-wheel-svg"
+                viewBox="0 0 220 220"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="110" cy="110" r="94" stroke="rgba(148,163,184,0.34)" stroke-width="18" />
+                <circle cx="110" cy="110" r="94" stroke="rgba(15,23,42,0.88)" stroke-width="13" />
+                <rect x="106" y="10" width="8" height="14" rx="3" fill="#38bdf8" />
+                <path
+                  d="M24 106 L80 100 L80 122 L26 122 Z"
+                  fill="rgba(30,41,59,0.92)"
+                  stroke="rgba(148,163,184,0.3)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M196 106 L140 100 L140 122 L194 122 Z"
+                  fill="rgba(30,41,59,0.92)"
+                  stroke="rgba(148,163,184,0.3)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M96 142 L124 142 L119 198 L101 198 Z"
+                  fill="rgba(30,41,59,0.92)"
+                  stroke="rgba(148,163,184,0.3)"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="110"
+                  cy="112"
+                  r="36"
+                  fill="rgba(15,23,42,0.96)"
+                  stroke="rgba(148,163,184,0.42)"
+                  stroke-width="2.5"
+                />
+                <circle
+                  cx="110"
+                  cy="112"
+                  r="24"
+                  fill="rgba(30,41,59,0.8)"
+                  stroke="rgba(56,189,248,0.4)"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="110"
+                  y="110"
+                  text-anchor="middle"
+                  fill="#e2e8f0"
+                  font-size="11"
+                  font-weight="800"
+                  letter-spacing="1.2"
+                >
+                  UK
+                </text>
+                <text
+                  x="110"
+                  y="123"
+                  text-anchor="middle"
+                  fill="#38bdf8"
+                  font-size="8.5"
+                  font-weight="700"
+                  letter-spacing="1"
+                >
+                  RHD
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating Restore Cockpit Button -->
+      <button
+        type="button"
+        id="floating-restore-cockpit"
+        class="floating-restore-btn glass hidden"
+      >
+        <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="2.5"/>
+          <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
+        </svg>
+        <span>운전석 UI 다시 표시</span>
+      </button>
+    </div>
+
+  </body>
+</html>
