@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DriveAbroad</title>
-    <script type="module" crossorigin src="./assets/index-DbH3L5jD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BoyP2G3i.css">
+    <script type="module" crossorigin src="./assets/index-DIjDlYbo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B_mryase.css">
   </head>
   <body>
     <div id="app">
@@ -34,18 +34,14 @@
 
       <!-- ==================== CLEAN TOP HUD BAR ==================== -->
       <header class="hud-top">
-        <div class="brand-card glass">
-          <span class="uk-badge" aria-hidden="true">UK</span>
-          <div class="brand-text">
-            <h1>Stop &amp; Learn</h1>
-            <p id="stage-subtitle">Stage 1 / 4 · Westminster Bridge</p>
-          </div>
-        </div>
+        <a href="https://learnrobot.com" class="home-link-btn glass" title="Go to learnrobot.com">
+          <span>www.learnrobot.com</span>
+        </a>
 
         <!-- 4-Stage Interactive Checkpoint Stepper -->
         <nav id="route-stepper" class="route-stepper glass" aria-label="4 London driving stages"></nav>
 
-        <!-- Compact Status & Cockpit Toggle -->
+        <!-- Hidden Status Pill (kept for script state compatibility) -->
         <div class="top-right-controls">
           <div class="status-pill glass hidden" aria-live="polite">
             <span id="status-dot" class="status-dot stopped"></span>
@@ -53,20 +49,6 @@
             <span class="pill-sep">|</span>
             <span id="quiz-score-label">Quiz 0/4</span>
           </div>
-
-          <button
-            type="button"
-            id="toggle-cockpit-btn"
-            class="hud-toggle-btn glass active"
-            title="Show/Hide UK Right-Hand Drive (RHD) Dashboard"
-          >
-            <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/>
-              <circle cx="12" cy="12" r="2.5"/>
-              <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
-            </svg>
-            <span>Cockpit UI</span>
-          </button>
         </div>
       </header>
 
@@ -76,16 +58,11 @@
       <!-- ==================== INITIAL START OVERLAY (OVER CLIP 1 FIRST FRAME) ==================== -->
       <section id="start-overlay" class="start-overlay" aria-label="Start driving guide">
         <div class="start-card glass">
-          <div class="start-badge">LONDON 4-STAGE STOP &amp; LEARN</div>
           <h2>driving simulator : London, UK</h2>
-          
-          
           <button type="button" id="start-drive-btn" class="primary-cta start-cta">
             <span>Start Driving</span>
             <kbd class="keycap">Space</kbd>
           </button>
-          <div class="start-hints">
-            
         </div>
       </section>
 
@@ -196,6 +173,15 @@
             </button>
             <button type="button" id="mute-toggle-btn" class="micro-tool-btn" title="Toggle video mute">
               🔊
+            </button>
+            <button
+              type="button"
+              id="close-cockpit-btn"
+              class="micro-tool-btn cockpit-close-btn"
+              title="Close Cockpit UI"
+              aria-label="Close Cockpit UI"
+            >
+              ✕
             </button>
           </div>
         </div>
