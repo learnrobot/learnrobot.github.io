@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. 5개 페이지 메뉴 (여기서 수정하면 연결된 모든 페이지에 한 번에 반영됩니다)
     const NAV_ITEMS = [
-        { name: 'Meet the Robots', href: 'meet_the_robots.html', color: '#FFFB03' },
+        { name: 'Meet the Robots', href: 'index.html',           color: '#FFFB03' },
         { name: 'Robotics Tour',   href: 'robotics_tour.html',   color: '#00ff88' },
         { name: 'Robotics 101',    href: 'robotics_101.html',    color: '#b052ff' },
         { name: 'Industry Portal', href: 'industry_portal.html', color: '#ff8c00' },
@@ -91,6 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${hofHTML}
                 ${langHTML}
                 <div class="lr-sns-icons">
+                    <div class="lr-drive-wrap">
+                        <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="DriveAbroad">
+                            <i class="fas fa-car"></i>
+                        </a>
+                        <div class="lr-drive-tooltip">DriveAbroad</div>
+                    </div>
                     <div class="lr-email-wrap">
                         <a href="#" onclick="lrCopyEmail(event)" aria-label="Copy Email">
                             <i class="fas fa-envelope"></i>
@@ -122,6 +128,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <nav class="lr-drawer-nav">${drawerLinksHTML}</nav>
             ${tocHTML}
             <div class="lr-drawer-sns">
+                <div class="lr-drive-wrap">
+                    <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="DriveAbroad">
+                        <i class="fas fa-car"></i>
+                    </a>
+                    <div class="lr-drive-tooltip">DriveAbroad</div>
+                </div>
                 <div class="lr-email-wrap">
                     <a href="#" onclick="lrCopyEmail(event)" aria-label="Copy Email">
                         <i class="fas fa-envelope"></i>
