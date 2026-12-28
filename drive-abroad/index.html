@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>London Stop &amp; Learn — UK Driving Simulator</title>
-    <script type="module" crossorigin src="./assets/index-5nMYbC2v.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B7tsyLf2.css">
+    <script type="module" crossorigin src="./assets/index-pCDEqKSq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BoyP2G3i.css">
   </head>
   <body>
     <div id="app">
@@ -95,51 +95,55 @@
       </section>
 
       <!-- ==================== VISUAL-FIRST STOP & LEARN + MINI QUIZ CARD ==================== -->
-      <section
-        id="learning-card"
-        class="learning-card glass hidden"
+      <div
+        id="learning-overlay"
+        class="learning-overlay hidden"
+        role="dialog"
+        aria-modal="true"
         aria-live="polite"
         aria-label="영국 교통 규칙 학습 및 퀴즈 카드"
       >
-        <div class="card-header">
-          <div class="card-meta">
-            <span id="card-step-pill" class="step-pill">CHECKPOINT 1 / 4</span>
-            <span id="card-location" class="location-pill">웨스트민스터 다리</span>
+        <section id="learning-card" class="learning-card glass">
+          <div class="card-header">
+            <div class="card-meta">
+              <span id="card-step-pill" class="step-pill">CHECKPOINT 1 / 4</span>
+              <span id="card-location" class="location-pill">웨스트민스터 다리</span>
+            </div>
+            <span id="card-clip-tag" class="time-tag">CLIP 1</span>
           </div>
-          <span id="card-clip-tag" class="time-tag">CLIP 1</span>
-        </div>
 
-        <!-- Large Official UK Road Sign Stage (Top-Center Visual Focus) -->
-        <div class="sign-stage">
-          <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
-        </div>
-
-        <!-- 1-Line Core Title + 1-Line Punchy Rule Summary -->
-        <div class="card-headline">
-          <h2 id="card-title" class="card-title">좌측통행 · 우측 운전석</h2>
-          <p id="card-one-liner" class="card-one-liner">중앙선은 항상 내 오른쪽!</p>
-        </div>
-
-        <!-- Compact 1-Line Mini Quiz + Short Keyword Buttons -->
-        <div id="quiz-box" class="quiz-box">
-          <div class="quiz-header">
-            <span class="quiz-label">QUIZ</span>
-            <p id="quiz-question" class="quiz-question"></p>
+          <!-- Large Official UK Road Sign Stage (Top-Center Visual Focus) -->
+          <div class="sign-stage">
+            <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
           </div>
-          <div id="quiz-options" class="quiz-options"></div>
-          <div id="quiz-feedback" class="quiz-feedback hidden"></div>
-        </div>
 
-        <div class="card-actions">
-          <button type="button" id="card-replay-btn" class="dock-secondary-btn">
-            ↺ 다시 보기
-          </button>
-          <button type="button" id="card-next-btn" class="primary-cta compact locked">
-            <span id="card-next-label">퀴즈를 맞혀 주세요</span>
-            <kbd id="card-next-key" class="keycap hidden">Space</kbd>
-          </button>
-        </div>
-      </section>
+          <!-- 1-Line Core Title + 1-Line Punchy Rule Summary -->
+          <div class="card-headline">
+            <h2 id="card-title" class="card-title">좌측통행 · 우측 운전석</h2>
+            <p id="card-one-liner" class="card-one-liner">중앙선은 항상 내 오른쪽!</p>
+          </div>
+
+          <!-- Compact 1-Line Mini Quiz + Short Keyword Buttons -->
+          <div id="quiz-box" class="quiz-box">
+            <div class="quiz-header">
+              <span class="quiz-label">QUIZ</span>
+              <p id="quiz-question" class="quiz-question"></p>
+            </div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" id="card-replay-btn" class="dock-secondary-btn">
+              ↺ 다시 보기
+            </button>
+            <button type="button" id="card-next-btn" class="primary-cta compact locked">
+              <span id="card-next-label">퀴즈를 맞혀 주세요</span>
+              <kbd id="card-next-key" class="keycap hidden">Space</kbd>
+            </button>
+          </div>
+        </section>
+      </div>
 
       <!-- ==================== COURSE FINISH POPUP ==================== -->
       <div id="finish-overlay" class="finish-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
