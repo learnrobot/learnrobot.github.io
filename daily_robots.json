@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-29",
+    "slot": "2026-12-29-18",
+    "slotLabel": "18:00 KST",
+    "model": "ANYmal",
+    "category": "industrial",
+    "company": "ANYbotics",
+    "country": "ch",
+    "url": "https://www.anybotics.com",
+    "description": "An autonomous four-legged mobile robot designed for inspection and monitoring in challenging industrial environments like energy plants.",
+    "extraDesc": "It navigates complex, hazardous industrial sites autonomously to ensure safety and operational efficiency.",
+    "highlights": [],
+    "image": "image/daily/2026-12-29-18.jpg"
+  },
+  {
     "date": "2026-12-28",
     "slot": "2026-12-28-18",
     "slotLabel": "18:00 KST",
