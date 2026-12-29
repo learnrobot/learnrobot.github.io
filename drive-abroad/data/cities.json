@@ -10,7 +10,7 @@
   },
   {
     "id": "bangkok",
-    "city": "BANGKOK",
+    "city": "Bangkok",
     "country": "Thailand",
     "symbol": "assets/symbols/wat_arun.svg",
     "driveSide": "Left-Hand",
@@ -19,7 +19,7 @@
   },
   {
     "id": "vancouver",
-    "city": "VANCOUVER",
+    "city": "Vancouver",
     "country": "Canada",
     "symbol": "assets/symbols/lions_gate_bridge.svg",
     "driveSide": "Right-Hand",
