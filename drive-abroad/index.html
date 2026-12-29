@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DriveAbroad</title>
-    <script type="module" crossorigin src="./assets/index-CAvFBehb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-gyVJztI0.css">
+    <script type="module" crossorigin src="./assets/index-B6NBrrZK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChGw3uuX.css">
   </head>
   <body>
     <div id="app">
-      <!-- ==================== FULL-SCREEN 4-CLIP VIDEO STAGE ==================== -->
+      <!-- ==================== FULL-SCREEN VIDEO STAGE ==================== -->
       <div id="video-stage" class="video-stage">
         <video
           id="clip-video"
@@ -38,8 +38,8 @@
           <span>www.learnrobot.com</span>
         </a>
 
-        <!-- 4-Stage Interactive Checkpoint Stepper -->
-        <nav id="route-stepper" class="route-stepper glass" aria-label="4 London driving stages"></nav>
+        <!-- Interactive Checkpoint Stepper -->
+        <nav id="route-stepper" class="route-stepper glass" aria-label="Driving stages"></nav>
 
         <!-- Hidden Status Pill (kept for script state compatibility) -->
         <div class="top-right-controls">
@@ -47,7 +47,7 @@
             <span id="status-dot" class="status-dot stopped"></span>
             <span id="status-label">Ready to Drive</span>
             <span class="pill-sep">|</span>
-            <span id="quiz-score-label">Quiz 0/4</span>
+            <span id="quiz-score-label">Quiz 0/0</span>
           </div>
         </div>
       </header>
@@ -55,10 +55,10 @@
       <!-- Toast Notification Banner -->
       <div id="toast-banner" class="toast-banner glass hidden" role="status" aria-live="polite"></div>
 
-      <!-- ==================== INITIAL START OVERLAY (OVER CLIP 1 FIRST FRAME) ==================== -->
+      <!-- ==================== INITIAL START OVERLAY ==================== -->
       <section id="start-overlay" class="start-overlay" aria-label="Start driving guide">
         <div class="start-card glass">
-          <h2>driving simulator : London, UK</h2>
+          <h2 id="start-title">driving simulator</h2>
           <button type="button" id="start-drive-btn" class="primary-cta start-cta">
             <span>Start Driving</span>
             <kbd class="keycap">Space</kbd>
@@ -66,64 +66,65 @@
         </div>
       </section>
 
-      <!-- ==================== VISUAL-FIRST STOP & LEARN + MINI QUIZ CARD ==================== -->
+      <!-- ==================== VISUAL-FIRST 2-STEP TOGGLE QUIZ MODAL ==================== -->
       <div
         id="learning-overlay"
         class="learning-overlay hidden"
         role="dialog"
         aria-modal="true"
         aria-live="polite"
-        aria-label="UK traffic rules learning and quiz card"
+        aria-label="Traffic rules quiz"
       >
         <section id="learning-card" class="learning-card glass">
           <div class="card-header">
             <div class="card-meta">
-              <span id="card-step-pill" class="step-pill">CHECKPOINT 1 / 4</span>
-              <span id="card-location" class="location-pill">Westminster Bridge</span>
+              <span id="card-step-pill" class="step-pill">1 / 4</span>
+              <span id="card-location" class="location-pill"></span>
             </div>
-            <div class="card-header-right">
-              <span id="card-clip-tag" class="time-tag">CLIP 1</span>
-              <button
-                type="button"
-                id="card-close-btn"
-                class="card-close-btn"
-                title="Close quiz card"
-                aria-label="Close quiz card"
-              >
-                ✕
-              </button>
-            </div>
+            <button
+              type="button"
+              id="card-close-btn"
+              class="card-close-btn"
+              title="Close quiz card"
+              aria-label="Close quiz card"
+            >
+              ✕
+            </button>
           </div>
 
-          <!-- Large Official UK Road Sign Stage (Top-Center Visual Focus) -->
+          <!-- Large Road Sign Visual -->
           <div class="sign-stage">
             <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
           </div>
 
-          <!-- 1-Line Core Title + 1-Line Punchy Rule Summary -->
+          <!-- Short 2-3 Word Rule Title -->
           <div class="card-headline">
-            <h2 id="card-title" class="card-title">Keep Left · Right-Hand Drive</h2>
-            <p id="card-one-liner" class="card-one-liner">Always keep the center line to your right!</p>
+            <h2 id="card-title" class="card-title"></h2>
           </div>
 
-          <!-- Compact 1-Line Mini Quiz + Short Keyword Buttons -->
-          <div id="quiz-box" class="quiz-box">
-            <div class="quiz-header">
-              <span class="quiz-label">QUIZ</span>
+          <!-- Bottom In-Place Toggle Area: Step 1 (Quiz) <-> Step 2 (Result) -->
+          <div id="card-bottom-slot" class="card-bottom-slot">
+            <!-- Step 1: 2-Choice Quiz -->
+            <div id="quiz-step-view" class="quiz-step-view">
               <p id="quiz-question" class="quiz-question"></p>
+              <div id="quiz-options" class="quiz-options"></div>
             </div>
-            <div id="quiz-options" class="quiz-options"></div>
-            <div id="quiz-feedback" class="quiz-feedback hidden"></div>
-          </div>
 
-          <div class="card-actions">
-            <button type="button" id="card-replay-btn" class="dock-secondary-btn">
-              ↺ Replay Clip
-            </button>
-            <button type="button" id="card-next-btn" class="primary-cta compact locked">
-              <span id="card-next-label">Answer the quiz to continue</span>
-              <kbd id="card-next-key" class="keycap hidden">Space</kbd>
-            </button>
+            <!-- Step 2: Result Badge + Actions (replaces 2-choice quiz in-place) -->
+            <div id="result-step-view" class="result-step-view hidden">
+              <div id="result-status-pill" class="result-status-pill"></div>
+              <div id="result-core-badge" class="result-core-badge"></div>
+
+              <div class="card-actions">
+                <button type="button" id="card-replay-btn" class="dock-secondary-btn">
+                  ↺ Replay
+                </button>
+                <button type="button" id="card-next-btn" class="primary-cta compact ready-pulse">
+                  <span id="card-next-label">Drive Next Stage</span>
+                  <kbd id="card-next-key" class="keycap">Space</kbd>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -142,20 +143,18 @@
           </button>
           <div class="finish-trophy" aria-hidden="true">🏆</div>
           <div class="finish-badge">COURSE COMPLETE</div>
-          <h2 id="finish-title">London Course Complete!</h2>
-          <p id="finish-subtitle" class="finish-subtitle">
-            You've completed all UK road rule lessons from Westminster Bridge to Whitehall.
-          </p>
+          <h2 id="finish-title">Course Complete!</h2>
+          <p id="finish-subtitle" class="finish-subtitle"></p>
 
           <div class="finish-score-box">
             <div class="score-metric">
               <span class="score-label">Final Quiz Score</span>
-              <strong id="finish-score-value" class="score-value">4 / 4</strong>
+              <strong id="finish-score-value" class="score-value">0 / 0</strong>
             </div>
             <div class="score-divider"></div>
             <div class="score-metric">
               <span class="score-label">First-Try Accuracy</span>
-              <strong id="finish-accuracy-value" class="score-value accent">100%</strong>
+              <strong id="finish-accuracy-value" class="score-value accent">0%</strong>
             </div>
           </div>
 
@@ -173,8 +172,8 @@
         </div>
       </div>
 
-      <!-- ==================== UK RIGHT-HAND DRIVE (RHD) COCKPIT OVERLAY ==================== -->
-      <footer id="rhd-cockpit" class="rhd-cockpit" aria-label="UK Right-Hand Drive dashboard">
+      <!-- ==================== COCKPIT OVERLAY ==================== -->
+      <footer id="rhd-cockpit" class="rhd-cockpit" aria-label="Driving dashboard">
         <!-- Current Clip Progress Scrubber -->
         <div class="timeline-shell glass">
           <span id="clip-badge" class="clip-badge">CLIP 1/4</span>
@@ -206,12 +205,12 @@
           </div>
         </div>
 
-        <!-- Main RHD Semi-Transparent Dashboard Deck -->
-        <div class="dashboard-deck glass">
-          <!-- Left / Center Console: UK Left-Hand Traffic Info + Turn Signals -->
+        <!-- Main Semi-Transparent Dashboard Deck -->
+        <div id="dashboard-deck" class="dashboard-deck glass">
+          <!-- Console: Drive Info + Turn Signals -->
           <div class="console-left">
             <div class="rhd-tag-row">
-              <span class="rhd-pill">RHD · UK Right-Hand Drive</span>
+              <span id="rhd-pill" class="rhd-pill">RHD · Right-Hand Drive</span>
               <span id="dash-drive-mode" class="dash-mode stopped">P · STOPPED</span>
             </div>
 
@@ -229,7 +228,7 @@
 
               <div class="cluster-speedometer" aria-hidden="true">
                 <div id="dash-mph" class="mph-num">0</div>
-                <div class="mph-unit">MPH</div>
+                <div id="dash-speed-unit" class="mph-unit">MPH</div>
               </div>
 
               <button
@@ -249,7 +248,7 @@
             </div>
           </div>
 
-          <!-- Right Side: UK Right-Hand Steering Wheel + Brake / Accel Pedals -->
+          <!-- Driver Side: Steering Wheel + Brake / Accel Pedals -->
           <div class="driver-side-right">
             <div class="pedals-group" role="group" aria-label="Brake and accelerator pedals">
               <button
@@ -275,7 +274,7 @@
               </button>
             </div>
 
-            <!-- Right-Side UK Steering Wheel -->
+            <!-- Steering Wheel -->
             <div id="steering-wheel-wrap" class="steering-wheel-wrap" aria-hidden="true">
               <svg
                 id="steering-wheel-svg"
@@ -322,6 +321,7 @@
                   stroke-width="1.5"
                 />
                 <text
+                  id="wheel-badge-top"
                   x="110"
                   y="110"
                   text-anchor="middle"
@@ -333,6 +333,7 @@
                   UK
                 </text>
                 <text
+                  id="wheel-badge-sub"
                   x="110"
                   y="123"
                   text-anchor="middle"

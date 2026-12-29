@@ -1,0 +1,83 @@
+{
+  "id": "london",
+  "cityName": "London",
+  "country": "UK",
+  "pageTitle": "DriveAbroad · London",
+  "startTitle": "driving simulator : London, UK",
+  "finishTitle": "London Course Complete!",
+  "finishSubtitle": "You've completed all UK road rule stages from Westminster Bridge to Whitehall.",
+  "finishPerfectSubtitle": "Perfect! You mastered every London traffic rule without a single mistake!",
+  "cockpit": {
+    "driveSide": "RHD",
+    "driveSideLabel": "RHD · UK Right-Hand Drive",
+    "speedUnit": "MPH",
+    "wheelBadgeTop": "UK",
+    "wheelBadgeSub": "RHD"
+  },
+  "stages": [
+    {
+      "id": "westminster-bridge",
+      "clipSrc": "./videos/clip1.mp4",
+      "shortTitle": "Westminster Bridge",
+      "signType": "keep-left",
+      "ruleTitle": "Keep Left",
+      "quiz": {
+        "question": "Where should the center line be while driving?",
+        "options": [
+          { "icon": "arrow-left", "label": "To your left" },
+          { "icon": "arrow-right", "label": "To your right" }
+        ],
+        "correctIndex": 1,
+        "coreRule": "Always keep the center line to your right"
+      }
+    },
+    {
+      "id": "yellow-box-junction",
+      "clipSrc": "./videos/clip2.mp4",
+      "shortTitle": "Yellow Box Junction",
+      "signType": "yellow-box",
+      "ruleTitle": "Yellow Box",
+      "quiz": {
+        "question": "Green light, but the exit ahead is blocked. What should you do?",
+        "options": [
+          { "icon": "stop", "label": "Wait at stop line" },
+          { "icon": "car", "label": "Wait in the box" }
+        ],
+        "correctIndex": 0,
+        "coreRule": "Never enter unless your exit is clear"
+      }
+    },
+    {
+      "id": "parliament-square-roundabout",
+      "clipSrc": "./videos/clip3.mp4",
+      "shortTitle": "Parliament Square",
+      "signType": "roundabout",
+      "ruleTitle": "UK Roundabout",
+      "quiz": {
+        "question": "Which way do you circulate, and who has priority?",
+        "options": [
+          { "icon": "rotate-ccw", "label": "Counter-clockwise · Left" },
+          { "icon": "rotate-cw", "label": "Clockwise · Right" }
+        ],
+        "correctIndex": 1,
+        "coreRule": "Go clockwise · Give way to the right"
+      }
+    },
+    {
+      "id": "whitehall-central-london",
+      "clipSrc": "./videos/clip4.mp4",
+      "shortTitle": "Whitehall",
+      "signType": "congestion-bus",
+      "ruleTitle": "C Zone & Bus",
+      "quiz": {
+        "question": "What must you do when entering a red 'C' zone?",
+        "options": [
+          { "icon": "free", "label": "Pass for free" },
+          { "icon": "pay", "label": "Pay the charge" }
+        ],
+        "correctIndex": 1,
+        "coreRule": "Pay the C Zone charge · Avoid bus lanes"
+      }
+    }
+  ]
+}
