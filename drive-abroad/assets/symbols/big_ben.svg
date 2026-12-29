@@ -1,0 +1,31 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Neon Line-Art: Elizabeth Tower (Big Ben), London -->
+  <!-- Ground horizon -->
+  <line x1="22" y1="108" x2="98" y2="108" stroke="#2C9999" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+
+  <!-- Spire & Finial -->
+  <line x1="60" y1="8" x2="60" y2="17" stroke="#FFFB03" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M60 17 L49 38 H71 L60 17 Z" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="53" y1="30" x2="67" y2="30" stroke="#2C9999" stroke-width="1.8"/>
+
+  <!-- Belfry / Lantern Stage -->
+  <rect x="46" y="38" width="28" height="10" rx="1.5" stroke="#E2E8F0" stroke-width="2.2"/>
+  <line x1="53" y1="38" x2="53" y2="48" stroke="#2C9999" stroke-width="1.6"/>
+  <line x1="60" y1="38" x2="60" y2="48" stroke="#2C9999" stroke-width="1.6"/>
+  <line x1="67" y1="38" x2="67" y2="48" stroke="#2C9999" stroke-width="1.6"/>
+
+  <!-- Clock Stage -->
+  <rect x="42" y="48" width="36" height="28" rx="2" stroke="#E2E8F0" stroke-width="2.4"/>
+  <circle cx="60" cy="62" r="9.5" stroke="#FFFB03" stroke-width="2.2"/>
+  <!-- Clock Hands (10:10) -->
+  <path d="M60 62 L60 56" stroke="#FFFB03" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 62 L65 62" stroke="#FFFB03" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="60" cy="62" r="1.4" fill="#FFFB03"/>
+
+  <!-- Tower Shaft with Gothic Vertical Ribs -->
+  <rect x="45" y="76" width="30" height="32" stroke="#E2E8F0" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="52.5" y1="76" x2="52.5" y2="108" stroke="#2C9999" stroke-width="1.8"/>
+  <line x1="60" y1="76" x2="60" y2="108" stroke="#2C9999" stroke-width="1.8"/>
+  <line x1="67.5" y1="76" x2="67.5" y2="108" stroke="#2C9999" stroke-width="1.8"/>
+  <line x1="45" y1="92" x2="75" y2="92" stroke="#2C9999" stroke-width="1.6" stroke-opacity="0.75"/>
+</svg>

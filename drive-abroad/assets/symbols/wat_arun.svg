@@ -1,0 +1,32 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Neon Line-Art: Wat Arun (Temple of Dawn), Bangkok -->
+  <!-- Spire tip (Noppasun trident accent) -->
+  <line x1="60" y1="10" x2="60" y2="22" stroke="#FFFB03" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M56 15 Q60 19 64 15" stroke="#FFFB03" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Central Prang (tiered Khmer-style spire) -->
+  <path d="M60 22 C56 30 53 38 51 48 H69 C67 38 64 30 60 22 Z" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="54" y1="34" x2="66" y2="34" stroke="#2C9999" stroke-width="1.7"/>
+  <line x1="52.5" y1="41" x2="67.5" y2="41" stroke="#2C9999" stroke-width="1.7"/>
+
+  <!-- Central Prang Middle & Lower Tiers -->
+  <path d="M47 48 H73 L76 62 H44 L47 48 Z" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M40 62 H80 L84 78 H36 L40 62 Z" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Central Niche Arch -->
+  <path d="M55 78 V67 Q60 62 65 67 V78" stroke="#FFFB03" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Flanking Left & Right Minor Prangs -->
+  <path d="M27 52 L22 68 H32 L27 52 Z" stroke="#2C9999" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="20" y="68" width="14" height="18" stroke="#2C9999" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M93 52 L88 68 H98 L93 52 Z" stroke="#2C9999" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="86" y="68" width="14" height="18" stroke="#2C9999" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Stepped Terrace Base -->
+  <path d="M28 78 H92 L98 94 H22 L28 78 Z" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="16" y1="94" x2="104" y2="94" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Chao Phraya River Reflection Waves -->
+  <path d="M24 103 Q36 99 48 103 T72 103 T96 103" stroke="#2C9999" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 110 Q48 107 60 110 T84 110" stroke="#2C9999" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.65"/>
+</svg>

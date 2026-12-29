@@ -1,0 +1,18 @@
+<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="thMFlow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#thMFlow)">
+    <rect x="14" y="14" width="132" height="132" rx="14" fill="#0284C7"/>
+    <rect x="19" y="19" width="122" height="122" rx="10" stroke="#FFFFFF" stroke-width="4.5"/>
+    <!-- M-Flow Bold Badge -->
+    <rect x="28" y="34" width="104" height="52" rx="10" fill="#FFFFFF"/>
+    <text x="80" y="69" text-anchor="middle" fill="#0369A1" font-family="Arial, sans-serif" font-size="25" font-weight="900" letter-spacing="0.5">M-Flow</text>
+    <!-- No-Barrier / Express Tag -->
+    <text x="80" y="106" text-anchor="middle" fill="#E0F2FE" font-family="Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">NO BARRIER TOLL</text>
+    <rect x="34" y="116" width="92" height="18" rx="9" fill="#0C4A6E" stroke="#7DD3FC" stroke-width="1.5"/>
+    <text x="80" y="128.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="9" font-weight="800" letter-spacing="0.6">PRE-REGISTERED</text>
+  </g>
+</svg>
