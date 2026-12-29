@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Drive Abroad</title>
     <link rel="icon" href="/image/favicon.png?v=2" type="image/png" />
-    <script type="module" crossorigin src="./assets/index-BVCSS9Jj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BuNdugpn.css">
+    <script type="module" crossorigin src="./assets/index-DnsCsYRt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3g42hH1.css">
   </head>
   <body>
     <div id="app">
@@ -321,64 +321,144 @@
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <circle cx="110" cy="110" r="94" stroke="rgba(148,163,184,0.34)" stroke-width="18" />
-                  <circle cx="110" cy="110" r="94" stroke="rgba(15,23,42,0.88)" stroke-width="13" />
-                  <rect x="106" y="10" width="8" height="14" rx="3" fill="#38bdf8" />
+                  <defs>
+                    <linearGradient id="wheelRimCyan" x1="110" y1="6" x2="110" y2="214" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#67E8F9" />
+                      <stop offset="50%" stop-color="#22D3EE" />
+                      <stop offset="100%" stop-color="#0EA5E9" />
+                    </linearGradient>
+                    <linearGradient id="wheelRimBody" x1="110" y1="12" x2="110" y2="208" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2B3D5B" />
+                      <stop offset="50%" stop-color="#1B2840" />
+                      <stop offset="100%" stop-color="#131E32" />
+                    </linearGradient>
+                    <linearGradient id="wheelSpokeBody" x1="110" y1="90" x2="110" y2="198" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#273854" />
+                      <stop offset="100%" stop-color="#141F33" />
+                    </linearGradient>
+                    <radialGradient id="wheelHubOuter" cx="50%" cy="32%" r="68%">
+                      <stop offset="0%" stop-color="#233450" />
+                      <stop offset="100%" stop-color="#0E1728" />
+                    </radialGradient>
+                    <radialGradient id="wheelHubInner" cx="50%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#13213A" />
+                      <stop offset="100%" stop-color="#070D19" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Solid Opaque Spokes with Neon Cyan Borders & Accents -->
                   <path
-                    d="M24 106 L80 100 L80 122 L26 122 Z"
-                    fill="rgba(30,41,59,0.92)"
-                    stroke="rgba(148,163,184,0.3)"
+                    d="M22 97 L84 94 L84 126 L22 123 Z"
+                    fill="url(#wheelSpokeBody)"
+                    stroke="#22D3EE"
+                    stroke-width="2.6"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="38"
+                    y1="110"
+                    x2="62"
+                    y2="110"
+                    stroke="#38BDF8"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+
+                  <path
+                    d="M198 97 L136 94 L136 126 L198 123 Z"
+                    fill="url(#wheelSpokeBody)"
+                    stroke="#22D3EE"
+                    stroke-width="2.6"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="158"
+                    y1="110"
+                    x2="182"
+                    y2="110"
+                    stroke="#38BDF8"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+
+                  <path
+                    d="M91 138 L129 138 L123 198 L97 198 Z"
+                    fill="url(#wheelSpokeBody)"
+                    stroke="#22D3EE"
+                    stroke-width="2.6"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="110"
+                    y1="158"
+                    x2="110"
+                    y2="182"
+                    stroke="#38BDF8"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Thick Opaque Rim with Crisp Cyan Outer & Inner Highlights -->
+                  <circle cx="110" cy="110" r="91" stroke="url(#wheelRimCyan)" stroke-width="25" />
+                  <circle cx="110" cy="110" r="91" stroke="url(#wheelRimBody)" stroke-width="19" />
+                  <path
+                    d="M46 46 A91 91 0 0 1 174 46"
+                    stroke="#67E8F9"
+                    stroke-opacity="0.38"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- 12 O'Clock High-Visibility Neon Yellow Center Marker -->
+                  <rect
+                    x="102"
+                    y="5.5"
+                    width="16"
+                    height="27"
+                    rx="4.5"
+                    fill="#FFFB03"
+                    stroke="#070D19"
                     stroke-width="2"
                   />
-                  <path
-                    d="M196 106 L140 100 L140 122 L194 122 Z"
-                    fill="rgba(30,41,59,0.92)"
-                    stroke="rgba(148,163,184,0.3)"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M96 142 L124 142 L119 198 L101 198 Z"
-                    fill="rgba(30,41,59,0.92)"
-                    stroke="rgba(148,163,184,0.3)"
-                    stroke-width="2"
+
+                  <!-- Solid Opaque Center Hub -->
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="44"
+                    fill="url(#wheelHubOuter)"
+                    stroke="#22D3EE"
+                    stroke-width="3.2"
                   />
                   <circle
                     cx="110"
-                    cy="112"
+                    cy="110"
                     r="36"
-                    fill="rgba(15,23,42,0.96)"
-                    stroke="rgba(148,163,184,0.42)"
-                    stroke-width="2.5"
-                  />
-                  <circle
-                    cx="110"
-                    cy="112"
-                    r="24"
-                    fill="rgba(30,41,59,0.8)"
-                    stroke="rgba(56,189,248,0.4)"
-                    stroke-width="1.5"
+                    fill="url(#wheelHubInner)"
+                    stroke="#38BDF8"
+                    stroke-width="1.6"
                   />
                   <text
                     id="wheel-badge-top"
                     x="110"
-                    y="110"
+                    y="108"
                     text-anchor="middle"
-                    fill="#e2e8f0"
-                    font-size="11"
-                    font-weight="800"
-                    letter-spacing="1.2"
+                    fill="#FFFFFF"
+                    font-size="22"
+                    font-weight="900"
+                    letter-spacing="1.4"
                   >
                     UK
                   </text>
                   <text
                     id="wheel-badge-sub"
                     x="110"
-                    y="123"
+                    y="127"
                     text-anchor="middle"
-                    fill="#38bdf8"
-                    font-size="8.5"
-                    font-weight="700"
-                    letter-spacing="1"
+                    fill="#22D3EE"
+                    font-size="14"
+                    font-weight="800"
+                    letter-spacing="1.5"
                   >
                     RHD
                   </text>
