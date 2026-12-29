@@ -117,24 +117,38 @@ async function fetchWikiImage(model, company) {
 }
 
 // 이미지 다운로드 후 image/daily/YYYY-MM-DD.ext 로 저장 (엑박 방지)
+// 이미지 다운로드 후 image/daily/YYYY-MM-DD.ext 로 저장 (엑박 방지)
 async function downloadImage(imgUrl, dateStr) {
     if (!imgUrl) return '';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
     try {
+        let referer = '';
+        try { referer = new URL(imgUrl).origin + '/'; } catch {}
         const res = await fetch(imgUrl, {
             signal: controller.signal,
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+                ...(referer ? { 'Referer': referer } : {})
             },
             redirect: 'follow'
         });
-        if (!res.ok) return '';
+        if (!res.ok) {
+            console.log(`⚠️ 이미지 HTTP 오류 (${res.status}): ${imgUrl}`);
+            return '';
+        }
         const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        if (!contentType.startsWith('image/') || contentType.includes('svg')) return '';
+        if (!contentType.startsWith('image/') || contentType.includes('svg')) {
+            console.log(`⚠️ 지원하지 않는 파일 형식 (${contentType || '없음'}): ${imgUrl}`);
+            return '';
+        }
 
         const buffer = Buffer.from(await res.arrayBuffer());
-        if (buffer.length < 12000) return ''; // 12KB 미만(아이콘/깨진 파일) 제외
+        if (buffer.length < 12000) {
+            console.log(`⚠️ 이미지 용량 너무 작음 (${buffer.length} bytes): ${imgUrl}`);
+            return ''; // 12KB 미만(아이콘/깨진 파일) 제외
+        }
 
         let ext = '.jpg';
         if (contentType.includes('png')) ext = '.png';
@@ -144,7 +158,8 @@ async function downloadImage(imgUrl, dateStr) {
         const fileName = `${dateStr}${ext}`;
         fs.writeFileSync(path.join(IMG_DIR, fileName), buffer);
         return `image/daily/${fileName}`;
-    } catch {
+    } catch (err) {
+        console.log(`⚠️ 이미지 다운로드 예외 (${err.name}): ${err.message}`);
         return '';
     } finally {
         clearTimeout(timer);
@@ -175,7 +190,7 @@ Return ONLY a valid JSON object (no markdown fences):
   "country": "2-letter ISO lowercase country code (e.g., us, kr, jp, de, fr, ch, cn, gb)",
   "url": "https://official-website-url",
   "description": "1 to 2 concise sentences (max 35 words) explaining what this robot does and where it works.",
-  "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact.",
+  "extraDesc": "1 short sentence (max 15 words) on a notable feature or real-world impact."
   
 }
 `.trim()
@@ -264,26 +279,31 @@ if (!CUSTOM_ROBOT && robots.some(r => r.slot === currentSlot)) {
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         console.log(`🔍 [${attempt}/${maxAttempts}] 로봇 발굴 중...`);
         const candidate = await discoverRobotWithAI(usedList);
-        console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
-		
+        		
         if (candidate.error === 'ERROR_NO_INFO') {
             throw new Error(`AI가 "${CUSTOM_ROBOT}"에 대한 정확한 정보를 찾지 못해 등록을 중단했습니다.`);
         }
 		console.log(`🤖 후보: ${candidate.model} (${candidate.company})`);
 
-     let imgUrl = CUSTOM_IMAGE_URL;
-        if (imgUrl) {
-            console.log(`🎯 수동 지정 이미지 사용: ${imgUrl}`);
-        } else {
-            imgUrl = await fetchSiteImage(candidate.url);
+     console.log(`📥 입력값 확인 - CUSTOM_ROBOT: ${CUSTOM_ROBOT ? '있음' : '비어있음'} / CUSTOM_IMAGE_URL: ${CUSTOM_IMAGE_URL ? '있음' : '비어있음'}`);
+
+        let localImg = '';
+        if (CUSTOM_IMAGE_URL) {
+            console.log(`🎯 수동 지정 이미지 사용: ${CUSTOM_IMAGE_URL}`);
+            localImg = await downloadImage(CUSTOM_IMAGE_URL, currentSlot);
+        }
+
+        if (!localImg) {
+            if (CUSTOM_IMAGE_URL) {
+                console.log('↩️ 수동 이미지 실패 → 공식 사이트/위키백과에서 자동 탐색합니다.');
+            }
+            let imgUrl = await fetchSiteImage(candidate.url);
             if (!imgUrl) {
                 console.log('🌐 공식 사이트 이미지 없음 → 위키백과 탐색 중...');
                 imgUrl = await fetchWikiImage(candidate.model, candidate.company);
             }
+            localImg = await downloadImage(imgUrl, currentSlot);
         }
-
-        // 변경 전: const localImg = await downloadImage(imgUrl, today);
-const localImg = await downloadImage(imgUrl, currentSlot);
         if (localImg) {
             selectedRobot = candidate;
             savedImagePath = localImg;
