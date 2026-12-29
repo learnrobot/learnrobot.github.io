@@ -1,0 +1,29 @@
+[
+  {
+    "id": "london",
+    "city": "LONDON",
+    "country": "UK",
+    "symbol": "assets/symbols/big_ben.svg",
+    "driveSide": "Left-Hand",
+    "unit": "mph",
+    "status": "ready"
+  },
+  {
+    "id": "bangkok",
+    "city": "BANGKOK",
+    "country": "Thailand",
+    "symbol": "assets/symbols/wat_arun.svg",
+    "driveSide": "Left-Hand",
+    "unit": "km/h",
+    "status": "ready"
+  },
+  {
+    "id": "tokyo",
+    "city": "TOKYO",
+    "country": "Japan",
+    "symbol": "assets/symbols/tokyo_tower.svg",
+    "driveSide": "Left-Hand",
+    "unit": "km/h",
+    "status": "coming_soon"
+  }
+]

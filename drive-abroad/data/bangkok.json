@@ -1,0 +1,82 @@
+[
+  {
+    "clip": "videos/bangkok/clip1.mp4",
+    "location": "Sukhumvit Road",
+    "signImg": "assets/th/keep_left.svg",
+    "title": "Keep Left · km/h",
+    "question": "Which side do you drive on in Thailand?",
+    "options": ["⬅️ Left side (km/h)", "➡️ Right side (mph)"],
+    "answer": 0,
+    "resultBadge": "⬅️ Left-hand traffic · Speed is in km/h"
+  },
+  {
+    "clip": "videos/bangkok/clip2.mp4",
+    "location": "Silom Road",
+    "signImg": "assets/th/red_white_curb.svg",
+    "title": "Red & White Curb",
+    "question": "Can you stop here for a quick coffee?",
+    "options": ["🚫 No parking or stopping", "⏱️ 5-min stop OK"],
+    "answer": 0,
+    "resultBadge": "🚫 Strict no-stopping zone (wheel clamp/fine)"
+  },
+  {
+    "clip": "videos/bangkok/clip3.mp4",
+    "location": "Asok Intersection",
+    "signImg": "assets/th/left_turn_anytime.svg",
+    "title": "Left Turn Anytime",
+    "question": "Light is red, but this sign is posted. What do you do?",
+    "options": ["⬅️ Yield & turn left", "🛑 Wait for green"],
+    "answer": 0,
+    "resultBadge": "⬅️ Turn left with caution when this sign is shown"
+  },
+  {
+    "clip": "videos/bangkok/clip4.mp4",
+    "location": "Vibhavadi Rangsit Rd",
+    "signImg": "assets/th/u_turn.svg",
+    "title": "U-Turn Lane",
+    "question": "Which lane do you use for a Bangkok U-turn?",
+    "options": ["➡️ Far right lane", "⬅️ Far left lane"],
+    "answer": 0,
+    "resultBadge": "➡️ Move to the rightmost lane early"
+  },
+  {
+    "clip": "videos/bangkok/clip5.mp4",
+    "location": "Sirat Expressway",
+    "signImg": "assets/th/m_flow.svg",
+    "title": "M-Flow Toll Lane",
+    "question": "Driving a rental car without a pass. Enter the blue M-Flow lane?",
+    "options": ["🚫 Avoid · Use Cash lane", "🚗 Yes, pay at exit"],
+    "answer": 0,
+    "resultBadge": "🚫 Unregistered cars get 10x penalty fines"
+  },
+  {
+    "clip": "videos/bangkok/clip6.mp4",
+    "location": "Thonglor Soi",
+    "signImg": "assets/th/stop_th.svg",
+    "title": "STOP (หยุด)",
+    "question": "What does this red octagon 'หยุด' mean?",
+    "options": ["🛑 Full stop", "⚠️ Slow down only"],
+    "answer": 0,
+    "resultBadge": "🛑 Complete stop before entering the main road"
+  },
+  {
+    "clip": "videos/bangkok/clip7.mp4",
+    "location": "Siam Square",
+    "signImg": "assets/th/yellow_white_curb.svg",
+    "title": "Yellow & White Curb",
+    "question": "What is allowed at a yellow-and-white curb?",
+    "options": ["🚕 Quick drop-off only", "🅿️ Free parking"],
+    "answer": 0,
+    "resultBadge": "🚕 Brief drop-off OK · Never leave the car"
+  },
+  {
+    "clip": "videos/bangkok/clip8.mp4",
+    "location": "Rama IV Road",
+    "signImg": "assets/th/motorbike_caution.svg",
+    "title": "Motorbike Filtering",
+    "question": "Traffic is slow. What must you check before turning left?",
+    "options": ["🏍️ Left mirror & blind spot", "🚗 Only cars ahead"],
+    "answer": 0,
+    "resultBadge": "🏍️ Motorbikes weave on the left constantly"
+  }
+]
