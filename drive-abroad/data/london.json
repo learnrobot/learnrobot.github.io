@@ -5,8 +5,8 @@
   "pageTitle": "DriveAbroad · London",
   "startTitle": "driving simulator : London, UK",
   "finishTitle": "London Course Complete!",
-  "finishSubtitle": "You've completed all UK road rule stages from Westminster Bridge to Whitehall.",
-  "finishPerfectSubtitle": "Perfect! You mastered every London traffic rule without a single mistake!",
+  "finishSubtitle": "You've completed all 8 London driving & UK road rule stages.",
+  "finishPerfectSubtitle": "Perfect! You mastered all 8 London traffic rules without a single mistake!",
   "cockpit": {
     "driveSide": "RHD",
     "driveSideLabel": "RHD · UK Right-Hand Drive",
@@ -34,7 +34,7 @@
     {
       "id": "yellow-box-junction",
       "clipSrc": "./videos/clip2.mp4",
-      "shortTitle": "Yellow Box Junction",
+      "shortTitle": "Yellow Box",
       "signType": "yellow-box",
       "ruleTitle": "Yellow Box",
       "quiz": {
@@ -50,7 +50,7 @@
     {
       "id": "parliament-square-roundabout",
       "clipSrc": "./videos/clip3.mp4",
-      "shortTitle": "Parliament Square",
+      "shortTitle": "Parliament Sq",
       "signType": "roundabout",
       "ruleTitle": "UK Roundabout",
       "quiz": {
@@ -77,6 +77,70 @@
         ],
         "correctIndex": 1,
         "coreRule": "Pay the C Zone charge · Avoid bus lanes"
+      }
+    },
+    {
+      "id": "london-ulez",
+      "clipSrc": "./videos/clip5.mp4",
+      "shortTitle": "ULEZ Zone",
+      "signImage": "./assets/uk/ulez.svg",
+      "ruleTitle": "ULEZ Zone",
+      "quiz": {
+        "question": "When does London's ULEZ operate?",
+        "options": [
+          { "icon": "clock", "label": "Weekdays only" },
+          { "icon": "pay", "label": "24/7 · Daily fee" }
+        ],
+        "correctIndex": 1,
+        "coreRule": "ULEZ runs 24/7 — non-compliant cars pay daily"
+      }
+    },
+    {
+      "id": "white-zigzag-lines",
+      "clipSrc": "./videos/clip6.mp4",
+      "shortTitle": "White Zig-Zag",
+      "signImage": "./assets/uk/white-zigzag.svg",
+      "ruleTitle": "White Zig-Zag",
+      "quiz": {
+        "question": "What is forbidden on white zig-zag crossing lines?",
+        "options": [
+          { "icon": "ban", "label": "Parking & overtaking" },
+          { "icon": "car", "label": "Driving straight" }
+        ],
+        "correctIndex": 0,
+        "coreRule": "No parking or overtaking on white zig-zag lines"
+      }
+    },
+    {
+      "id": "20-mph-zone",
+      "clipSrc": "./videos/clip7.mp4",
+      "shortTitle": "20 mph Zone",
+      "signImage": "./assets/uk/20-mph-zone.svg",
+      "ruleTitle": "20 mph Zone",
+      "quiz": {
+        "question": "What must you follow inside a 20 mph zone?",
+        "options": [
+          { "icon": "speed", "label": "Max 20 mph · Humps" },
+          { "icon": "arrow-right", "label": "30 mph when clear" }
+        ],
+        "correctIndex": 0,
+        "coreRule": "Stay at 20 mph max and watch for traffic calming"
+      }
+    },
+    {
+      "id": "width-restriction",
+      "clipSrc": "./videos/clip8.mp4",
+      "shortTitle": "Width 6'6\"",
+      "signImage": "./assets/uk/width-restriction.svg",
+      "ruleTitle": "Width Limit 6'6\"",
+      "quiz": {
+        "question": "Can a vehicle wider than 6'6\" (2.0m) pass through?",
+        "options": [
+          { "icon": "ban", "label": "No · Must divert" },
+          { "icon": "car", "label": "Yes · Drive slowly" }
+        ],
+        "correctIndex": 0,
+        "coreRule": "No vehicles wider than 6'6\" (2.0m) may enter"
       }
     }
   ]

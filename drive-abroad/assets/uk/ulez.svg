@@ -1,0 +1,25 @@
+<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ulezShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#ulezShadow)">
+    <!-- Official TfL London ULEZ green plate -->
+    <rect x="14" y="10" width="132" height="140" rx="14" fill="#007A33"/>
+    <rect x="19" y="15" width="122" height="130" rx="10" stroke="#FFFFFF" stroke-width="4.5"/>
+
+    <!-- Top white header strip: Ultra Low Emission Zone -->
+    <rect x="26" y="23" width="108" height="32" rx="6" fill="#FFFFFF"/>
+    <text x="80" y="36.5" text-anchor="middle" fill="#007A33" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.4">ULTRA LOW</text>
+    <text x="80" y="49" text-anchor="middle" fill="#007A33" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.3">EMISSION ZONE</text>
+
+    <!-- Bold ULEZ emblem -->
+    <circle cx="80" cy="86" r="24" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+    <text x="80" y="94" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" letter-spacing="1.2">ULEZ</text>
+
+    <!-- Bottom enforcement badge -->
+    <rect x="34" y="118" width="92" height="19" rx="9.5" fill="#052E16" fill-opacity="0.72" stroke="#86EFAC" stroke-width="1.5"/>
+    <text x="80" y="131" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.8">AT ANY TIME</text>
+  </g>
+</svg>
