@@ -17,7 +17,7 @@
   "stages": [
     {
       "id": "westminster-bridge",
-      "clipSrc": "./videos/clip1.mp4",
+      "clipSrc": "./videos/london/clip1.mp4",
       "shortTitle": "Westminster Bridge",
       "signType": "keep-left",
       "ruleTitle": "Keep Left",
@@ -33,7 +33,7 @@
     },
     {
       "id": "yellow-box-junction",
-      "clipSrc": "./videos/clip2.mp4",
+      "clipSrc": "./videos/london/clip2.mp4",
       "shortTitle": "Yellow Box",
       "signType": "yellow-box",
       "ruleTitle": "Yellow Box",
@@ -49,7 +49,7 @@
     },
     {
       "id": "parliament-square-roundabout",
-      "clipSrc": "./videos/clip3.mp4",
+      "clipSrc": "./videos/london/clip3.mp4",
       "shortTitle": "Parliament Sq",
       "signType": "roundabout",
       "ruleTitle": "UK Roundabout",
@@ -65,7 +65,7 @@
     },
     {
       "id": "whitehall-central-london",
-      "clipSrc": "./videos/clip4.mp4",
+      "clipSrc": "./videos/london/clip4.mp4",
       "shortTitle": "Whitehall",
       "signType": "congestion-bus",
       "ruleTitle": "C Zone & Bus",
@@ -81,7 +81,7 @@
     },
     {
       "id": "london-ulez",
-      "clipSrc": "./videos/clip5.mp4",
+      "clipSrc": "./videos/london/clip5.mp4",
       "shortTitle": "ULEZ Zone",
       "signImage": "./assets/uk/ulez.svg",
       "ruleTitle": "ULEZ Zone",
@@ -97,7 +97,7 @@
     },
     {
       "id": "white-zigzag-lines",
-      "clipSrc": "./videos/clip6.mp4",
+      "clipSrc": "./videos/london/clip6.mp4",
       "shortTitle": "White Zig-Zag",
       "signImage": "./assets/uk/white-zigzag.svg",
       "ruleTitle": "White Zig-Zag",
@@ -113,7 +113,7 @@
     },
     {
       "id": "20-mph-zone",
-      "clipSrc": "./videos/clip7.mp4",
+      "clipSrc": "./videos/london/clip7.mp4",
       "shortTitle": "20 mph Zone",
       "signImage": "./assets/uk/20-mph-zone.svg",
       "ruleTitle": "20 mph Zone",
@@ -129,7 +129,7 @@
     },
     {
       "id": "width-restriction",
-      "clipSrc": "./videos/clip8.mp4",
+      "clipSrc": "./videos/london/clip8.mp4",
       "shortTitle": "Width 6'6\"",
       "signImage": "./assets/uk/width-restriction.svg",
       "ruleTitle": "Width Limit 6'6\"",
