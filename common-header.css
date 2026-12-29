@@ -543,7 +543,7 @@ html, body {
         min-height: 0 !important;
     }
 }
-/* 햄버거 메뉴 안 이메일 & DriveAbroad 툴팁 (아이콘 위쪽으로 표시) */
+/* 햄버거 메뉴 안 이메일 & Drive Abroad 툴팁 (아이콘 위쪽으로 표시) */
 .lr-drawer-sns .lr-email-tooltip,
 .lr-drawer-sns .lr-drive-tooltip {
     top: auto;

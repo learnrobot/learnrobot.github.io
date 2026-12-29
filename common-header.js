@@ -92,10 +92,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${langHTML}
                 <div class="lr-sns-icons">
                     <div class="lr-drive-wrap">
-                        <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="DriveAbroad">
+                        <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="Drive Abroad">
                             <i class="fas fa-car"></i>
                         </a>
-                        <div class="lr-drive-tooltip">DriveAbroad</div>
+                        <div class="lr-drive-tooltip">Drive Abroad</div>
                     </div>
                     <div class="lr-email-wrap">
                         <a href="#" onclick="lrCopyEmail(event)" aria-label="Copy Email">
@@ -129,10 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
             ${tocHTML}
             <div class="lr-drawer-sns">
                 <div class="lr-drive-wrap">
-                    <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="DriveAbroad">
+                    <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="Drive Abroad">
                         <i class="fas fa-car"></i>
                     </a>
-                    <div class="lr-drive-tooltip">DriveAbroad</div>
+                    <div class="lr-drive-tooltip">Drive Abroad</div>
                 </div>
                 <div class="lr-email-wrap">
                     <a href="#" onclick="lrCopyEmail(event)" aria-label="Copy Email">
