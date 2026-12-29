@@ -3,366 +3,404 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DriveAbroad</title>
-    <script type="module" crossorigin src="./assets/index-CbrXcbBJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bm_CIXzy.css">
+    <title>DRIVE ABROAD</title>
+    <script type="module" crossorigin src="./assets/index-CmvfvxZn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CNmqQed7.css">
   </head>
   <body>
     <div id="app">
-      <!-- ==================== FULL-SCREEN VIDEO STAGE ==================== -->
-      <div id="video-stage" class="video-stage">
-        <video
-          id="clip-video"
-          class="bg-media"
-          playsinline
-          preload="auto"
-        ></video>
+      <!-- ==================== CITY SELECTION HUB PAGE ==================== -->
+      <main id="hub-view" class="hub-view hidden" aria-label="City selection hub">
+        <div class="hub-bg-glow" aria-hidden="true"></div>
 
-        <!-- Hidden preloader for seamless transition to next clip -->
-        <video
-          id="clip-preloader"
-          class="hidden"
-          preload="auto"
-          muted
-          playsinline
-          aria-hidden="true"
-        ></video>
+        <header class="hub-top-bar">
+          <a href="https://learnrobot.com" class="home-link-btn glass" title="Go to learnrobot.com">
+            <span>www.learnrobot.com</span>
+          </a>
+        </header>
 
-        <!-- Subtle atmospheric edge vignette -->
-        <div class="stage-vignette" aria-hidden="true"></div>
-      </div>
+        <div class="hub-container">
+          <section class="hub-hero">
+            <div class="hub-kicker">GLOBAL DRIVING GUIDE</div>
+            <h1 class="hub-title">DRIVE ABROAD</h1>
+            <p class="hub-subtitle">
+              Interactive City Driving Simulations &amp; Road Sign Guides
+            </p>
+          </section>
 
-      <!-- ==================== CLEAN TOP HUD BAR ==================== -->
-      <header class="hud-top">
-        <a href="https://learnrobot.com" class="home-link-btn glass" title="Go to learnrobot.com">
-          <span>www.learnrobot.com</span>
-        </a>
+          <div id="hub-error" class="hub-error glass hidden" role="alert"></div>
 
-        <!-- Interactive Checkpoint Stepper -->
-        <nav id="route-stepper" class="route-stepper glass" aria-label="Driving stages"></nav>
-
-        <!-- Hidden Status Pill (kept for script state compatibility) -->
-        <div class="top-right-controls">
-          <div class="status-pill glass hidden" aria-live="polite">
-            <span id="status-dot" class="status-dot stopped"></span>
-            <span id="status-label">Ready to Drive</span>
-            <span class="pill-sep">|</span>
-            <span id="quiz-score-label">Quiz 0/0</span>
-          </div>
+          <section id="hub-grid" class="hub-grid" aria-label="Select a city"></section>
         </div>
-      </header>
+      </main>
 
-      <!-- Toast Notification Banner -->
-      <div id="toast-banner" class="toast-banner glass hidden" role="status" aria-live="polite"></div>
+      <!-- ==================== CITY DRIVING SIMULATOR VIEW ==================== -->
+      <div id="sim-view" class="sim-view hidden">
+        <!-- ==================== FULL-SCREEN VIDEO STAGE ==================== -->
+        <div id="video-stage" class="video-stage">
+          <video
+            id="clip-video"
+            class="bg-media"
+            playsinline
+            preload="auto"
+          ></video>
 
-      <!-- ==================== INITIAL START OVERLAY ==================== -->
-      <section id="start-overlay" class="start-overlay" aria-label="Start driving guide">
-        <div class="start-card glass">
-          <h2 id="start-title">driving simulator</h2>
-          <button type="button" id="start-drive-btn" class="primary-cta start-cta">
-            <span>Start Driving</span>
-            <kbd class="keycap">Space</kbd>
-          </button>
+          <!-- Hidden preloader for seamless transition to next clip -->
+          <video
+            id="clip-preloader"
+            class="hidden"
+            preload="auto"
+            muted
+            playsinline
+            aria-hidden="true"
+          ></video>
+
+          <!-- Subtle atmospheric edge vignette -->
+          <div class="stage-vignette" aria-hidden="true"></div>
         </div>
-      </section>
 
-      <!-- ==================== VISUAL-FIRST 2-STEP TOGGLE QUIZ MODAL ==================== -->
-      <div
-        id="learning-overlay"
-        class="learning-overlay hidden"
-        role="dialog"
-        aria-modal="true"
-        aria-live="polite"
-        aria-label="Traffic rules quiz"
-      >
-        <section id="learning-card" class="learning-card glass">
-          <div class="card-header">
-            <div class="card-meta">
-              <span id="card-step-pill" class="step-pill">1 / -</span>
-              <span id="card-location" class="location-pill"></span>
-            </div>
-            <button
-              type="button"
-              id="card-close-btn"
-              class="card-close-btn"
-              title="Close quiz card"
-              aria-label="Close quiz card"
+        <!-- ==================== CLEAN TOP HUD BAR ==================== -->
+        <header class="hud-top">
+          <div class="hud-left-nav">
+            <a href="https://learnrobot.com" class="home-link-btn glass" title="Go to learnrobot.com">
+              <span>www.learnrobot.com</span>
+            </a>
+            <a
+              id="back-to-hub-btn"
+              href="./"
+              class="back-hub-btn glass"
+              title="Back to All Cities"
             >
-              ✕
-            </button>
+              <span>← All Cities</span>
+            </a>
           </div>
 
-          <!-- Large Road Sign Visual -->
-          <div class="sign-stage">
-            <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
-          </div>
+          <!-- Interactive Checkpoint Stepper -->
+          <nav id="route-stepper" class="route-stepper glass" aria-label="Driving stages"></nav>
 
-          <!-- Short 2-3 Word Rule Title -->
-          <div class="card-headline">
-            <h2 id="card-title" class="card-title"></h2>
-          </div>
-
-          <!-- Bottom In-Place Toggle Area: Step 1 (Quiz) <-> Step 2 (Result) -->
-          <div id="card-bottom-slot" class="card-bottom-slot">
-            <!-- Step 1: 2-Choice Quiz -->
-            <div id="quiz-step-view" class="quiz-step-view">
-              <p id="quiz-question" class="quiz-question"></p>
-              <div id="quiz-options" class="quiz-options"></div>
-            </div>
-
-            <!-- Step 2: Result Badge + Actions (replaces 2-choice quiz in-place) -->
-            <div id="result-step-view" class="result-step-view hidden">
-              <div id="result-status-pill" class="result-status-pill"></div>
-              <div id="result-core-badge" class="result-core-badge"></div>
-
-              <div class="card-actions">
-                <button type="button" id="card-replay-btn" class="dock-secondary-btn">
-                  ↺ Replay
-                </button>
-                <button type="button" id="card-next-btn" class="primary-cta compact ready-pulse">
-                  <span id="card-next-label">Drive Next Stage</span>
-                  <kbd id="card-next-key" class="keycap">Space</kbd>
-                </button>
-              </div>
+          <!-- Hidden Status Pill (kept for script state compatibility) -->
+          <div class="top-right-controls">
+            <div class="status-pill glass hidden" aria-live="polite">
+              <span id="status-dot" class="status-dot stopped"></span>
+              <span id="status-label">Ready to Drive</span>
+              <span class="pill-sep">|</span>
+              <span id="quiz-score-label">Quiz 0/0</span>
             </div>
           </div>
-        </section>
-      </div>
+        </header>
 
-      <!-- ==================== COURSE FINISH POPUP ==================== -->
-      <div id="finish-overlay" class="finish-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
-        <div class="finish-card glass">
-          <button
-            type="button"
-            id="finish-x-btn"
-            class="card-close-btn finish-x-btn"
-            title="Close"
-            aria-label="Close"
-          >
-            ✕
-          </button>
-          <div class="finish-trophy" aria-hidden="true">🏆</div>
-          <div class="finish-badge">COURSE COMPLETE</div>
-          <h2 id="finish-title">Course Complete!</h2>
-          <p id="finish-subtitle" class="finish-subtitle"></p>
+        <!-- Toast Notification Banner -->
+        <div id="toast-banner" class="toast-banner glass hidden" role="status" aria-live="polite"></div>
 
-          <div class="finish-score-box">
-            <div class="score-metric">
-              <span class="score-label">Final Quiz Score</span>
-              <strong id="finish-score-value" class="score-value">0 / 0</strong>
-            </div>
-            <div class="score-divider"></div>
-            <div class="score-metric">
-              <span class="score-label">First-Try Accuracy</span>
-              <strong id="finish-accuracy-value" class="score-value accent">0%</strong>
-            </div>
-          </div>
-
-          <div id="finish-stage-list" class="finish-stage-list"></div>
-
-          <div class="finish-actions">
-            <button type="button" id="finish-close-btn" class="dock-secondary-btn">
-              Explore View
-            </button>
-            <button type="button" id="finish-restart-btn" class="primary-cta">
-              <span>Drive Again from Start</span>
+        <!-- ==================== INITIAL START OVERLAY ==================== -->
+        <section id="start-overlay" class="start-overlay" aria-label="Start driving guide">
+          <div class="start-card glass">
+            <h2 id="start-title">driving simulator</h2>
+            <button type="button" id="start-drive-btn" class="primary-cta start-cta">
+              <span>Start Driving</span>
               <kbd class="keycap">Space</kbd>
             </button>
           </div>
+        </section>
+
+        <!-- ==================== VISUAL-FIRST 2-STEP TOGGLE QUIZ MODAL ==================== -->
+        <div
+          id="learning-overlay"
+          class="learning-overlay hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-live="polite"
+          aria-label="Traffic rules quiz"
+        >
+          <section id="learning-card" class="learning-card glass">
+            <div class="card-header">
+              <div class="card-meta">
+                <span id="card-step-pill" class="step-pill">1 / -</span>
+                <span id="card-location" class="location-pill"></span>
+              </div>
+              <button
+                type="button"
+                id="card-close-btn"
+                class="card-close-btn"
+                title="Close quiz card"
+                aria-label="Close quiz card"
+              >
+                ✕
+              </button>
+            </div>
+
+            <!-- Large Road Sign Visual -->
+            <div class="sign-stage">
+              <div id="card-sign" class="sign-graphic" aria-hidden="true"></div>
+            </div>
+
+            <!-- Short 2-3 Word Rule Title -->
+            <div class="card-headline">
+              <h2 id="card-title" class="card-title"></h2>
+            </div>
+
+            <!-- Bottom In-Place Toggle Area: Step 1 (Quiz) <-> Step 2 (Result) -->
+            <div id="card-bottom-slot" class="card-bottom-slot">
+              <!-- Step 1: 2-Choice Quiz -->
+              <div id="quiz-step-view" class="quiz-step-view">
+                <p id="quiz-question" class="quiz-question"></p>
+                <div id="quiz-options" class="quiz-options"></div>
+              </div>
+
+              <!-- Step 2: Result Badge + Actions (replaces 2-choice quiz in-place) -->
+              <div id="result-step-view" class="result-step-view hidden">
+                <div id="result-status-pill" class="result-status-pill"></div>
+                <div id="result-core-badge" class="result-core-badge"></div>
+
+                <div class="card-actions">
+                  <button type="button" id="card-replay-btn" class="dock-secondary-btn">
+                    ↺ Replay
+                  </button>
+                  <button type="button" id="card-next-btn" class="primary-cta compact ready-pulse">
+                    <span id="card-next-label">Drive Next Stage</span>
+                    <kbd id="card-next-key" class="keycap">Space</kbd>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
 
-      <!-- ==================== COCKPIT OVERLAY ==================== -->
-      <footer id="rhd-cockpit" class="rhd-cockpit" aria-label="Driving dashboard">
-        <!-- Current Clip Progress Scrubber -->
-        <div class="timeline-shell glass">
-          <span id="clip-badge" class="clip-badge">CLIP 1/-</span>
-          <span id="time-elapsed" class="time-mono">00:00</span>
-
-          <div id="timeline-track" class="timeline-track" role="slider" aria-label="Current clip playback position">
-            <div id="timeline-progress" class="timeline-progress"></div>
-            <div id="timeline-thumb" class="timeline-thumb"></div>
-          </div>
-
-          <span id="time-duration" class="time-mono">00:00</span>
-
-          <div class="timeline-tools">
-            <button type="button" id="speed-cycle-btn" class="micro-tool-btn" title="Change playback speed">
-              0.5×
-            </button>
-            <button type="button" id="mute-toggle-btn" class="micro-tool-btn" title="Toggle video mute">
-              🔊
-            </button>
+        <!-- ==================== COURSE FINISH POPUP ==================== -->
+        <div id="finish-overlay" class="finish-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+          <div class="finish-card glass">
             <button
               type="button"
-              id="close-cockpit-btn"
-              class="micro-tool-btn cockpit-close-btn"
-              title="Close Cockpit UI"
-              aria-label="Close Cockpit UI"
+              id="finish-x-btn"
+              class="card-close-btn finish-x-btn"
+              title="Close"
+              aria-label="Close"
             >
               ✕
             </button>
+            <div class="finish-trophy" aria-hidden="true">🏆</div>
+            <div class="finish-badge">COURSE COMPLETE</div>
+            <h2 id="finish-title">Course Complete!</h2>
+            <p id="finish-subtitle" class="finish-subtitle"></p>
+
+            <div class="finish-score-box">
+              <div class="score-metric">
+                <span class="score-label">Final Quiz Score</span>
+                <strong id="finish-score-value" class="score-value">0 / 0</strong>
+              </div>
+              <div class="score-divider"></div>
+              <div class="score-metric">
+                <span class="score-label">First-Try Accuracy</span>
+                <strong id="finish-accuracy-value" class="score-value accent">0%</strong>
+              </div>
+            </div>
+
+            <div id="finish-stage-list" class="finish-stage-list"></div>
+
+            <div class="finish-actions">
+              <button type="button" id="finish-close-btn" class="dock-secondary-btn">
+                Explore View
+              </button>
+              <button type="button" id="finish-restart-btn" class="primary-cta">
+                <span>Drive Again from Start</span>
+                <kbd class="keycap">Space</kbd>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Main Semi-Transparent Dashboard Deck -->
-        <div id="dashboard-deck" class="dashboard-deck glass">
-          <!-- Console: Drive Info + Turn Signals -->
-          <div class="console-left">
-            <div class="rhd-tag-row">
-              <span id="rhd-pill" class="rhd-pill">RHD · Right-Hand Drive</span>
-              <span id="dash-drive-mode" class="dash-mode stopped">P · STOPPED</span>
+        <!-- ==================== COCKPIT OVERLAY ==================== -->
+        <footer id="rhd-cockpit" class="rhd-cockpit" aria-label="Driving dashboard">
+          <!-- Current Clip Progress Scrubber -->
+          <div class="timeline-shell glass">
+            <span id="clip-badge" class="clip-badge">CLIP 1/-</span>
+            <span id="time-elapsed" class="time-mono">00:00</span>
+
+            <div id="timeline-track" class="timeline-track" role="slider" aria-label="Current clip playback position">
+              <div id="timeline-progress" class="timeline-progress"></div>
+              <div id="timeline-thumb" class="timeline-thumb"></div>
             </div>
 
-            <div class="indicator-cluster">
+            <span id="time-duration" class="time-mono">00:00</span>
+
+            <div class="timeline-tools">
+              <button type="button" id="speed-cycle-btn" class="micro-tool-btn" title="Change playback speed">
+                0.5×
+              </button>
+              <button type="button" id="mute-toggle-btn" class="micro-tool-btn" title="Toggle video mute">
+                🔊
+              </button>
               <button
                 type="button"
-                id="signal-left-btn"
-                class="signal-btn"
-                title="Left turn signal (Shortcut: Q)"
-                aria-pressed="false"
+                id="close-cockpit-btn"
+                class="micro-tool-btn cockpit-close-btn"
+                title="Close Cockpit UI"
+                aria-label="Close Cockpit UI"
               >
-                <span class="signal-arrow">◀</span>
-                <span class="signal-text">Left <kbd>Q</kbd></span>
+                ✕
               </button>
+            </div>
+          </div>
 
-              <div class="cluster-speedometer" aria-hidden="true">
-                <div id="dash-mph" class="mph-num">0</div>
-                <div id="dash-speed-unit" class="mph-unit">MPH</div>
+          <!-- Main Semi-Transparent Dashboard Deck -->
+          <div id="dashboard-deck" class="dashboard-deck glass">
+            <!-- Console: Drive Info + Turn Signals -->
+            <div class="console-left">
+              <div class="rhd-tag-row">
+                <span id="rhd-pill" class="rhd-pill">RHD · Right-Hand Drive</span>
+                <span id="dash-drive-mode" class="dash-mode stopped">P · STOPPED</span>
               </div>
 
-              <button
-                type="button"
-                id="signal-right-btn"
-                class="signal-btn"
-                title="Right turn signal (Shortcut: E)"
-                aria-pressed="false"
-              >
-                <span class="signal-text"><kbd>E</kbd> Right</span>
-                <span class="signal-arrow">▶</span>
-              </button>
+              <div class="indicator-cluster">
+                <button
+                  type="button"
+                  id="signal-left-btn"
+                  class="signal-btn"
+                  title="Left turn signal (Shortcut: Q)"
+                  aria-pressed="false"
+                >
+                  <span class="signal-arrow">◀</span>
+                  <span class="signal-text">Left <kbd>Q</kbd></span>
+                </button>
+
+                <div class="cluster-speedometer" aria-hidden="true">
+                  <div id="dash-mph" class="mph-num">0</div>
+                  <div id="dash-speed-unit" class="mph-unit">MPH</div>
+                </div>
+
+                <button
+                  type="button"
+                  id="signal-right-btn"
+                  class="signal-btn"
+                  title="Right turn signal (Shortcut: E)"
+                  aria-pressed="false"
+                >
+                  <span class="signal-text"><kbd>E</kbd> Right</span>
+                  <span class="signal-arrow">▶</span>
+                </button>
+              </div>
+
+              <div class="console-hint">
+                Space: Drive/Stop · Brake = Pause · Accel = Drive/Next Stage · Q/E: Indicators
+              </div>
             </div>
 
-            <div class="console-hint">
-              Space: Drive/Stop · Brake = Pause · Accel = Drive/Next Stage · Q/E: Indicators
+            <!-- Driver Side: Steering Wheel + Brake / Accel Pedals -->
+            <div class="driver-side-right">
+              <div class="pedals-group" role="group" aria-label="Brake and accelerator pedals">
+                <button
+                  type="button"
+                  id="pedal-brake-btn"
+                  class="pedal-btn brake"
+                  title="Brake (Pause video)"
+                >
+                  <span class="pedal-grip" aria-hidden="true"></span>
+                  <span class="pedal-title">BRAKE</span>
+                  <span class="pedal-sub">Stop</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="pedal-accel-btn"
+                  class="pedal-btn accel"
+                  title="Accelerator (Start / Resume / Next stage)"
+                >
+                  <span class="pedal-grip" aria-hidden="true"></span>
+                  <span class="pedal-title">ACCEL</span>
+                  <span class="pedal-sub">Drive</span>
+                </button>
+              </div>
+
+              <!-- Steering Wheel -->
+              <div id="steering-wheel-wrap" class="steering-wheel-wrap" aria-hidden="true">
+                <svg
+                  id="steering-wheel-svg"
+                  class="steering-wheel-svg"
+                  viewBox="0 0 220 220"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="110" cy="110" r="94" stroke="rgba(148,163,184,0.34)" stroke-width="18" />
+                  <circle cx="110" cy="110" r="94" stroke="rgba(15,23,42,0.88)" stroke-width="13" />
+                  <rect x="106" y="10" width="8" height="14" rx="3" fill="#38bdf8" />
+                  <path
+                    d="M24 106 L80 100 L80 122 L26 122 Z"
+                    fill="rgba(30,41,59,0.92)"
+                    stroke="rgba(148,163,184,0.3)"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M196 106 L140 100 L140 122 L194 122 Z"
+                    fill="rgba(30,41,59,0.92)"
+                    stroke="rgba(148,163,184,0.3)"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M96 142 L124 142 L119 198 L101 198 Z"
+                    fill="rgba(30,41,59,0.92)"
+                    stroke="rgba(148,163,184,0.3)"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="110"
+                    cy="112"
+                    r="36"
+                    fill="rgba(15,23,42,0.96)"
+                    stroke="rgba(148,163,184,0.42)"
+                    stroke-width="2.5"
+                  />
+                  <circle
+                    cx="110"
+                    cy="112"
+                    r="24"
+                    fill="rgba(30,41,59,0.8)"
+                    stroke="rgba(56,189,248,0.4)"
+                    stroke-width="1.5"
+                  />
+                  <text
+                    id="wheel-badge-top"
+                    x="110"
+                    y="110"
+                    text-anchor="middle"
+                    fill="#e2e8f0"
+                    font-size="11"
+                    font-weight="800"
+                    letter-spacing="1.2"
+                  >
+                    UK
+                  </text>
+                  <text
+                    id="wheel-badge-sub"
+                    x="110"
+                    y="123"
+                    text-anchor="middle"
+                    fill="#38bdf8"
+                    font-size="8.5"
+                    font-weight="700"
+                    letter-spacing="1"
+                  >
+                    RHD
+                  </text>
+                </svg>
+              </div>
             </div>
           </div>
+        </footer>
 
-          <!-- Driver Side: Steering Wheel + Brake / Accel Pedals -->
-          <div class="driver-side-right">
-            <div class="pedals-group" role="group" aria-label="Brake and accelerator pedals">
-              <button
-                type="button"
-                id="pedal-brake-btn"
-                class="pedal-btn brake"
-                title="Brake (Pause video)"
-              >
-                <span class="pedal-grip" aria-hidden="true"></span>
-                <span class="pedal-title">BRAKE</span>
-                <span class="pedal-sub">Stop</span>
-              </button>
-
-              <button
-                type="button"
-                id="pedal-accel-btn"
-                class="pedal-btn accel"
-                title="Accelerator (Start / Resume / Next stage)"
-              >
-                <span class="pedal-grip" aria-hidden="true"></span>
-                <span class="pedal-title">ACCEL</span>
-                <span class="pedal-sub">Drive</span>
-              </button>
-            </div>
-
-            <!-- Steering Wheel -->
-            <div id="steering-wheel-wrap" class="steering-wheel-wrap" aria-hidden="true">
-              <svg
-                id="steering-wheel-svg"
-                class="steering-wheel-svg"
-                viewBox="0 0 220 220"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle cx="110" cy="110" r="94" stroke="rgba(148,163,184,0.34)" stroke-width="18" />
-                <circle cx="110" cy="110" r="94" stroke="rgba(15,23,42,0.88)" stroke-width="13" />
-                <rect x="106" y="10" width="8" height="14" rx="3" fill="#38bdf8" />
-                <path
-                  d="M24 106 L80 100 L80 122 L26 122 Z"
-                  fill="rgba(30,41,59,0.92)"
-                  stroke="rgba(148,163,184,0.3)"
-                  stroke-width="2"
-                />
-                <path
-                  d="M196 106 L140 100 L140 122 L194 122 Z"
-                  fill="rgba(30,41,59,0.92)"
-                  stroke="rgba(148,163,184,0.3)"
-                  stroke-width="2"
-                />
-                <path
-                  d="M96 142 L124 142 L119 198 L101 198 Z"
-                  fill="rgba(30,41,59,0.92)"
-                  stroke="rgba(148,163,184,0.3)"
-                  stroke-width="2"
-                />
-                <circle
-                  cx="110"
-                  cy="112"
-                  r="36"
-                  fill="rgba(15,23,42,0.96)"
-                  stroke="rgba(148,163,184,0.42)"
-                  stroke-width="2.5"
-                />
-                <circle
-                  cx="110"
-                  cy="112"
-                  r="24"
-                  fill="rgba(30,41,59,0.8)"
-                  stroke="rgba(56,189,248,0.4)"
-                  stroke-width="1.5"
-                />
-                <text
-                  id="wheel-badge-top"
-                  x="110"
-                  y="110"
-                  text-anchor="middle"
-                  fill="#e2e8f0"
-                  font-size="11"
-                  font-weight="800"
-                  letter-spacing="1.2"
-                >
-                  UK
-                </text>
-                <text
-                  id="wheel-badge-sub"
-                  x="110"
-                  y="123"
-                  text-anchor="middle"
-                  fill="#38bdf8"
-                  font-size="8.5"
-                  font-weight="700"
-                  letter-spacing="1"
-                >
-                  RHD
-                </text>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </footer>
-
-      <!-- Floating Restore Cockpit Button -->
-      <button
-        type="button"
-        id="floating-restore-cockpit"
-        class="floating-restore-btn glass hidden"
-      >
-        <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <circle cx="12" cy="12" r="2.5"/>
-          <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
-        </svg>
-        <span>Show Cockpit UI</span>
-      </button>
+        <!-- Floating Restore Cockpit Button -->
+        <button
+          type="button"
+          id="floating-restore-cockpit"
+          class="floating-restore-btn glass hidden"
+        >
+          <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="2.5"/>
+            <path d="M3.5 11.5h6M14.5 11.5h6M12 14.5V21"/>
+          </svg>
+          <span>Show Cockpit UI</span>
+        </button>
+      </div>
     </div>
 
   </body>
