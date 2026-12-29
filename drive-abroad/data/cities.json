@@ -1,7 +1,7 @@
 [
   {
     "id": "london",
-    "city": "LONDON",
+    "city": "London",
     "country": "UK",
     "symbol": "assets/symbols/big_ben.svg",
     "driveSide": "Left-Hand",
@@ -18,11 +18,11 @@
     "status": "ready"
   },
   {
-    "id": "tokyo",
-    "city": "TOKYO",
-    "country": "Japan",
-    "symbol": "assets/symbols/tokyo_tower.svg",
-    "driveSide": "Left-Hand",
+    "id": "vancouver",
+    "city": "VANCOUVER",
+    "country": "Canada",
+    "symbol": "assets/symbols/lions_gate_bridge.svg",
+    "driveSide": "Right-Hand",
     "unit": "km/h",
     "status": "coming_soon"
   }
