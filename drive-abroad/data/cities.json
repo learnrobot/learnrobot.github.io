@@ -21,7 +21,7 @@
     "id": "vancouver",
     "city": "Vancouver",
     "country": "Canada",
-    "symbol": "assets/symbols/lions_gate_bridge.svg",
+    "symbol": "assets/symbols/maple_leaf.svg",
     "driveSide": "Right-Hand",
     "unit": "km/h",
     "status": "ready"
