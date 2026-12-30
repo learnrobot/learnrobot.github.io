@@ -1,0 +1,21 @@
+<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="caSchool" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#caSchool)">
+    <!-- Official BC Fluorescent Yellow-Green School Zone Pentagon -->
+    <polygon points="80,8 134,34 126,96 34,96 26,34" fill="#D9F99D" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Two walking children silhouettes -->
+    <circle cx="67" cy="40" r="6.5" fill="#0F172A"/>
+    <path d="M67 48 L67 68 M67 53 L56 61 M67 53 L78 58 M67 68 L58 84 M67 68 L75 84" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="94" cy="45" r="5.5" fill="#0F172A"/>
+    <path d="M94 52 L94 70 M94 56 L84 61 M94 56 L103 63 M94 70 L87 84 M94 70 L102 84" stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 30 km/h School Zone Tab -->
+    <rect x="34" y="102" width="92" height="50" rx="7" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+    <text x="80" y="128" text-anchor="middle" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="900">30 <tspan font-size="13" font-weight="800">km/h</tspan></text>
+    <text x="80" y="144" text-anchor="middle" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4">SCHOOL DAYS</text>
+  </g>
+</svg>

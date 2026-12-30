@@ -1,0 +1,26 @@
+<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="caDeer" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#caDeer)">
+    <!-- Official Canadian Yellow Diamond Wildlife / Deer Crossing Sign -->
+    <rect x="33" y="33" width="94" height="94" rx="10" transform="rotate(45 80 80)" fill="#FACC15" stroke="#0F172A" stroke-width="4.5"/>
+    <rect x="39" y="39" width="82" height="82" rx="6" transform="rotate(45 80 80)" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+
+    <!-- Leaping Deer Silhouette -->
+    <g fill="#0F172A">
+      <!-- Antlers -->
+      <path d="M98 51 L104 42 M101 46 L108 45 M95 52 L98 43" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Head, neck, torso, tail -->
+      <path d="M107 58 C108 55 104 52 98 53 L92 55 L84 68 C75 71 65 74 56 76 C51 77 48 74 47 71 C45 75 47 81 53 83 C62 86 73 84 82 81 L93 66 L102 62 C105 61 107 60 107 58 Z"/>
+      <!-- Front legs (leaping forward) -->
+      <path d="M84 79 L97 92 L106 90" stroke="#0F172A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M80 81 L88 97 L95 102" stroke="#0F172A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <!-- Hind legs (pushing off) -->
+      <path d="M58 82 L49 97 L43 106" stroke="#0F172A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M64 83 L59 99 L57 109" stroke="#0F172A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+</svg>
