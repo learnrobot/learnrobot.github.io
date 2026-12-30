@@ -24,6 +24,16 @@
     "symbol": "assets/symbols/lions_gate_bridge.svg",
     "driveSide": "Right-Hand",
     "unit": "km/h",
+    "status": "ready"
+  },
+  {
+    "id": "sao-paulo",
+    "city": "São Paulo",
+    "country": "Brazil",
+    "region": "South America",
+    "symbol": "assets/symbols/ponte_estaiada.svg",
+    "driveSide": "Right-Hand",
+    "unit": "km/h",
     "status": "coming_soon"
   }
 ]
