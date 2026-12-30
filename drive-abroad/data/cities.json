@@ -27,11 +27,11 @@
     "status": "ready"
   },
   {
-    "id": "sao-paulo",
-    "city": "São Paulo",
+    "id": "rio-de-janeiro",
+    "city": "Rio de Janeiro",
     "country": "Brazil",
     "region": "South America",
-    "symbol": "assets/symbols/ponte_estaiada.svg",
+    "symbol": "assets/symbols/christ_the_redeemer.svg",
     "driveSide": "Right-Hand",
     "unit": "km/h",
     "status": "coming_soon"
