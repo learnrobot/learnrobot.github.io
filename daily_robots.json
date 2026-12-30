@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-30",
+    "slot": "2026-12-30-15",
+    "slotLabel": "15:00 KST",
+    "model": "Figure 01 / Figure 02",
+    "category": "industrial",
+    "company": "Figure AI",
+    "country": "us",
+    "url": "https://www.figure.ai",
+    "description": "General-purpose humanoid robots designed to perform complex, labor-intensive tasks in commercial and industrial workplaces.",
+    "extraDesc": "Integrated with OpenAI to enable advanced natural human-robot conversation and reasoning.",
+    "highlights": [],
+    "image": "image/daily/2026-12-30-15.jpg"
+  },
+  {
     "date": "2026-12-29",
     "slot": "2026-12-29-18",
     "slotLabel": "18:00 KST",
