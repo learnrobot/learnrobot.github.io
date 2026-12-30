@@ -1,0 +1,163 @@
+{
+  "id": "vancouver",
+  "cityName": "Vancouver",
+  "country": "Canada",
+  "pageTitle": "DriveAbroad · Vancouver",
+  "startTitle": "driving simulator : Vancouver, Canada",
+  "finishTitle": "Vancouver Course Complete!",
+  "finishSubtitle": "You've completed all 8 Vancouver driving & Canadian road rule stages.",
+  "finishPerfectSubtitle": "Perfect! You mastered all 8 Vancouver traffic rules without a single mistake!",
+  "cockpit": {
+    "driveSide": "LHD",
+    "driveSideLabel": "LHD · Right-Hand Traffic (Keep Right)",
+    "speedUnit": "KM/H",
+    "wheelBadgeTop": "CA",
+    "wheelBadgeSub": "LHD"
+  },
+  "stages": [
+    {
+      "id": "four-way-stop",
+      "clipSrc": "videos/vancouver/clip1.mp4",
+      "shortTitle": "4-Way Stop",
+      "signImage": "assets/ca/4_way_stop.svg",
+      "ruleTitle": "4-Way Stop",
+      "quiz": {
+        "question": "You arrive at a 4-Way Stop intersection in Vancouver at the exact same time as a car to your right. Who has the right-of-way?",
+        "options": [
+          "The car on the right",
+          "You go first",
+          "The larger vehicle",
+          "Whoever flashes headlights first"
+        ],
+        "correctIndex": 0,
+        "coreRule": "At a 4-Way Stop in Canada, the first vehicle to stop goes first. If two vehicles arrive simultaneously, always yield to the vehicle on your right."
+      }
+    },
+    {
+      "id": "maximum-50",
+      "clipSrc": "videos/vancouver/clip2.mp4",
+      "shortTitle": "Max 50 km/h",
+      "signImage": "assets/ca/max_50.svg",
+      "ruleTitle": "Maximum 50 km/h",
+      "quiz": {
+        "question": "You see this 'MAXIMUM 50' sign in Downtown Vancouver. What does it mean?",
+        "options": [
+          "Maximum speed is 50 km/h",
+          "Maximum speed is 50 mph",
+          "Minimum speed is 50 km/h",
+          "Highway 50 ahead"
+        ],
+        "correctIndex": 0,
+        "coreRule": "Canada uses the metric system. Unless posted otherwise, the default speed limit in BC cities and towns is 50 km/h (about 31 mph)."
+      }
+    },
+    {
+      "id": "school-zone-30",
+      "clipSrc": "videos/vancouver/clip3.mp4",
+      "shortTitle": "School Zone",
+      "signImage": "assets/ca/school_zone_30.svg",
+      "ruleTitle": "School Zone 30 km/h",
+      "quiz": {
+        "question": "When must you slow down to 30 km/h in this Vancouver school zone?",
+        "options": [
+          "8 AM to 5 PM on school days",
+          "24 hours a day, 7 days a week",
+          "Only when children are visible",
+          "7 AM to 7 PM every day"
+        ],
+        "correctIndex": 0,
+        "coreRule": "In British Columbia, the 30 km/h school zone limit is strictly enforced from 8 AM to 5 PM on school days."
+      }
+    },
+    {
+      "id": "no-right-turn-on-red",
+      "clipSrc": "videos/vancouver/clip4.mp4",
+      "shortTitle": "No Right on Red",
+      "signImage": "assets/ca/no_right_on_red.svg",
+      "ruleTitle": "No Right Turn on Red",
+      "quiz": {
+        "question": "The traffic light is red and the road is completely clear. Can you make a right turn here?",
+        "options": [
+          "No, you must wait for the green light",
+          "Yes, after coming to a full stop",
+          "Yes, if there are no pedestrians",
+          "Only during off-peak hours"
+        ],
+        "correctIndex": 0,
+        "coreRule": "While right turns on red are generally allowed in BC after a full stop, this sign explicitly prohibits it. You must wait for a green light."
+      }
+    },
+    {
+      "id": "hov-lane-2-plus",
+      "clipSrc": "videos/vancouver/clip5.mp4",
+      "shortTitle": "HOV 2+ Lane",
+      "signImage": "assets/ca/hov_2_plus.svg",
+      "ruleTitle": "HOV Lane 2+",
+      "quiz": {
+        "question": "You are driving a rental car alone (solo driver). Can you use this lane marked with a white diamond and 'HOV 2+ ONLY'?",
+        "options": [
+          "No, it requires at least 2 people in the vehicle",
+          "Yes, anytime",
+          "Yes, if you drive over 80 km/h",
+          "Only on weekends"
+        ],
+        "correctIndex": 0,
+        "coreRule": "HOV (High Occupancy Vehicle) 2+ lanes are reserved for vehicles with a driver and at least one passenger (or eligible EVs with an official BC decal)."
+      }
+    },
+    {
+      "id": "canadian-yield-sign",
+      "clipSrc": "videos/vancouver/clip6.mp4",
+      "shortTitle": "Yield Sign",
+      "signImage": "assets/ca/yield_ca.svg",
+      "ruleTitle": "Canadian Yield Sign",
+      "quiz": {
+        "question": "What does this blank red-and-white inverted triangle sign mean when merging?",
+        "options": [
+          "Yield to oncoming traffic",
+          "Come to a complete stop",
+          "Merge without slowing down",
+          "One-way traffic ahead"
+        ],
+        "correctIndex": 0,
+        "coreRule": "Unlike the US, Canadian yield signs have no text inside. Slow down and give the right-of-way to traffic and pedestrians already on the road."
+      }
+    },
+    {
+      "id": "time-restricted-no-left-turn",
+      "clipSrc": "videos/vancouver/clip7.mp4",
+      "shortTitle": "No Left 3-6 PM",
+      "signImage": "assets/ca/no_left_turn_time.svg",
+      "ruleTitle": "No Left Turn (3-6 PM)",
+      "quiz": {
+        "question": "It is 4:30 PM on a Wednesday. Can you make a left turn at this intersection?",
+        "options": [
+          "No, left turns are prohibited from 3 PM to 6 PM on weekdays",
+          "Yes, if you yield to oncoming traffic",
+          "Yes, left turns are allowed anytime",
+          "Only if there is a green arrow"
+        ],
+        "correctIndex": 0,
+        "coreRule": "Major Vancouver streets restrict left turns during rush hour (3 PM - 6 PM, Mon-Fri) to keep traffic flowing smoothly."
+      }
+    },
+    {
+      "id": "wildlife-deer-crossing",
+      "clipSrc": "videos/vancouver/clip8.mp4",
+      "shortTitle": "Deer Crossing",
+      "signImage": "assets/ca/deer_crossing.svg",
+      "ruleTitle": "Wildlife / Deer Crossing",
+      "quiz": {
+        "question": "What should you do when you see this yellow diamond sign near Vancouver's coastal highways?",
+        "options": [
+          "Slow down and scan the roadsides for deer",
+          "Honk your horn continuously",
+          "Speed up to pass the area quickly",
+          "Turn off your headlights"
+        ],
+        "correctIndex": 0,
+        "coreRule": "Wildlife such as deer frequently cross highways around Vancouver, especially at dawn and dusk. Reduce speed and stay alert."
+      }
+    }
+  ]
+}
