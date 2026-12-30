@@ -1,0 +1,64 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Neon Line-Art: Canadian Maple Leaf, Vancouver -->
+  <!-- Subtle Ground Horizon Line -->
+  <line x1="34" y1="108" x2="86" y2="108" stroke="#2C9999" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.65"/>
+
+  <!-- Classic 11-Point Canadian Maple Leaf Contour -->
+  <path
+    d="M60 12
+       L66 25
+       L74 22
+       L70 43
+       L83 34
+       L85 42
+       L104 43
+       L94 53
+       L97 61
+       L76 68
+       L78 76
+       L62.2 74
+       L62.6 102
+       Q60 104 57.4 102
+       L57.8 74
+       L42 76
+       L44 68
+       L23 61
+       L26 53
+       L16 43
+       L35 42
+       L37 34
+       L50 43
+       L46 22
+       L54 25
+       Z"
+    stroke="#E2E8F0"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+
+  <!-- Inner Teal Leaf Veins -->
+  <!-- Center Vein -->
+  <line x1="60" y1="74" x2="60" y2="24" stroke="#2C9999" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="60" y1="42" x2="52" y2="30" stroke="#2C9999" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="60" y1="42" x2="68" y2="30" stroke="#2C9999" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Left Wing Veins -->
+  <line x1="60" y1="68" x2="28" y2="47" stroke="#2C9999" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="45" y1="58" x2="40" y2="43" stroke="#2C9999" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="41" y1="56" x2="32" y2="57" stroke="#2C9999" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Right Wing Veins -->
+  <line x1="60" y1="68" x2="92" y2="47" stroke="#2C9999" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="75" y1="58" x2="80" y2="43" stroke="#2C9999" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="79" y1="56" x2="88" y2="57" stroke="#2C9999" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Lower Base Veins -->
+  <line x1="60" y1="71" x2="48" y2="72.5" stroke="#2C9999" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="60" y1="71" x2="72" y2="72.5" stroke="#2C9999" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Neon Yellow Center Vein & Tip Highlights -->
+  <line x1="60" y1="68" x2="60" y2="48" stroke="#FFFB03" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="60" cy="68" r="2.2" fill="#FFFB03"/>
+  <circle cx="60" cy="12" r="2" fill="#FFFB03"/>
+</svg>
