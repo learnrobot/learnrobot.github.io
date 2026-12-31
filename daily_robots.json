@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-31",
+    "slot": "2026-12-31-15",
+    "slotLabel": "15:00 KST",
+    "model": "Harvest CROO Berry",
+    "category": "farm",
+    "company": "Harvest CROO Robotics",
+    "country": "us",
+    "url": "https://www.harvestcroo.com",
+    "description": "An autonomous agricultural robot designed to pick strawberries and inspect fields, helping farmers address severe labor shortages.",
+    "extraDesc": "It uses advanced 3D vision and patented end-effectors to gently harvest ripe berries at scale.",
+    "highlights": [],
+    "image": "image/daily/2026-12-31-15.jpg"
+  },
+  {
     "date": "2026-12-30",
     "slot": "2026-12-30-15",
     "slotLabel": "15:00 KST",
