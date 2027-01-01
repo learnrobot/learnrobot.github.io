@@ -1,5 +1,19 @@
 [
   {
+    "date": "2027-01-01",
+    "slot": "2027-01-01-18",
+    "slotLabel": "18:00 KST",
+    "model": "Einride Pod",
+    "category": "logistics",
+    "company": "Einride",
+    "country": "se",
+    "url": "https://www.einride.tech",
+    "description": "An autonomous, electric heavy-duty freight vehicle designed for driverless, sustainable cargo transportation on public roads and freight facilities.",
+    "extraDesc": "It features a cabless design that significantly reduces aerodynamic drag and energy consumption.",
+    "highlights": [],
+    "image": "image/daily/2027-01-01-18.jpg"
+  },
+  {
     "date": "2026-12-31",
     "slot": "2026-12-31-15",
     "slotLabel": "15:00 KST",
