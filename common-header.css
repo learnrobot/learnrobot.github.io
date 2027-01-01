@@ -649,3 +649,43 @@ html, body {
         bottom: 24px !important;
     }
 }
+
+/* =========================================================
+   5. 검색창 포함 공통 헤더 (Industry Portal 등 data-search="true")
+   ========================================================= */
+.lr-common-header.has-search .lr-left-area {
+    flex: 0 1 auto;
+    gap: 24px;
+}
+
+.lr-common-header.has-search .lr-right-area {
+    flex: 0 0 auto;
+}
+
+.lr-common-header .lr-header-search {
+    position: relative;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 1380px) {
+    .lr-common-header.has-search .lr-ad-zone {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    #common-header .lr-common-header.has-search .lr-left-area {
+        flex: 1 1 auto !important;
+        min-width: 0;
+        gap: 8px !important;
+    }
+
+    #common-header .lr-common-header.has-search .lr-header-search {
+        margin: 0 0 0 auto !important;
+        flex: 1 1 auto !important;
+        max-width: 220px !important;
+        min-width: 100px !important;
+    }
+}

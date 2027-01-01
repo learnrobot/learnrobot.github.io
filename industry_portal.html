@@ -284,21 +284,7 @@
             transition: background-image 0.8s ease-in-out; /* 배경 이미지 전환 효과 */
         }
 
-        /* --- HEADER --- */
-        header {
-    background: rgba(20, 20, 20, 0.4s) !important; 
-    backdrop-filter: blur(4px) saturate(120%) !important;
-    -webkit-backdrop-filter: blur(4px) saturate(120%) !important;
-            height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 2.5rem;
-            border-bottom: none; 
-            z-index: 10;
-            gap: 20px; 
-        }
-        
+        /* --- HEADER (공통 헤더 common-header.css에서 통합 관리) --- */
         .logo-link { text-decoration: none; color: inherit; cursor: pointer; }
         .logo { 
             font-family: 'Chakra Petch', sans-serif; 
@@ -315,25 +301,6 @@
             width: auto; 
             object-fit: contain;
             border-radius: 50%; 
-            position: relative;
-            z-index: 1;
-            transform-origin: top left;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            header .logo-image:hover {
-                transform: scale(3.6);
-                z-index: 10020;
-                box-shadow: 0 3px 8px rgba(0, 0, 0, 0.85), 0 0 0 0.6px rgba(255, 251, 3, 0.75), 0 0 4px rgba(255, 251, 3, 0.45);
-            }
-        }
-
-        @media (max-width: 1024px) and (hover: hover) and (pointer: fine) {
-            header .logo-image:hover {
-                transform: scale(5.6);
-                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85), 0 0 0 0.4px rgba(255, 251, 3, 0.75), 0 0 2.5px rgba(255, 251, 3, 0.45);
-            }
         }
         
         .menu-toggle {
@@ -715,15 +682,6 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         
         /* --- 모바일 레이아웃 및 햄버거 메뉴 완벽 복구 --- */
         @media (max-width: 1024px) {
-            header { 
-                height: 60px !important; 
-                padding: 0 15px !important; 
-                display: flex !important;
-                justify-content: space-between !important; 
-                align-items: center !important;
-                gap: 10px !important; 
-            }
-            
             /* 1. 로고 크기 축소하여 공간 확보 */
             .logo { 
                 font-size: 1.1rem !important; 
@@ -1193,47 +1151,7 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         padding: 16px 16px 110px 16px !important;
     }
 
-    /* 2. 심플 1줄 헤더 고정 (로고 + 슬림 검색창 + 노란색 햄버거) */
-    header {
-        position: sticky !important;
-        top: 0 !important;
-        height: 60px !important;
-        padding: 0 12px !important;
-        gap: 10px !important;
-        background: rgba(18, 22, 26, 0.92) !important;
-        border-bottom: 1px solid rgba(44, 153, 153, 0.4) !important;
-        z-index: 1000 !important;
-    }
-
-    /* 728px PC 광고 배너가 햄버거를 밀어내지 못하게 축소 화면에서 숨김 */
-    .header-ad-container,
-    .auth-buttons,
-    .sns-icons {
-        display: none !important;
-    }
-
-    /* 로고 컴팩트 정렬 (인라인 margin-left: 50px 보정) */
-    header .logo {
-        gap: 8px !important;
-        flex-shrink: 0 !important;
-    }
-    header .logo-image {
-        height: 36px !important;
-    }
-    header .logo > div {
-        margin-top: 0 !important;
-        line-height: 0.9 !important;
-    }
-    header .logo span:first-child {
-        font-size: 0.95rem !important;
-    }
-    header .logo span:last-child {
-        font-size: 1.45rem !important;
-        margin-left: 14px !important;
-        margin-top: -2px !important;
-    }
-
-    /* 검색창 수직 중앙 정렬 및 폭 자동 조절 (인라인 margin-top: 30px 보정) */
+    /* 2. 검색창 슬림 정리 (헤더 자체는 common-header.css에서 통합 관리) */
     .search-container {
         margin: 0 0 0 auto !important;
         flex: 1 1 auto !important;
@@ -1246,19 +1164,6 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
         height: 36px !important;
         font-size: 0.85rem !important;
         border-radius: 6px !important;
-    }
-
-    /* 우측 끝 노란색 햄버거 버튼 강제 고정 */
-    .menu-toggle {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-shrink: 0 !important;
-        order: 99 !important;
-        color: #FFFB03 !important;
-        font-size: 1.7rem !important;
-        padding: 6px !important;
-        margin: 0 !important;
     }
 
     /* 3. 우측에서 열리는 통합 햄버거 메뉴 (5개 페이지 버튼 상단 + 카테고리 하단) */
@@ -1388,71 +1293,11 @@ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
     color: #FFFB03;
 }f1f5f9
     </style>
+    <link rel="stylesheet" href="common-header.css">
 </head>
 <body>
 
-<!-- 헤더의 background를 수정하고 backdrop-filter 추가 -->
-<header style="height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; background: rgba(70, 70, 70, 0.45); backdrop-filter: blur(2px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: relative; z-index: 80;">
-    
-<!-- 1. 로고 -->
-<div style="display: flex; align-items: center; gap: 25px;">
-    <a href="index.html" class="logo-link" style="text-decoration: none;">
-        <div class="logo" style="display: flex; align-items: center; gap: 15px;">
-            <img src="image/favicon.png" alt="Logo" class="logo-image" style="height: 65px; width: auto; border-radius: 50%;"> 
-            <div style="font-family: 'Orbitron', sans-serif; font-style: italic; display: flex; flex-direction: column; line-height: 0.8; margin-top: 5px;">
-                <span style="color: #ffffff; font-size: 2.2rem; font-weight: 900; z-index: 2; letter-spacing: 1px;-webkit-text-stroke: 0.3px #000;">LEARN</span>
-                <span style="color: #FFFB03; font-size: 3.6rem; font-weight: 900; z-index: 1; margin-left: 50px; margin-top: -5px;-webkit-text-stroke: 0.3px #000;">ROBOT</span>
-            </div>
-        </div>
-    </a>
-</div>
-  
-<!-- 2. Search 바 (margin-top 제거하여 수평 위치 맞춤) -->
-<div class="search-container" style="margin-top: 30px; margin-left: auto; margin-right: 30px; position: relative;">
-    <input type="text" id="searchInput" placeholder="find robots" onkeyup="searchLinks()" class="search-input">
-    <i class="fas fa-search search-icon"></i>
-</div>
-
-    <!-- 3. 기존 애드센스 배너 (광고 배너 영역 고정) -->
-    <div class="header-ad-container" style="display: flex; justify-content: center; align-items: center; margin: 0 20px;">
-        <ins class="adsbygoogle"
-             style="display:inline-block; width:100%; max-width:728px; height:90px;"
-             data-ad-client="ca-pub-2674022896970936"
-             data-ad-slot="6304115087"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-    </div>
-    
-    <!-- 모바일 메뉴 햄버거 버튼 -->
-    <button class="menu-toggle" onclick="toggleSidebar()">
-        <i class="fas fa-bars"></i>
-    </button>
-
-  <!-- 우측 SNS 아이콘 -->
-    <div class="auth-buttons" style="display: flex; align-items: center; gap: 15px; height: 100%;">
-        <div class="sns-icons" style="display: flex; align-items: center; gap: 15px; margin: 0;">
-            <div class="email-hover-wrap">
-                <a href="drive-abroad/" target="_blank" rel="noopener noreferrer" aria-label="Drive Abroad" style="display: flex; align-items: center; font-size: 1.8rem; text-decoration: none;">
-                    <i class="fas fa-car"></i>
-                </a>
-                <div class="email-tooltip">Drive Abroad</div>
-            </div>
-            <div class="email-hover-wrap">
-                <a href="#" onclick="copyEmail(event)" title="Email" style="display: flex; align-items: center; color: #2C9999; font-size: 1.8rem; text-decoration: none;">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <div class="email-tooltip" id="email-tooltip-text">click to copy</div>
-            </div>
-            <a href="https://www.instagram.com/learnrobot" target="_blank" title="Instagram" style="display: flex; align-items: center; color: #2C9999; font-size: 1.8rem; text-decoration: none;">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://x.com/learnrobot" target="_blank" title="X (Twitter)" style="display: flex; align-items: center; color: #2C9999; font-size: 1.8rem; text-decoration: none;">
-                <i class="fab fa-x-twitter"></i>
-            </a>
-        </div>
-    </div>
-</header>
+<div id="common-header" data-lang="false" data-search="true" data-ad-slot="6304115087" data-drawer="sidebar"></div>
 <!-- Who makes Robots 전광판 -->
     <div class="ticker-wrapper">
         <div class="ticker-label">Who makes Robots</div>
@@ -2047,5 +1892,6 @@ window.addEventListener('click', function(event) {
             });
         }
     </script>
+<script src="common-header.js"></script>
 </body>
 </html>

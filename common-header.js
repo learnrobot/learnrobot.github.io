@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentFile = window.location.pathname.split('/').pop() || 'index.html';
     const showLang = mount.dataset.lang !== 'false';
     const showHof = mount.dataset.hof === 'true';
+    const showSearch = mount.dataset.search === 'true';
+    const drawerMode = mount.dataset.drawer || 'common';
     const adSlot = mount.dataset.adSlot || '2262766753';
 
     const drawerLinksHTML = NAV_ITEMS.map(item => {
@@ -67,9 +69,16 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     ` : '';
 
+    const searchHTML = showSearch ? `
+        <div class="search-container lr-header-search">
+            <input type="text" id="searchInput" placeholder="find robots" onkeyup="searchLinks()" class="search-input">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+    ` : '';
+
     // 2. 상단 공통 헤더 렌더링
     mount.innerHTML = `
-        <header class="lr-common-header">
+        <header class="lr-common-header${showSearch ? ' has-search' : ''}">
             <div class="lr-left-area">
                 <a href="index.html" class="lr-logo">
                     <img src="image/favicon.png" alt="Logo" class="lr-logo-img">
@@ -78,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="lr-robot">ROBOT</span>
                     </div>
                 </a>
+                ${searchHTML}
             </div>
 
             <div class="lr-ad-zone">
@@ -117,64 +127,73 @@ document.addEventListener('DOMContentLoaded', () => {
         </header>
     `;
 
-    // 3. 우측 슬라이드 통합 햄버거 메뉴 생성
-    const drawerWrapper = document.createElement('div');
-    drawerWrapper.innerHTML = `
-        <div class="lr-drawer-backdrop" id="lrDrawerBackdrop"></div>
-        <div class="lr-drawer-panel" id="lrDrawerPanel">
-            <button type="button" class="lr-drawer-close" id="lrDrawerClose" aria-label="Close Menu">
-                <i class="fas fa-times"></i>
-            </button>
-            <nav class="lr-drawer-nav">${drawerLinksHTML}</nav>
-            ${tocHTML}
-            <div class="lr-drawer-sns">
-                <div class="lr-drive-wrap">
-                    <a href="https://drivebeforeyougo.com" target="_blank" rel="noopener noreferrer" aria-label="Drive before you go">
-                        <i class="fas fa-car"></i>
-                    </a>
-                    <div class="lr-drive-tooltip">Drive before you go</div>
-                </div>
-                <div class="lr-email-wrap">
-                    <a href="#" onclick="lrCopyEmail(event)" aria-label="Copy Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <div class="lr-email-tooltip">click to copy</div>
-                </div>
-                <a href="https://www.instagram.com/learnrobot" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://x.com/learnrobot" target="_blank" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-            </div>
-        </div>
-    `;
-    document.body.appendChild(drawerWrapper);
-
     // PC 화면일 때만 728x90 애드센스 실행
-    if (window.innerWidth > 1024) {
+    const minAdWidth = showSearch ? 1380 : 1200;
+    if (window.innerWidth > minAdWidth) {
         try {
             (window.adsbygoogle = window.adsbygoogle || []).push({});
         } catch (e) {}
     }
 
-    // 4. 햄버거 메뉴 열기/닫기 제어
+    // 3 & 4. 우측 슬라이드 햄버거 메뉴 생성 및 제어
     const btn = document.getElementById('lrHamburgerBtn');
-    const panel = document.getElementById('lrDrawerPanel');
-    const backdrop = document.getElementById('lrDrawerBackdrop');
-    const closeBtn = document.getElementById('lrDrawerClose');
+    if (drawerMode === 'sidebar') {
+        btn.addEventListener('click', () => {
+            if (typeof window.toggleSidebar === 'function') window.toggleSidebar();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && typeof window.closeSidebar === 'function') window.closeSidebar();
+        });
+    } else {
+        const drawerWrapper = document.createElement('div');
+        drawerWrapper.innerHTML = `
+            <div class="lr-drawer-backdrop" id="lrDrawerBackdrop"></div>
+            <div class="lr-drawer-panel" id="lrDrawerPanel">
+                <button type="button" class="lr-drawer-close" id="lrDrawerClose" aria-label="Close Menu">
+                    <i class="fas fa-times"></i>
+                </button>
+                <nav class="lr-drawer-nav">${drawerLinksHTML}</nav>
+                ${tocHTML}
+                <div class="lr-drawer-sns">
+                    <div class="lr-drive-wrap">
+                        <a href="https://drivebeforeyougo.com" target="_blank" rel="noopener noreferrer" aria-label="Drive before you go">
+                            <i class="fas fa-car"></i>
+                        </a>
+                        <div class="lr-drive-tooltip">Drive before you go</div>
+                    </div>
+                    <div class="lr-email-wrap">
+                        <a href="#" onclick="lrCopyEmail(event)" aria-label="Copy Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <div class="lr-email-tooltip">click to copy</div>
+                    </div>
+                    <a href="https://www.instagram.com/learnrobot" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/learnrobot" target="_blank" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(drawerWrapper);
 
-    window.openCommonDrawer = () => {
-        panel.classList.add('open');
-        backdrop.classList.add('open');
-    };
-    window.closeCommonDrawer = () => {
-        panel.classList.remove('open');
-        backdrop.classList.remove('open');
-    };
+        const panel = document.getElementById('lrDrawerPanel');
+        const backdrop = document.getElementById('lrDrawerBackdrop');
+        const closeBtn = document.getElementById('lrDrawerClose');
 
-    btn.addEventListener('click', window.openCommonDrawer);
-    closeBtn.addEventListener('click', window.closeCommonDrawer);
-    backdrop.addEventListener('click', window.closeCommonDrawer);
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') window.closeCommonDrawer();
-    });
+        window.openCommonDrawer = () => {
+            panel.classList.add('open');
+            backdrop.classList.add('open');
+        };
+        window.closeCommonDrawer = () => {
+            panel.classList.remove('open');
+            backdrop.classList.remove('open');
+        };
+
+        btn.addEventListener('click', window.openCommonDrawer);
+        closeBtn.addEventListener('click', window.closeCommonDrawer);
+        backdrop.addEventListener('click', window.closeCommonDrawer);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.closeCommonDrawer();
+        });
+    }
 
     // 5. 이메일 복사 기능 (PC 헤더 + 햄버거 메뉴 공통, 로컬 file:// 환경 포함)
     window.lrCopyEmail = (event) => {
