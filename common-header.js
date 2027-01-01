@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <header class="lr-common-header">
             <div class="lr-left-area">
                 <a href="index.html" class="lr-logo">
-                    <img src="image/santa with hat.png" alt="Logo" class="lr-logo-img">
+                    <img src="image/favicon.png" alt="Logo" class="lr-logo-img">
                     <div class="lr-logo-text">
                         <span class="lr-learn">LEARN</span>
                         <span class="lr-robot">ROBOT</span>
